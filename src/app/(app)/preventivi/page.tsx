@@ -47,7 +47,7 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
             const c = Array.isArray(q.customers) ? q.customers[0] : q.customers;
             return (
               <tr key={q.id}>
-                <td><Link className="font-medium text-primary hover:underline" href={`/preventivi/${q.id}`}>{q.number}</Link>{c && <span className="mt-0.5 block max-w-40 truncate text-xs text-muted md:hidden">{c.name}</span>}</td>
+                <td><Link className="font-medium text-link hover:underline" href={`/preventivi/${q.id}`}>{q.number}</Link>{c && <span className="mt-0.5 block max-w-40 truncate text-xs text-muted md:hidden">{c.name}</span>}</td>
                 <td className="hidden md:table-cell">{c ? (c.deleted_at ? <span className="text-muted">{c.name} (cliente rimosso)</span> : c.archived_at ? <span className="text-muted">{c.name} (cliente archiviato)</span> : c.name) : "—"}</td><td className="hidden lg:table-cell">{q.title ?? "—"}</td>
                 <td className="hidden lg:table-cell">{new Date(q.issue_date).toLocaleDateString("it-IT")}</td>
                 <td>{canWrite && q.status !== "accepted" ? <QuoteStatusMenu id={q.id} status={q.status} number={q.number} /> : <StatusBadge status={q.status} />}</td>

@@ -1,47 +1,45 @@
 @import "tailwindcss";
 
-/* ============================================================ NEXORA design tokens
-   Identità: Carbon Black + Ice Grey + Electric Blue. Tema chiaro unico (nessun tema scuro automatico). */
+/* ============================================================ NEXORA design tokens — PURPLE TECH
+   Viola elettrico (brand), blu acceso (azioni e informazioni), verde / arancione / rosso pieni per gli stati.
+   Colori saturi e pieni (nessun pastello); testo sempre leggibile. Tema chiaro unico. */
 :root {
   /* superfici */
-  --background: #dbe4f0;      /* Ice Grey più deciso: l'area di lavoro è chiara ma non bianca */
-  --card: #ffffff;            /* White: card, tabelle, input, pannelli */
-  --subtle: #eef2f8;          /* aree di supporto dentro le card */
-  --head: #e4ebf8;            /* intestazioni di tabella */
-  --foreground: #0d1220;
-  --muted: #4f5b70;
-  --border: #bfccdf;
-  --input: #b4c1d4;           /* bordo dei campi di input (card e tabelle restano su --border) */
-  --line: #dde5f1;            /* separatori interni alle card */
+  --background: #c8cbee;      /* area di lavoro: lavanda-indaco marcato, non bianco */
+  --card: #ffffff;            /* tabelle, input, pannelli */
+  --subtle: #e6e7fa;          /* righe alternate e aree di supporto dentro le card */
+  --head: #2a1a78;            /* intestazioni di tabella: viola profondo pieno */
+  --chip: #dcd9fb;            /* etichette neutre */
+  --foreground: #100a33;
+  --muted: #423e6e;
+  --border: #9aa0d6;
+  --input: #7c84c6;           /* bordo dei campi di input */
+  --line: #d3d6f2;            /* separatori interni alle card */
   /* brand */
-  --carbon: #0c1327;          /* blu notte antracite: sidebar, superfici scure */
-  --carbon-2: #16203a;
-  --deep: #030d29;            /* Deep Digital Blue: Copilot, branding */
-  --primary: #1747e8;         /* Electric Blue */
-  --primary-hover: #1239c4;
+  --carbon: #140a38;          /* blu notte / viola molto scuro: sidebar e superfici scure */
+  --carbon-2: #22125e;
+  --deep: #0b0524;
+  --primary: #7a30f2;         /* viola elettrico */
+  --primary-hover: #6420d6;
   --primary-foreground: #ffffff;
-  --sky: #00a8ff;             /* uso secondario */
-  /* semantici (distinguibili dal blu del brand) */
-  --danger: #d92d20;
-  --success: #12805c;
-  --warning: #b45309;
-  --info: #0f766e;
-  /* accenti per modulo (usati con misura: icone, indicatori, superfici leggere) */
-  --violet: #6a45e0;
+  --blue: #1757e6;            /* blu acceso: azioni, link, informazioni */
+  --sky: #5aa0ff;             /* blu chiaro per i dettagli su fondo scuro */
+  /* stati: pieni e saturi */
+  --danger: #d71f2f;
+  --success: #0e8f47;
+  --warning: #d9480f;         /* arancione acceso */
+  --warning-bright: #ff7a00;  /* arancione per barre e indicatori */
+  --info: #1757e6;
+  --neutral: #55607a;
+  --violet: #7a30f2;
   --teal: #0f766e;
-  --surface-blue: #e6edff;
-  --surface-violet: #ece7ff;
-  --surface-teal: #dcf3f0;
-  --surface-amber: #fcefd2;
-  --surface-slate: #e6ebf3;
-  --surface-green: #dcf2e8;
   /* geometrie e ombre */
   --radius-sm: 4px;
   --radius-md: 7px;
   --radius-lg: 9px;
   --radius-xl: 12px;
-  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06);
-  --shadow-pop: 0 8px 24px rgba(3, 13, 41, 0.14), 0 2px 6px rgba(3, 13, 41, 0.08);
+  --shadow-card: 0 1px 2px rgba(20, 10, 56, 0.12);
+  --shadow-pop: 0 8px 24px rgba(11, 5, 36, 0.2), 0 2px 6px rgba(11, 5, 36, 0.12);
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -71,14 +69,13 @@
   --color-warning: var(--warning);
   --color-info: var(--info);
   --color-head: var(--head);
+  --color-chip: var(--chip);
+  --color-blue: var(--blue);
+  --color-link: var(--blue);
+  --color-neutral: var(--neutral);
+  --color-warning-bright: var(--warning-bright);
   --color-violet: var(--violet);
   --color-teal: var(--teal);
-  --color-surface-blue: var(--surface-blue);
-  --color-surface-violet: var(--surface-violet);
-  --color-surface-teal: var(--surface-teal);
-  --color-surface-amber: var(--surface-amber);
-  --color-surface-slate: var(--surface-slate);
-  --color-surface-green: var(--surface-green);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
@@ -100,7 +97,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .nx-drift { animation: nx-drift 18s var(--ease) infinite alternate; }
 .nx-twinkle { animation: nx-twinkle 4.5s ease-in-out infinite; }
 .nx-rise { animation: nx-rise 200ms var(--ease) both; }
-.nx-surface-dark { background: radial-gradient(120% 140% at 85% 0%, #0a2a86 0%, var(--deep) 46%, var(--carbon) 100%); color: #e8eefc; }
+.nx-surface-dark { background: radial-gradient(120% 140% at 85% 0%, #5b21c9 0%, #26105f 46%, #0f0730 100%); color: #f0eaff; }
 /* Simbolo NEXORA: ingresso morbido e un'unica scia di luce all'apertura (solo nel login) */
 @keyframes nx-mark-in { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
 @keyframes nx-sheen { from { background-position: 140% 0; } to { background-position: -40% 0; } }

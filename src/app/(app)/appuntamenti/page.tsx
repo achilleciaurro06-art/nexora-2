@@ -137,7 +137,7 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
               {rows.map((a) => (
                 <tr key={a.id}>
                   <td>{fmtDate(a.starts_at)} {fmtTime(a.starts_at)}–{fmtTime(a.ends_at)}</td>
-                  <td><Link className="font-medium text-primary hover:underline" href={`/appuntamenti/${a.id}`}>{a.title}</Link></td>
+                  <td><Link className="font-medium text-link hover:underline" href={`/appuntamenti/${a.id}`}>{a.title}</Link></td>
                   <td>{cname(a) ? <Link className="hover:underline" href={`/clienti/${a.customer_id}`}>{cname(a)}</Link> : "—"}</td>
                   <td>{a.location ?? "—"}</td>
                   <td><span className="inline-flex flex-wrap items-center gap-1"><StatusChip tone={APPOINTMENT_TONE[a.status] ?? "neutral"}>{APPOINTMENT_STATUS_LABEL[a.status as keyof typeof APPOINTMENT_STATUS_LABEL]}</StatusChip>{a.status === "scheduled" && new Date(a.ends_at) < now ? <StatusChip tone="danger" icon={AlertTriangle}>da chiudere</StatusChip> : null}</span></td>
@@ -167,7 +167,7 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
                   <div key={d} role="gridcell" data-date={d} className={cn("min-h-24 space-y-0.5 bg-card p-1", !inMonth && "opacity-50", d === today && "ring-2 ring-inset ring-primary")}>
                     <Link href={href({ vista: "giorno", data: d })} className="text-xs font-medium hover:underline">{+d.slice(8)}</Link>
                     {items.slice(0, 3).map((a) => <Chip key={a.id} a={a} />)}
-                    {items.length > 3 && <Link href={href({ vista: "giorno", data: d })} className="block text-xs text-primary hover:underline">+{items.length - 3} altri</Link>}
+                    {items.length > 3 && <Link href={href({ vista: "giorno", data: d })} className="block text-xs text-link hover:underline">+{items.length - 3} altri</Link>}
                   </div>
                 );
               })}

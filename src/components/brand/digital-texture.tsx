@@ -13,14 +13,14 @@ export function DigitalTexture({ intensity = "low", className }: { intensity?: "
     <svg aria-hidden viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" className={cn("pointer-events-none absolute inset-0 size-full", className)} style={{ opacity: o }}>
       <defs>
         <linearGradient id="nx-wave" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#1747e8" stopOpacity="0" />
-          <stop offset="0.45" stopColor="#2f6bff" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#00a8ff" stopOpacity="0.15" />
+          <stop offset="0" stopColor="#6a1fe0" stopOpacity="0" />
+          <stop offset="0.45" stopColor="#8f4dff" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#4d8dff" stopOpacity="0.15" />
         </linearGradient>
         <linearGradient id="nx-wave2" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#00a8ff" stopOpacity="0" />
-          <stop offset="0.6" stopColor="#00a8ff" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#1747e8" stopOpacity="0" />
+          <stop offset="0" stopColor="#4d8dff" stopOpacity="0" />
+          <stop offset="0.6" stopColor="#4d8dff" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#6a1fe0" stopOpacity="0" />
         </linearGradient>
       </defs>
       <g className="nx-drift" fill="none" strokeLinecap="round">
@@ -31,7 +31,7 @@ export function DigitalTexture({ intensity = "low", className }: { intensity?: "
           <path key={`b${i}`} d={`M-40 ${300 - i * 20} C 220 ${330 - i * 30}, 420 ${150 + i * 25}, 640 ${260 - i * 12} S 900 ${330 - i * 15}, 1060 ${240 - i * 20}`} stroke="url(#nx-wave2)" strokeWidth="0.9" opacity="0.6" />
         ))}
       </g>
-      <g fill="#7fc8ff">
+      <g fill="#c9b2ff">
         {dots.map((p, i) => <circle key={i} className="nx-twinkle" cx={p.x} cy={p.y} r={p.r} style={{ animationDelay: `${p.d}s` }} />)}
       </g>
     </svg>

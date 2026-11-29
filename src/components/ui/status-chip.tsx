@@ -12,14 +12,14 @@ import { cn } from "@/lib/utils";
 export type Tone = "warning" | "success" | "danger" | "neutral" | "info";
 
 export const TONE_CLASS: Record<Tone, string> = {
-  warning: "border-warning/30 bg-warning/10 text-warning",
-  success: "border-success/30 bg-success/10 text-success",
-  danger: "border-danger/30 bg-danger/10 text-danger",
-  neutral: "border-border bg-foreground/[0.05] text-foreground/70",
-  info: "border-primary/30 bg-primary/10 text-primary",
+  warning: "border-warning bg-warning text-white",
+  success: "border-success bg-success text-white",
+  danger: "border-danger bg-danger text-white",
+  neutral: "border-neutral bg-neutral text-white",
+  info: "border-blue bg-blue text-white",
 };
 /** Colore pieno per barre e indicatori (stessa semantica dei chip). */
-export const TONE_BAR: Record<Tone, string> = { warning: "bg-warning", success: "bg-success", danger: "bg-danger", neutral: "bg-muted/60", info: "bg-primary" };
+export const TONE_BAR: Record<Tone, string> = { warning: "bg-warning-bright", success: "bg-success", danger: "bg-danger", neutral: "bg-neutral", info: "bg-blue" };
 
 export const TONE_ICON: Record<Tone, LucideIcon> = { warning: Clock, success: Check, danger: X, neutral: Minus, info: CircleDot };
 export const ICON = { draft: Pencil, sent: Send, closed: Archive, alert: AlertTriangle } as const;
@@ -27,7 +27,7 @@ export const ICON = { draft: Pencil, sent: Send, closed: Archive, alert: AlertTr
 export function StatusChip({ tone, icon, round, className, children, ...rest }: { tone: Tone; icon?: LucideIcon; round?: boolean; className?: string; children: React.ReactNode } & Omit<React.HTMLAttributes<HTMLSpanElement>, "className" | "children">) {
   const Icon = icon ?? TONE_ICON[tone];
   return (
-    <span {...rest} className={cn("inline-flex items-center gap-1 border px-2 py-0.5 text-xs font-medium", round ? "rounded-full" : "rounded-sm", TONE_CLASS[tone], className)}>
+    <span {...rest} className={cn("inline-flex items-center gap-1 whitespace-nowrap border px-2 py-0.5 text-xs font-medium", round ? "rounded-full" : "rounded-sm", TONE_CLASS[tone], className)}>
       <Icon className="size-3 shrink-0" aria-hidden />
       {children}
     </span>

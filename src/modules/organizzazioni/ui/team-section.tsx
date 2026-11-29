@@ -96,7 +96,7 @@ export async function TeamSection({ ctx }: { ctx: Context }) {
       </section>
 
       <section aria-label="Operazioni">
-        <div className="mb-2 flex items-center justify-between"><h2 className="font-medium">Ultime operazioni</h2><Link className="text-sm text-primary hover:underline" href="/organizzazione/audit">{(logs ?? []).length > 0 ? "Vedi tutto →" : "Le mie operazioni →"}</Link></div>
+        <div className="mb-2 flex items-center justify-between"><h2 className="font-medium">Ultime operazioni</h2><Link className="text-sm text-link hover:underline" href="/organizzazione/audit">{(logs ?? []).length > 0 ? "Vedi tutto →" : "Le mie operazioni →"}</Link></div>
         {(logs ?? []).length > 0 && (
           <Table><tbody>
             {(logs ?? []).map((l) => (

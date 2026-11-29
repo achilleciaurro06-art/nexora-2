@@ -20,7 +20,7 @@ export default async function TemplatesPage() {
           {templates.length === 0 && <li className="p-4 text-muted">Nessun modello. Puoi aggiungere quelli proposti per il tuo settore da Impostazioni → Settore.</li>}
           {templates.map((t) => (
             <li key={t.id} className="flex items-center justify-between gap-3 p-3">
-              <span><Link className="font-medium text-primary hover:underline" href={`/catalogo/modelli/${t.id}`}>{t.name}</Link>{t.description ? <span className="text-muted"> — {t.description}</span> : null}</span>
+              <span><Link className="font-medium text-link hover:underline" href={`/catalogo/modelli/${t.id}`}>{t.name}</Link>{t.description ? <span className="text-muted"> — {t.description}</span> : null}</span>
               <span className="text-xs text-muted">{t.items.length} righe{t.active ? "" : " · non attivo"}</span>
             </li>
           ))}

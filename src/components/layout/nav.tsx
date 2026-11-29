@@ -53,7 +53,7 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
     return (
       <Link key={i.href} href={i.href} aria-current={active ? "page" : undefined} title={collapsed ? label(i) : undefined}
         className={cn("nx-t group relative flex items-center gap-3 rounded-md px-3 text-sm", opts.child ? "h-[clamp(28px,3.8dvh,36px)] text-[0.82rem]" : "h-[clamp(30px,4.3dvh,40px)]",
-          active ? "bg-primary font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_6px_rgba(23,71,232,0.45)]" : "text-slate-200 hover:bg-white/[0.08] hover:text-white", collapsed && "justify-center px-0")}>
+          active ? "bg-primary font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_10px_rgba(122,48,242,0.6)]" : "text-slate-200 hover:bg-white/[0.08] hover:text-white", collapsed && "justify-center px-0")}>
         <Icon className={cn("size-[18px] shrink-0", active ? "text-white" : moduleStyle(moduleOf(i.href)).onDark)} />
         {!collapsed && <span className="truncate">{label(i)}</span>}
         {badge > 0 && <span className={cn("rounded-sm bg-primary px-1.5 text-[11px] font-semibold text-white", collapsed ? "absolute right-1.5 top-1" : "ml-auto")} aria-label={`${badge} non lette`}>{badge}</span>}
@@ -62,7 +62,7 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
   };
 
   return (
-    <aside className={cn("no-print sticky top-0 hidden h-dvh shrink-0 flex-col bg-carbon text-slate-200 md:flex nx-t", collapsed ? "w-[72px]" : "w-[248px]")}>
+    <aside className={cn("no-print sticky top-0 hidden h-dvh shrink-0 flex-col bg-gradient-to-b from-carbon to-deep text-slate-200 md:flex nx-t", collapsed ? "w-[72px]" : "w-[248px]")}>
       <div className={cn("flex h-[clamp(48px,7dvh,64px)] items-center border-b border-white/[0.07] px-4", collapsed ? "justify-center" : "justify-between")}>
         <Link href="/dashboard" aria-label="NEXORA home">{collapsed ? <LogoMark size={28} /> : <Logo />}</Link>
         {!collapsed && <button type="button" onClick={toggle} aria-label="Riduci la barra laterale" className="nx-t rounded-md p-1.5 text-slate-400 hover:bg-white/[0.06] hover:text-white"><ChevronsLeft className="size-4" /></button>}
@@ -82,7 +82,7 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
       <div className="space-y-1 border-t border-white/[0.07] p-3 pt-[clamp(6px,1.4dvh,12px)]">
         <Link href={COPILOT.href} aria-current={on(path, COPILOT.href) ? "page" : undefined} title={collapsed ? "Copilot AI" : undefined}
           className={cn("nx-t relative flex h-[clamp(34px,4.9dvh,44px)] items-center gap-3 overflow-hidden rounded-md px-3 text-sm font-medium text-white ring-1 ring-sky/30 hover:ring-sky/60", collapsed && "justify-center px-0",
-            on(path, COPILOT.href) ? "bg-gradient-to-r from-primary to-[#0a3ad0]" : "bg-gradient-to-r from-deep to-[#0b2270]")}>
+            on(path, COPILOT.href) ? "bg-gradient-to-r from-primary to-blue" : "bg-gradient-to-r from-[#3b1a9e] to-[#1a3fb8]")}>
           <Sparkles className="size-[18px] shrink-0 text-sky" />
           {!collapsed && <span>Copilot AI</span>}
         </Link>

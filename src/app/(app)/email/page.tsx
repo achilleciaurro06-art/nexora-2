@@ -85,13 +85,13 @@ export default async function EmailPage({ searchParams }: { searchParams: Promis
                       <span className={cn("truncate", unread ? "font-semibold" : "font-medium")}>{l ? (l.direction === "inbound" ? l.from_name || l.from_address : `A: ${formatAddrList(l.to) || "—"}`) : "—"}</span>
                       {t.message_count > 1 && <span className="shrink-0 text-xs text-muted">({t.message_count})</span>}
                       {unread && <Badge className="border-primary text-primary">{t.unread_count} {t.unread_count === 1 ? "nuova" : "nuove"}</Badge>}
-                      {l?.status === "failed" && <Badge className="border-danger text-danger">Non inviata</Badge>}
+                      {l?.status === "failed" && <Badge className="border-danger bg-danger text-white">Non inviata</Badge>}
                     </p>
                     <p className={cn("truncate text-sm", unread && "font-medium")}>{t.subject || "(senza oggetto)"} <span className="font-normal text-muted">— {l?.snippet ?? ""}</span></p>
                   </Link>
                   <p className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-muted">
                     <span>{accName.get(t.account_id) ?? ""}</span>
-                    {t.customers && t.customer_id && <Link className="text-primary hover:underline" href={`/clienti/${t.customer_id}`}>{t.customers.name}{t.customers.archived_at ? " (archiviato)" : ""}</Link>}
+                    {t.customers && t.customer_id && <Link className="text-link hover:underline" href={`/clienti/${t.customer_id}`}>{t.customers.name}{t.customers.archived_at ? " (archiviato)" : ""}</Link>}
                     {t.link_status === "suggested" && <span className="text-warning">Cliente da confermare</span>}
                     {t.link_status === "none" && <span>Non collegata a un cliente</span>}
                   </p>

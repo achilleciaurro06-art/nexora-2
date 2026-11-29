@@ -65,11 +65,11 @@ export default async function FollowUpsPage({ searchParams }: { searchParams: Pr
             const open = OPEN_STATUSES.includes(st);
             return (
               <tr key={f.id as string} data-overdue={late || undefined}>
-                <td><Link className="font-medium text-primary hover:underline" href={`/followup/${f.id}`}>{f.title as string}</Link>{f.reason ? <span className="block text-xs text-muted">{f.reason as string}</span> : null}</td>
+                <td><Link className="font-medium text-link hover:underline" href={`/followup/${f.id}`}>{f.title as string}</Link>{f.reason ? <span className="block text-xs text-muted">{f.reason as string}</span> : null}</td>
                 <td>{c ? <Link className="hover:underline" href={`/clienti/${f.customer_id}`}>{(c as { name: string }).name}</Link> : "—"}{(c as { archived_at?: string | null } | null)?.archived_at ? <span className="text-muted"> (archiviato)</span> : null}</td>
                 <td className={late ? "font-medium text-danger" : ""}>{fmtDay(f.due_on as string)}{(f.due_on as string) === today && open ? " (oggi)" : ""}</td>
                 <td><FollowUpBadge status={st} overdue={late} /></td>
-                <td><Badge className={f.priority === "urgent" && open ? "border-danger text-danger" : ""}>{PRIORITY_LABEL[f.priority as keyof typeof PRIORITY_LABEL]}</Badge></td>
+                <td><Badge className={f.priority === "urgent" && open ? "border-danger bg-danger text-white" : ""}>{PRIORITY_LABEL[f.priority as keyof typeof PRIORITY_LABEL]}</Badge></td>
                 <td>{f.assignee_id ? (names.get(f.assignee_id as string) ?? "—") : "—"}</td>
                 {canWrite && <td className="text-right">{open && <form action={completeFollowUpQuickAction.bind(null, f.id as string)}><Button size="sm" variant="outline">Completa</Button></form>}</td>}
               </tr>

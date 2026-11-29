@@ -78,9 +78,9 @@ export default async function CustomerPage({ params, searchParams }: { params: P
         } />
 
       {archived && (
-        <Card className="mb-4 border-warning bg-warning/10" data-testid="archived-banner">
-          <p className="font-medium">Cliente archiviato</p>
-          <p className="text-sm text-muted">Archiviato il {dtt(customer.archived_at!)}{customer.archived_by ? ` da ${names.get(customer.archived_by) ?? "un collaboratore"}` : ""}. Tutti i dati sono conservati; non compare tra i clienti attivi né nei selettori.</p>
+        <Card tone="amber" className="mb-4" data-testid="archived-banner">
+          <p className="font-semibold">Cliente archiviato</p>
+          <p className="text-sm">Archiviato il {dtt(customer.archived_at!)}{customer.archived_by ? ` da ${names.get(customer.archived_by) ?? "un collaboratore"}` : ""}. Tutti i dati sono conservati; non compare tra i clienti attivi né nei selettori.</p>
           {canRestore && <div className="mt-3"><RemoveButton variant="default" size="default" label="Ripristina cliente" action={restoreCustomerAction.bind(null, id)} confirmMessage={`Ripristinare «${customer.name}»?`} /></div>}
         </Card>
       )}
@@ -96,7 +96,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
       <nav aria-label="Sezioni della scheda cliente" className="mb-6 flex gap-1 overflow-x-auto border-b border-border pb-2">
         {TABS.map((t) => (
           <Link key={t.key} href={tabHref(t.key)} aria-current={t.key === tab ? "page" : undefined}
-            className={cn("whitespace-nowrap rounded-md px-3 py-1.5 text-sm hover:bg-border/50", t.key === tab && "bg-primary/10 font-medium text-primary")}>{t.label}</Link>
+            className={cn("whitespace-nowrap rounded-md px-3 py-1.5 text-sm hover:bg-border/50", t.key === tab && "bg-primary font-semibold text-white")}>{t.label}</Link>
         ))}
       </nav>
 
@@ -129,7 +129,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
       <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
         <Card>
           <h2 className="mb-1 font-medium">Informazioni generali</h2>
-          <p className="mb-3 text-xs text-muted">Cliente dal {dt(customer!.created_at)}{customer!.website ? <> · <a className="text-primary hover:underline" href={/^https?:\/\//.test(customer!.website) ? customer!.website : `https://${customer!.website}`} target="_blank" rel="noopener noreferrer">{customer!.website}</a></> : null}</p>
+          <p className="mb-3 text-xs text-muted">Cliente dal {dt(customer!.created_at)}{customer!.website ? <> · <a className="text-link hover:underline" href={/^https?:\/\//.test(customer!.website) ? customer!.website : `https://${customer!.website}`} target="_blank" rel="noopener noreferrer">{customer!.website}</a></> : null}</p>
           <CustomerForm action={updateCustomerAction.bind(null, id)} customer={customer!} readOnly={!canWrite} fields={fieldDefs} priceLists={priceLists.filter((l) => l.active || l.id === customer!.price_list_id)} />
         </Card>
         <Card className="h-fit" data-testid="commercial-value">
@@ -217,7 +217,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
             {(quotes ?? []).length === 0 && <tr><td colSpan={7} className="text-muted">Nessun preventivo.</td></tr>}
             {(quotes ?? []).map((q) => (
               <tr key={q.id as string}>
-                <td><Link className="font-medium text-primary hover:underline" href={`/preventivi/${q.id}`}>{q.number as string}</Link></td>
+                <td><Link className="font-medium text-link hover:underline" href={`/preventivi/${q.id}`}>{q.number as string}</Link></td>
                 <td>{dt(q.issue_date as string)}</td><td>{(q.title as string) ?? "—"}</td><td className="text-right">{formatEur(q.total_cents as number)}</td>
                 <td><StatusBadge status={q.status as QuoteStatus} /></td>
                 <td>{sent.has(q.id as string) ? dt(sent.get(q.id as string)) : "—"}</td>
@@ -275,8 +275,8 @@ export default async function CustomerPage({ params, searchParams }: { params: P
           </div>
         )}
         <dl className="grid gap-3 sm:grid-cols-2" data-testid="next-actions">
-          <Card className="p-3"><dt className="text-sm text-muted">Prossimo appuntamento</dt><dd className="mt-0.5 font-medium" data-testid="next-appointment">{nextApp ? <Link className="text-primary hover:underline" href={`/appuntamenti/${nextApp.id}`}>{fmtDateTime(nextApp.starts_at as string)} · {nextApp.title as string}</Link> : <span className="text-muted">Nessuno in programma</span>}</dd></Card>
-          <Card className="p-3"><dt className="text-sm text-muted">Prossimo follow-up</dt><dd className="mt-0.5 font-medium" data-testid="next-followup">{nextFu ? <><Link className="text-primary hover:underline" href={`/followup/${nextFu.id}`}>{fmtDay(nextFu.due_on as string)} · {nextFu.title as string}</Link> <FollowUpBadge status={nextFu.status as FollowUpStatus} overdue={isOverdue(nextFu.status as FollowUpStatus, nextFu.due_on as string, today)} /></> : <span className="text-muted">Nessuno programmato</span>}</dd></Card>
+          <Card className="p-3"><dt className="text-sm text-muted">Prossimo appuntamento</dt><dd className="mt-0.5 font-medium" data-testid="next-appointment">{nextApp ? <Link className="text-link hover:underline" href={`/appuntamenti/${nextApp.id}`}>{fmtDateTime(nextApp.starts_at as string)} · {nextApp.title as string}</Link> : <span className="text-muted">Nessuno in programma</span>}</dd></Card>
+          <Card className="p-3"><dt className="text-sm text-muted">Prossimo follow-up</dt><dd className="mt-0.5 font-medium" data-testid="next-followup">{nextFu ? <><Link className="text-link hover:underline" href={`/followup/${nextFu.id}`}>{fmtDay(nextFu.due_on as string)} · {nextFu.title as string}</Link> <FollowUpBadge status={nextFu.status as FollowUpStatus} overdue={isOverdue(nextFu.status as FollowUpStatus, nextFu.due_on as string, today)} /></> : <span className="text-muted">Nessuno programmato</span>}</dd></Card>
         </dl>
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
@@ -298,7 +298,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
               <ul className="space-y-2 text-sm" data-testid="customer-calls">
                 {(calls ?? []).map((c) => (
                   <li key={c.id as string} className="flex items-center justify-between gap-2">
-                    <span>{CALL_DIRECTION_LABEL[c.direction as keyof typeof CALL_DIRECTION_LABEL]} · {CALL_OUTCOME_LABEL[c.outcome as CallOutcome]}{c.follow_up_id ? <> · <Link className="text-primary hover:underline" href={`/followup/${c.follow_up_id}`}>follow-up</Link></> : null}</span>
+                    <span>{CALL_DIRECTION_LABEL[c.direction as keyof typeof CALL_DIRECTION_LABEL]} · {CALL_OUTCOME_LABEL[c.outcome as CallOutcome]}{c.follow_up_id ? <> · <Link className="text-link hover:underline" href={`/followup/${c.follow_up_id}`}>follow-up</Link></> : null}</span>
                     <span className="shrink-0 text-xs text-muted">{fmtDateTime(c.called_at as string)}{c.user_id ? ` · ${names.get(c.user_id as string) ?? ""}` : ""}</span>
                   </li>
                 ))}
@@ -315,7 +315,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
                     <span className="flex shrink-0 items-center gap-2 text-xs text-muted">{fmtDay(f.due_on as string)} <FollowUpBadge status={f.status as FollowUpStatus} overdue={isOverdue(f.status as FollowUpStatus, f.due_on as string, today)} /></span>
                   </li>
                 ))}
-                {(quotes ?? []).map((q) => <li key={q.id as string} className="text-xs text-muted">Preventivo <Link className="text-primary hover:underline" href={`/preventivi/${q.id}`}>{q.number as string}</Link>: follow-up il {fmtDay(q.follow_up_date as string)}</li>)}
+                {(quotes ?? []).map((q) => <li key={q.id as string} className="text-xs text-muted">Preventivo <Link className="text-link hover:underline" href={`/preventivi/${q.id}`}>{q.number as string}</Link>: follow-up il {fmtDay(q.follow_up_date as string)}</li>)}
               </ul>
             )}
           </Card>
@@ -383,12 +383,12 @@ export default async function CustomerPage({ params, searchParams }: { params: P
         </div>
         <div className="space-y-6">
           <Card>
-            <div className="mb-3 flex items-center justify-between"><h2 className="font-medium">Documenti</h2>{canWrite && <Link className="text-sm text-primary hover:underline" href={`/documenti?cliente=${id}`}>+ Carica</Link>}</div>
+            <div className="mb-3 flex items-center justify-between"><h2 className="font-medium">Documenti</h2>{canWrite && <Link className="text-sm text-link hover:underline" href={`/documenti?cliente=${id}`}>+ Carica</Link>}</div>
             {(docs ?? []).length === 0 ? <p className="text-sm text-muted">Nessun documento collegato.</p> : (
               <ul className="space-y-2 text-sm">
                 {(docs ?? []).map((d) => (
                   <li key={d.id as string} className="flex items-center justify-between gap-2">
-                    <Link className="min-w-0 truncate text-primary hover:underline" href={`/documenti/${d.id}/download`} prefetch={false}>{d.name as string}</Link>
+                    <Link className="min-w-0 truncate text-link hover:underline" href={`/documenti/${d.id}/download`} prefetch={false}>{d.name as string}</Link>
                     <Badge>{CATEGORY(d.mime_type as string)}</Badge>
                   </li>
                 ))}
@@ -396,18 +396,18 @@ export default async function CustomerPage({ params, searchParams }: { params: P
             )}
           </Card>
           <Card data-testid="customer-emails">
-            <div className="mb-3 flex items-center justify-between"><h2 className="font-medium">Email</h2>{canWrite && <Link className="text-sm text-primary hover:underline" href={`/email/nuova?cliente=${id}`}>+ Scrivi</Link>}</div>
+            <div className="mb-3 flex items-center justify-between"><h2 className="font-medium">Email</h2>{canWrite && <Link className="text-sm text-link hover:underline" href={`/email/nuova?cliente=${id}`}>+ Scrivi</Link>}</div>
             {emailThreads.length === 0 ? <p className="text-sm text-muted">Nessuna email collegata a questo cliente.</p> : (
               <ul className="space-y-3 text-sm">
                 {emailThreads.map((t) => (
                   <li key={t.id} className="space-y-0.5" data-testid="customer-email">
                     <p className="flex items-center justify-between gap-2">
-                      <Link className="min-w-0 truncate font-medium text-primary hover:underline" href={`/email/${t.id}`}>{t.subject || "(senza oggetto)"}</Link>
+                      <Link className="min-w-0 truncate font-medium text-link hover:underline" href={`/email/${t.id}`}>{t.subject || "(senza oggetto)"}</Link>
                       <span className="shrink-0 text-xs text-muted">{t.last ? fmtDateTime(t.last.message_at) : ""}</span>
                     </p>
                     <p className="truncate text-xs text-muted">{t.last ? `${t.last.direction === "inbound" ? "Ricevuta da" : "Inviata a"} ${t.last.direction === "inbound" ? (t.last.from_name || t.last.from_address) : t.last.to.map((a) => a.address).join(", ")} — ${t.last.snippet ?? ""}` : ""}</p>
                     <p className="flex items-center gap-2 text-xs text-muted">{t.message_count} messagg{t.message_count === 1 ? "io" : "i"}{t.last?.has_attachments ? " · 📎 allegati" : ""}{t.unread_count > 0 ? <Badge className="border-primary text-primary">{t.unread_count} non lett{t.unread_count === 1 ? "a" : "e"}</Badge> : null}
-                      {canWrite && t.last && <Link className="text-primary hover:underline" href={`/email/${t.id}`}>Apri e rispondi</Link>}</p>
+                      {canWrite && t.last && <Link className="text-link hover:underline" href={`/email/${t.id}`}>Apri e rispondi</Link>}</p>
                   </li>
                 ))}
               </ul>
@@ -452,7 +452,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
                 <tr key={i.id}>
                   <td><strong>{i.reference ?? "—"}</strong>{i.note ? <span className="block text-xs text-muted">{i.note}</span> : null}</td>
                   <td>{dt(i.billed_at)}</td>
-                  <td>{i.quote_id ? <Link className="text-primary hover:underline" href={`/preventivi/${i.quote_id}`}>{label.get(i.quote_id) ?? "vedi"}</Link> : "—"}</td>
+                  <td>{i.quote_id ? <Link className="text-link hover:underline" href={`/preventivi/${i.quote_id}`}>{label.get(i.quote_id) ?? "vedi"}</Link> : "—"}</td>
                   <td className="text-right">{i.taxable_cents === null ? "—" : formatEur(i.taxable_cents)}</td><td className="text-right">{i.vat_cents === null ? "—" : formatEur(i.vat_cents)}</td>
                   <td className="text-right font-medium">{formatEur(i.amount_cents)}</td>
                   <td>{i.payment_status === "paid" ? <span className="text-success">Incassata il {dt(i.paid_at)}</span> : <span className="text-warning">Da incassare</span>}</td>

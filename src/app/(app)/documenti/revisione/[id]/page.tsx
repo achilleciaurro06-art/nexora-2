@@ -28,7 +28,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
     return (
       <>
         <PageHeader title="Revisione dati estratti" />
-        <Card><p className="text-sm">Questo suggerimento è già stato gestito ({sug.status === "accepted" ? "bozza creata" : "scartato"}).</p><Link className="mt-3 inline-block text-primary underline" href="/documenti">Torna ai documenti</Link></Card>
+        <Card><p className="text-sm">Questo suggerimento è già stato gestito ({sug.status === "accepted" ? "bozza creata" : "scartato"}).</p><Link className="mt-3 inline-block text-link underline" href="/documenti">Torna ai documenti</Link></Card>
       </>
     );
   }

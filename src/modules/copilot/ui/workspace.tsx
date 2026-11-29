@@ -75,7 +75,7 @@ export function ConversationList({ items, activeId }: { items: { id: string; tit
       <p className="px-4 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wider text-muted">Recenti</p>
       <ul className="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2 pb-3 text-sm">
         {shown.length === 0 && <li className="px-2 py-3 text-xs text-muted">{items.length ? "Nessun risultato." : "Nessuna conversazione ancora."}</li>}
-        {shown.map((v) => <li key={v.id}><Link href={`/copilot?c=${v.id}`} aria-current={v.id === activeId ? "page" : undefined} className={cn("nx-t block truncate rounded-md px-3 py-2", v.id === activeId ? "bg-primary/10 font-medium text-primary" : "text-foreground/80 hover:bg-foreground/[0.05]")}>{v.title || "Senza titolo"}</Link></li>)}
+        {shown.map((v) => <li key={v.id}><Link href={`/copilot?c=${v.id}`} aria-current={v.id === activeId ? "page" : undefined} className={cn("nx-t block truncate rounded-md px-3 py-2", v.id === activeId ? "bg-primary font-semibold text-white" : "text-foreground/80 hover:bg-foreground/[0.05]")}>{v.title || "Senza titolo"}</Link></li>)}
       </ul>
     </div>
   );

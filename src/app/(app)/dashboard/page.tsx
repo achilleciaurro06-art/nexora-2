@@ -120,10 +120,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const one = <T,>(v: T | T[] | null | undefined): T | null => (Array.isArray(v) ? (v[0] ?? null) : (v ?? null));
 
   const mainKpis = [
-    { label: "Valore dei preventivi", value: formatEur(issuedCents), sub: "emessi (non è fatturato)", href: "/preventivi", icon: Wallet, tone: "blue" as const, ink: "text-primary" },
-    { label: "Preventivi in attesa", value: formatEur(sum("sent")), sub: `${count("sent")} attivi · ${count("draft")} in preparazione`, href: "/preventivi?status=sent", icon: FileText, tone: "amber" as const, ink: "text-warning" },
-    { label: "Clienti", value: String(customers.count ?? 0), sub: "attivi", href: "/clienti", icon: Users, tone: "violet" as const, ink: "text-violet" },
-    { label: "Tasso di accettazione", value: rate === null ? "—" : `${rate}%`, sub: decided ? `${decided} preventivi decisi` : "nessun dato", icon: Target, tone: "green" as const, ink: "text-success" },
+    { label: "Valore dei preventivi", value: formatEur(issuedCents), sub: "emessi (non è fatturato)", href: "/preventivi", icon: Wallet, tone: "blue" as const, ink: "text-white" },
+    { label: "Preventivi in attesa", value: formatEur(sum("sent")), sub: `${count("sent")} attivi · ${count("draft")} in preparazione`, href: "/preventivi?status=sent", icon: FileText, tone: "amber" as const, ink: "text-white" },
+    { label: "Clienti", value: String(customers.count ?? 0), sub: "attivi", href: "/clienti", icon: Users, tone: "violet" as const, ink: "text-white" },
+    { label: "Tasso di accettazione", value: rate === null ? "—" : `${rate}%`, sub: decided ? `${decided} preventivi decisi` : "nessun dato", icon: Target, tone: "green" as const, ink: "text-white" },
   ];
   const secondary = [
     { label: `Accettati ${year}`, value: formatEur(acceptedYear), href: "/preventivi?status=accepted" },
@@ -151,9 +151,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             </nav>
             {canWriteData && (
               <>
-                <Link href="/clienti/nuovo" className={`${buttonVariants({ size: "default", variant: "ghost" })} border border-white/20 text-white hover:bg-white/10`}><Users className="size-4" />Nuovo cliente</Link>
-                <Link href="/documenti" className={`${buttonVariants({ size: "default", variant: "ghost" })} border border-white/20 text-white hover:bg-white/10`}><Upload className="size-4" />Carica documento</Link>
-                <Link href="/preventivi/nuovo" className={buttonVariants({ size: "default" })}><Plus className="size-4" />Nuovo preventivo</Link>
+                <Link href="/clienti/nuovo" className={`${buttonVariants({ size: "default", variant: "ghost" })} border border-white/50 text-white hover:bg-white/15`}><Users className="size-4" />Nuovo cliente</Link>
+                <Link href="/documenti" className={`${buttonVariants({ size: "default", variant: "ghost" })} border border-white/50 text-white hover:bg-white/15`}><Upload className="size-4" />Carica documento</Link>
+                <Link href="/preventivi/nuovo" className={`${buttonVariants({ size: "default", variant: "ghost" })} bg-white text-primary font-semibold hover:bg-[#efe9ff]`}><Plus className="size-4" />Nuovo preventivo</Link>
               </>
             )}
             <Link href="/notifiche" aria-label="Apri le notifiche" className="nx-t relative rounded-md border border-white/15 p-2.5 text-slate-200 hover:bg-white/10"><Bell className="size-[18px]" />{(unreadCount ?? 0) > 0 && <span className="absolute -right-1 -top-1 min-w-4 rounded-sm bg-sky px-1 text-center text-[10px] font-bold text-carbon">{unreadCount}</span>}</Link>
@@ -163,18 +163,18 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </header>
 
       <section aria-label="Il lavoro di oggi" className="mb-8" data-testid="today-work">
-        <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-semibold">Cosa fare oggi</h2><Link className="text-sm font-medium text-primary hover:underline" href="/promemoria">Apri i promemoria</Link></div>
+        <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-semibold">Cosa fare oggi</h2><Link className="text-sm font-medium text-link hover:underline" href="/promemoria">Apri i promemoria</Link></div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Link href="/promemoria?vista=oggi"><Card tone="blue" className="nx-t h-full p-4 hover:brightness-[0.98]"><p className="text-sm font-semibold text-foreground/75">Da completare oggi</p><p className="mt-1 text-2xl font-bold tabular-nums text-primary" data-testid="dash-today">{ac.today}</p><p className="mt-0.5 text-xs text-muted">{mineToday} assegnati a te</p></Card></Link>
-          <Link href="/promemoria?vista=ritardo"><Card tone={ac.overdue > 0 ? "red" : "slate"} className="nx-t h-full p-4 hover:brightness-[0.98]"><p className="text-sm font-semibold text-foreground/75">Scaduti</p><p className={ac.overdue > 0 ? "mt-1 text-2xl font-bold tabular-nums text-danger" : "mt-1 text-2xl font-bold tabular-nums"} data-testid="dash-overdue">{ac.overdue}</p><p className="mt-0.5 text-xs text-muted">{ac.urgent} urgenti</p></Card></Link>
-          <Link href="/followup"><Card tone="amber" className="nx-t h-full p-4 hover:brightness-[0.98]"><p className="text-sm font-semibold text-foreground/75">Follow-up da effettuare</p><p className="mt-1 text-2xl font-bold tabular-nums text-warning" data-testid="dash-followups">{followUpsDue}</p><p className="mt-0.5 text-xs text-muted">con data di oggi o passata</p></Card></Link>
-          <Link href="/appuntamenti?vista=elenco"><Card tone="slate" className="nx-t h-full p-4 hover:brightness-[0.98]"><p className="text-sm font-semibold text-foreground/75">Appuntamenti (7 giorni)</p><p className="mt-1 text-2xl font-bold tabular-nums text-[#0e7490]" data-testid="dash-appointments">{nextApps.length}</p><p className="mt-0.5 text-xs text-muted">{nextApps[0] ? `Prossimo: ${fmtDay(nextApps[0].when_date!)} ${fmtTime(nextApps[0].when_at!)}` : "nessuno in programma"}</p></Card></Link>
+          <Link href="/promemoria?vista=oggi"><Card tone="violet" className="nx-t h-full p-4 hover:brightness-110"><p className="text-sm font-semibold">Da completare oggi</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-today">{ac.today}</p><p className="mt-0.5 text-xs font-medium text-white">{mineToday} assegnati a te</p></Card></Link>
+          <Link href="/promemoria?vista=ritardo"><Card tone={ac.overdue > 0 ? "red" : "slate"} className="nx-t h-full p-4 hover:brightness-110"><p className="text-sm font-semibold">Scaduti</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-overdue">{ac.overdue}</p><p className="mt-0.5 text-xs font-medium text-white">{ac.urgent} urgenti</p></Card></Link>
+          <Link href="/followup"><Card tone="amber" className="nx-t h-full p-4 hover:brightness-110"><p className="text-sm font-semibold">Follow-up da effettuare</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-followups">{followUpsDue}</p><p className="mt-0.5 text-xs font-medium text-white">con data di oggi o passata</p></Card></Link>
+          <Link href="/appuntamenti?vista=elenco"><Card tone="blue" className="nx-t h-full p-4 hover:brightness-110"><p className="text-sm font-semibold">Appuntamenti (7 giorni)</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-appointments">{nextApps.length}</p><p className="mt-0.5 text-xs font-medium text-white">{nextApps[0] ? `Prossimo: ${fmtDay(nextApps[0].when_date!)} ${fmtTime(nextApps[0].when_at!)}` : "nessuno in programma"}</p></Card></Link>
         </div>
         <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
           <Card>
             <h3 className="mb-2 text-sm font-semibold">Prossimi appuntamenti</h3>
             {nextApps.length === 0 ? <p className="text-sm text-muted">Nessun appuntamento nei prossimi 7 giorni.</p> : (
-              <ul className="space-y-1.5 text-sm">{nextApps.map((a) => <li key={a.id} className="flex justify-between gap-3"><Link className="truncate text-primary hover:underline" href={a.href}>{a.title}</Link><span className="shrink-0 text-muted">{fmtDay(a.when_date!)} {fmtTime(a.when_at!)}</span></li>)}</ul>
+              <ul className="space-y-1.5 text-sm">{nextApps.map((a) => <li key={a.id} className="flex justify-between gap-3"><Link className="truncate text-link hover:underline" href={a.href}>{a.title}</Link><span className="shrink-0 text-muted">{fmtDay(a.when_date!)} {fmtTime(a.when_at!)}</span></li>)}</ul>
             )}
           </Card>
           <Card data-testid="workload">
@@ -190,7 +190,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         <h2 className="mb-3 text-lg font-semibold">Richiedono attenzione</h2>
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <Card>
-          <div className="mb-3 flex items-center justify-between"><h2 className="font-semibold">Follow-up imminenti</h2><Link className="text-sm font-medium text-primary hover:underline" href="/promemoria">Tutti</Link></div>
+          <div className="mb-3 flex items-center justify-between"><h2 className="font-semibold">Follow-up imminenti</h2><Link className="text-sm font-medium text-link hover:underline" href="/promemoria">Tutti</Link></div>
           {(followUpList.data ?? []).length === 0 ? <p className="text-sm text-muted">Nessun follow-up in scadenza nei prossimi 7 giorni.</p> : (
             <ul className="space-y-2 text-sm">
               {(followUpList.data ?? []).map((f) => {
@@ -213,7 +213,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             <ul className="space-y-2 text-sm">
               {recontactRows.map((c) => (
                 <li key={c.customer_id} className="flex justify-between gap-3">
-                  <Link className="truncate text-primary hover:underline" href={`/clienti/${c.customer_id}`}>{c.name}</Link>
+                  <Link className="truncate text-link hover:underline" href={`/clienti/${c.customer_id}`}>{c.name}</Link>
                   <span className="shrink-0 text-muted">{Math.floor((now.getTime() - new Date(c.last_activity).getTime()) / 86_400_000)} gg{Number(c.open_quotes) > 0 ? ` · ${c.open_quotes} aperti` : ""}</span>
                 </li>
               ))}
@@ -229,10 +229,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         {mainKpis.map((k) => {
           const Icon = k.icon;
           const body = (
-            <Card tone={k.tone} className="nx-t h-full hover:brightness-[0.98]">
-              <div className="flex items-start justify-between"><p className="text-sm font-semibold text-foreground/75">{k.label}</p><span className={`inline-flex size-9 items-center justify-center rounded-md bg-white/80 ${k.ink}`}><Icon className="size-[18px]" /></span></div>
+            <Card tone={k.tone} className="nx-t h-full hover:brightness-110">
+              <div className="flex items-start justify-between"><p className="text-sm font-semibold text-white">{k.label}</p><span className="inline-flex size-9 items-center justify-center rounded-md bg-white text-head"><Icon className="size-[18px]" /></span></div>
               <p className={`mt-3 text-[2.1rem] font-bold leading-none tracking-tight tabular-nums ${k.ink}`}>{k.value}</p>
-              {k.sub && <p className="mt-2 text-xs font-medium text-foreground/60">{k.sub}</p>}
+              {k.sub && <p className="mt-2 text-xs font-medium text-white">{k.sub}</p>}
             </Card>
           );
           return k.href ? <Link key={k.label} href={k.href} className="block">{body}</Link> : <div key={k.label}>{body}</div>;
@@ -274,7 +274,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       {/* area inferiore: ultimi preventivi, clienti recenti, prossime attività */}
       <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="p-0">
-          <div className="flex items-center justify-between border-b border-line px-5 py-3"><h2 className="font-semibold">Ultimi preventivi</h2><Link className="inline-flex items-center text-sm font-medium text-primary hover:underline" href="/preventivi">Tutti<ChevronRight className="size-4" /></Link></div>
+          <div className="flex items-center justify-between border-b border-line px-5 py-3"><h2 className="font-semibold">Ultimi preventivi</h2><Link className="inline-flex items-center text-sm font-medium text-link hover:underline" href="/preventivi">Tutti<ChevronRight className="size-4" /></Link></div>
           {(latestQuotes ?? []).length === 0 ? <p className="p-5 text-sm text-muted">Nessun preventivo ancora.</p> : (
             <ul className="divide-y divide-line">
               {(latestQuotes ?? []).map((x) => (
@@ -287,7 +287,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           )}
         </Card>
         <Card className="p-0">
-          <div className="flex items-center justify-between border-b border-line px-5 py-3"><h2 className="font-semibold">Clienti recenti</h2><Link className="inline-flex items-center text-sm font-medium text-primary hover:underline" href="/clienti">Tutti<ChevronRight className="size-4" /></Link></div>
+          <div className="flex items-center justify-between border-b border-line px-5 py-3"><h2 className="font-semibold">Clienti recenti</h2><Link className="inline-flex items-center text-sm font-medium text-link hover:underline" href="/clienti">Tutti<ChevronRight className="size-4" /></Link></div>
           {(recentCustomers ?? []).length === 0 ? <p className="p-5 text-sm text-muted">Nessun cliente ancora.</p> : (
             <ul className="divide-y divide-line">
               {(recentCustomers ?? []).map((c) => (
@@ -300,7 +300,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           )}
         </Card>
         <Card className="p-0">
-          <div className="flex items-center justify-between border-b border-line px-5 py-3"><h2 className="font-semibold">Da fare</h2><Link className="inline-flex items-center text-sm font-medium text-primary hover:underline" href="/attivita">Tutte<ChevronRight className="size-4" /></Link></div>
+          <div className="flex items-center justify-between border-b border-line px-5 py-3"><h2 className="font-semibold">Da fare</h2><Link className="inline-flex items-center text-sm font-medium text-link hover:underline" href="/attivita">Tutte<ChevronRight className="size-4" /></Link></div>
           {tasks.length === 0 ? <p className="p-5 text-sm text-muted">Nessuna attività aperta.</p> : (
             <ul className="divide-y divide-line">
               {tasks.slice(0, 6).map((t) => (

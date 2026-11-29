@@ -42,10 +42,10 @@ export default async function NotificationsPage({ searchParams }: { searchParams
         {CATEGORIES.map((c) => (
           <Link key={c.key} href={link(c.key, onlyUnread)} aria-current={c.key === cat.key ? "page" : undefined}
             className={`nx-t -mb-px border-b-2 px-3 py-2 text-sm ${c.key === cat.key ? "border-primary font-medium text-primary" : "border-transparent text-muted hover:text-foreground"}`}>
-            {c.label}{count(c.kinds) > 0 && <span className="ml-1.5 rounded-sm bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold text-primary">{count(c.kinds)}</span>}
+            {c.label}{count(c.kinds) > 0 && <span className="ml-1.5 rounded-sm bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-white">{count(c.kinds)}</span>}
           </Link>
         ))}
-        <Link href={link(cat.key, !onlyUnread)} aria-pressed={onlyUnread} className={`nx-t ml-auto rounded-md px-2.5 py-1 text-xs ${onlyUnread ? "bg-primary/10 font-medium text-primary" : "text-muted hover:text-foreground"}`}>Solo non lette</Link>
+        <Link href={link(cat.key, !onlyUnread)} aria-pressed={onlyUnread} className={`nx-t ml-auto rounded-md px-2.5 py-1 text-xs ${onlyUnread ? "bg-primary font-semibold text-white" : "text-muted hover:text-foreground"}`}>Solo non lette</Link>
       </nav>
       {rows.length === 0 ? (
         <Card><p className="text-sm text-muted">{all.length ? "Nessuna notifica in questa vista." : "Nessuna notifica. Le troverai qui quando un'attività sta per scadere, un follow-up è dovuto o ti viene assegnato un compito."}</p></Card>

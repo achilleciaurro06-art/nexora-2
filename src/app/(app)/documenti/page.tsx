@@ -80,7 +80,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
             const viewable = mime === "application/pdf" || mime.startsWith("image/");
             return (
               <tr key={d.id as string}>
-                <td className="min-w-48"><Link className="font-medium text-primary hover:underline" href={`/documenti/${d.id}`}>{d.name as string}</Link>{d.description ? <p className="text-xs text-muted">{d.description as string}</p> : null}</td>
+                <td className="min-w-48"><Link className="font-medium text-link hover:underline" href={`/documenti/${d.id}`}>{d.name as string}</Link>{d.description ? <p className="text-xs text-muted">{d.description as string}</p> : null}</td>
                 <td><Badge>{documentLabel(mime)}</Badge></td>
                 <td>{c ? <Link className="hover:underline" href={`/clienti/${d.customer_id}`}>{(c as { name: string }).name}</Link> : "—"}</td>
                 <td>{(d.size_bytes as number) < 1_048_576 ? `${Math.max(1, Math.round((d.size_bytes as number) / 1024))} KB` : `${((d.size_bytes as number) / 1_048_576).toFixed(1)} MB`}</td>
@@ -92,8 +92,8 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
                     : !ANALYSIS_TONE[d.analysis_status as string] && <span className="text-muted">—</span>}
                 </td>
                 <td className="whitespace-nowrap text-right">
-                  {viewable && <Link className="mr-2 text-sm text-primary hover:underline" href={`/documenti/${d.id}/download?inline=1`} prefetch={false} target="_blank">Visualizza</Link>}
-                  <Link className="mr-2 text-sm text-primary hover:underline" href={`/documenti/${d.id}/download`} prefetch={false}>Scarica</Link>
+                  {viewable && <Link className="mr-2 text-sm text-link hover:underline" href={`/documenti/${d.id}/download?inline=1`} prefetch={false} target="_blank">Visualizza</Link>}
+                  <Link className="mr-2 text-sm text-link hover:underline" href={`/documenti/${d.id}/download`} prefetch={false}>Scarica</Link>
                   {can(ctx.org.role, "data:delete") && <form action={deleteDocumentAction.bind(null, d.id as string)} className="inline"><Button size="sm" variant="ghost">Elimina</Button></form>}
                 </td>
               </tr>

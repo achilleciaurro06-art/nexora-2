@@ -10,7 +10,7 @@ export default function LoginPage() {
       <p className="mb-6 text-sm text-muted">Bentornato: entra nel tuo spazio di lavoro.</p>
       <LoginForm />
       <p className="mt-4 text-center text-sm text-muted">
-        Hai un codice di attivazione? <Link className="text-primary underline" href="/attivazione">Attiva la tua azienda</Link>
+        Hai un codice di attivazione? <Link className="text-link underline" href="/attivazione">Attiva la tua azienda</Link>
       </p>
     </>
   );

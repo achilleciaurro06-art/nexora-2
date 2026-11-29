@@ -80,9 +80,9 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
     const c = one(t.customers), qt = one(t.quotes);
     return (
       <td className="text-sm">
-        {c ? (c.deleted_at ? <span className="text-muted">{c.name} (rimosso)</span> : <Link className="text-primary hover:underline" href={`/clienti/${t.customer_id}`}>{c.name}</Link>) : "—"}
+        {c ? (c.deleted_at ? <span className="text-muted">{c.name} (rimosso)</span> : <Link className="text-link hover:underline" href={`/clienti/${t.customer_id}`}>{c.name}</Link>) : "—"}
         {c?.archived_at && <span className="text-muted"> (archiviato)</span>}
-        {qt && <> · {qt.deleted_at ? <span className="text-muted">{qt.number} (rimosso)</span> : <Link className="text-primary hover:underline" href={`/preventivi/${t.quote_id}`}>{qt.number}</Link>}</>}
+        {qt && <> · {qt.deleted_at ? <span className="text-muted">{qt.number} (rimosso)</span> : <Link className="text-link hover:underline" href={`/preventivi/${t.quote_id}`}>{qt.number}</Link>}</>}
       </td>
     );
   };
@@ -100,7 +100,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
               <Cell t={t} />
               <td>{t.assignee_id ? (names.get(t.assignee_id) ?? "—") : "—"}</td>
               <td className={tone === "danger" ? "text-danger" : ""}>{t.due_at ? (t.due_has_time ? fmtDateTime(t.due_at) : fmtDate(t.due_at)) : "—"}</td>
-              <td><Badge className={t.priority === "urgent" && !done ? "border-danger text-danger" : ""}>{PRIORITY_LABEL[t.priority]}</Badge></td>
+              <td><Badge className={t.priority === "urgent" && !done ? "border-danger bg-danger text-white" : ""}>{PRIORITY_LABEL[t.priority]}</Badge></td>
               <td className="text-right">
                 {canWrite && (
                   <form action={setTaskStatusAction.bind(null, t.id)}>
@@ -173,7 +173,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
               const href2 = f.entity === "quote" ? `/preventivi/${f.entity_id}` : f.entity === "task" ? `/attivita/${f.entity_id}` : f.entity === "appointment" ? `/appuntamenti/${f.entity_id}` : f.entity === "follow_up" ? `/followup/${f.entity_id}` : f.customer_id ? `/clienti/${f.customer_id}` : undefined;
               return (
                 <li key={f.id as number} className="flex justify-between gap-3">
-                  {href2 ? <Link className="truncate text-primary hover:underline" href={href2}>{f.summary as string}</Link> : <span className="truncate">{f.summary as string}</span>}
+                  {href2 ? <Link className="truncate text-link hover:underline" href={href2}>{f.summary as string}</Link> : <span className="truncate">{f.summary as string}</span>}
                   <span className="shrink-0 text-muted">{fmtDateTime(f.created_at as string)}</span>
                 </li>
               );

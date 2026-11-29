@@ -54,9 +54,9 @@ export default async function CallsPage({ searchParams }: { searchParams: Promis
             return (
               <tr key={c.id as string}>
                 <td>{fmtDateTime(c.called_at as string)}</td>
-                <td><Link className="font-medium text-primary hover:underline" href={`/clienti/${c.customer_id}`}>{cu?.name ?? "—"}</Link>{ct ? <span className="block text-xs text-muted">{ct.full_name}</span> : null}</td>
+                <td><Link className="font-medium text-link hover:underline" href={`/clienti/${c.customer_id}`}>{cu?.name ?? "—"}</Link>{ct ? <span className="block text-xs text-muted">{ct.full_name}</span> : null}</td>
                 <td>{CALL_DIRECTION_LABEL[c.direction as keyof typeof CALL_DIRECTION_LABEL]}</td>
-                <td>{CALL_OUTCOME_LABEL[c.outcome as CallOutcome]}{c.follow_up_id ? <> · <Link className="text-primary hover:underline" href={`/followup/${c.follow_up_id}`}>follow-up</Link></> : null}</td>
+                <td>{CALL_OUTCOME_LABEL[c.outcome as CallOutcome]}{c.follow_up_id ? <> · <Link className="text-link hover:underline" href={`/followup/${c.follow_up_id}`}>follow-up</Link></> : null}</td>
                 <td>{c.duration_seconds == null ? "—" : `${Math.round((c.duration_seconds as number) / 60)} min`}</td>
                 <td>{c.user_id ? (names.get(c.user_id as string) ?? "—") : "—"}</td>
                 <td className="max-w-xs truncate text-sm text-muted" title={(c.notes as string | null) ?? undefined}>{(c.notes as string | null) ?? "—"}</td>

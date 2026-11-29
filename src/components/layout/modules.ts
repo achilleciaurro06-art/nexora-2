@@ -8,14 +8,14 @@ export type ModuleKey = "dashboard" | "clienti" | "preventivi" | "email" | "docu
 export type ModuleStyle = { icon: LucideIcon; chip: string; onDark: string; bar: string };
 
 const STYLE: Record<ModuleKey, Omit<ModuleStyle, "icon">> = {
-  dashboard: { chip: "bg-surface-blue text-primary", onDark: "text-[#8fb0ff]", bar: "bg-primary" },
-  clienti: { chip: "bg-surface-violet text-violet", onDark: "text-[#bda9ff]", bar: "bg-violet" },
-  preventivi: { chip: "bg-surface-blue text-primary", onDark: "text-[#8fb0ff]", bar: "bg-primary" },
-  email: { chip: "bg-surface-teal text-teal", onDark: "text-[#5fd9cf]", bar: "bg-teal" },
-  documenti: { chip: "bg-surface-amber text-warning", onDark: "text-[#fbc66b]", bar: "bg-warning" },
-  agenda: { chip: "bg-[#d8f0f8] text-[#0e7490]", onDark: "text-[#67d4ee]", bar: "bg-[#0e7490]" },
-  copilot: { chip: "bg-surface-blue text-primary", onDark: "text-sky", bar: "bg-sky" },
-  sistema: { chip: "bg-surface-slate text-[#475569]", onDark: "text-slate-400", bar: "bg-[#475569]" },
+  dashboard: { chip: "bg-primary text-white", onDark: "text-[#c4a8ff]", bar: "bg-primary" },
+  clienti: { chip: "bg-primary text-white", onDark: "text-[#c4a8ff]", bar: "bg-primary" },
+  preventivi: { chip: "bg-blue text-white", onDark: "text-[#8db8ff]", bar: "bg-blue" },
+  email: { chip: "bg-blue text-white", onDark: "text-[#8db8ff]", bar: "bg-blue" },
+  documenti: { chip: "bg-primary text-white", onDark: "text-[#c4a8ff]", bar: "bg-primary" },
+  agenda: { chip: "bg-blue text-white", onDark: "text-[#8db8ff]", bar: "bg-blue" },
+  copilot: { chip: "bg-gradient-to-br from-primary to-blue text-white", onDark: "text-sky", bar: "bg-primary" },
+  sistema: { chip: "bg-head text-white", onDark: "text-[#b3b0dd]", bar: "bg-head" },
 };
 const ICON: Record<ModuleKey, LucideIcon> = { dashboard: LayoutDashboard, clienti: Users, preventivi: FileText, email: Mail, documenti: FolderOpen, agenda: Clock, copilot: Sparkles, sistema: Settings };
 

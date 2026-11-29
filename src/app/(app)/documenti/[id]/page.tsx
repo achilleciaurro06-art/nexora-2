@@ -68,8 +68,8 @@ export default async function DocumentPage({ params }: { params: Promise<{ id: s
           <Card>
             <h2 className="mb-2 font-medium">Collegamenti</h2>
             <ul className="space-y-1 text-sm">
-              <li>Cliente: {doc.customer_id ? <Link className="text-primary hover:underline" href={`/clienti/${doc.customer_id}`}>{customers.find((c) => c.id === doc.customer_id)?.name ?? "apri"}</Link> : "—"}</li>
-              <li>Preventivo: {doc.quote_id && quote ? <Link className="text-primary hover:underline" href={`/preventivi/${doc.quote_id}`}>{(quote as { number: string }).number}</Link> : "—"}</li>
+              <li>Cliente: {doc.customer_id ? <Link className="text-link hover:underline" href={`/clienti/${doc.customer_id}`}>{customers.find((c) => c.id === doc.customer_id)?.name ?? "apri"}</Link> : "—"}</li>
+              <li>Preventivo: {doc.quote_id && quote ? <Link className="text-link hover:underline" href={`/preventivi/${doc.quote_id}`}>{(quote as { number: string }).number}</Link> : "—"}</li>
             </ul>
           </Card>
           {ANALYZABLE_MIMES.has(mime) && can(ctx.org.role, "ai:use") && canWrite && (
@@ -82,7 +82,7 @@ export default async function DocumentPage({ params }: { params: Promise<{ id: s
                   {(sugs ?? []).map((s) => (
                     <li key={s.id as string} className="flex items-center justify-between gap-2">
                       <span>{new Date(s.created_at as string).toLocaleDateString("it-IT")} <Badge>{s.status === "pending" ? "da rivedere" : s.status === "accepted" ? "bozza creata" : "scartata"}</Badge></span>
-                      {s.status === "pending" && <Link className="text-primary hover:underline" href={`/documenti/revisione/${s.id}`}>Rivedi</Link>}
+                      {s.status === "pending" && <Link className="text-link hover:underline" href={`/documenti/revisione/${s.id}`}>Rivedi</Link>}
                     </li>
                   ))}
                 </ul>

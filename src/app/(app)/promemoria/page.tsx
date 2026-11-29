@@ -108,7 +108,7 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
                   <div className="min-w-0 space-y-0.5">
                     <p className="flex flex-wrap items-center gap-2">
                       <Badge>{i.kind === "task" && i.type_key === "call" ? "Telefonata" : AGENDA_KIND_LABEL[i.kind]}</Badge>
-                      <Link className="truncate font-medium text-primary hover:underline" href={i.href}>{i.title}</Link>
+                      <Link className="truncate font-medium text-link hover:underline" href={i.href}>{i.title}</Link>
                       {urgent && <StatusChip tone="danger" icon={AlertTriangle}>Urgente</StatusChip>}
                       {i.is_open && (action ? <StatusChip tone="warning">Da fare ora</StatusChip> : <StatusChip tone="info" icon={CalendarClock}>Programmato</StatusChip>)}
                       {i.kind === "follow_up" && <FollowUpBadge status={i.status as FollowUpStatus} />}

@@ -114,7 +114,7 @@ export function WorkPanel({ threadId, hasCustomer, task, followUp, openTasks, op
     <div className="space-y-3 text-sm" data-testid="work-panel">
       <div>
         <p className="font-medium">Attività</p>
-        {task ? <p><a className="text-primary hover:underline" href={`/attivita/${task.id}`}>{task.title}</a></p> : (
+        {task ? <p><a className="text-link hover:underline" href={`/attivita/${task.id}`}>{task.title}</a></p> : (
           <>
             <Button size="sm" variant="outline" disabled={pending} onClick={() => act(() => createTaskFromEmailAction(threadId, null, new FormData()), "Attività creata")}>Crea attività dalla conversazione</Button>
             {openTasks.length > 0 && (
@@ -125,7 +125,7 @@ export function WorkPanel({ threadId, hasCustomer, task, followUp, openTasks, op
       </div>
       <div>
         <p className="font-medium">Follow-up</p>
-        {followUp ? <p><a className="text-primary hover:underline" href={`/followup/${followUp.id}`}>{followUp.title}</a></p> : !hasCustomer ? <p className="text-muted">Collega prima la conversazione a un cliente.</p> : (
+        {followUp ? <p><a className="text-link hover:underline" href={`/followup/${followUp.id}`}>{followUp.title}</a></p> : !hasCustomer ? <p className="text-muted">Collega prima la conversazione a un cliente.</p> : (
           <>
             <Button size="sm" variant="outline" disabled={pending} onClick={() => act(() => createFollowUpFromEmailAction(threadId, null, new FormData()), "Follow-up creato")}>Crea follow-up (tra 3 giorni)</Button>
             {openFollowUps.length > 0 && (

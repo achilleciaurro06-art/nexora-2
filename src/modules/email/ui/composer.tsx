@@ -109,7 +109,7 @@ export function Composer({ accounts, defaults, templates, vars, lockAccount, quo
         </div>
         <Label htmlFor="to">A</Label>
         <div><Input id="to" name="to" value={to} onChange={(e) => { setTo(e.target.value); touch(); }} placeholder="nome@azienda.it, altro@azienda.it" autoComplete="off" />{err("to") && <p className="mt-1 text-xs text-danger">{err("to")}</p>}
-          {!showCc && <button type="button" className="mt-1 text-xs text-primary hover:underline" onClick={() => setShowCc(true)}>Aggiungi Cc / Ccn</button>}</div>
+          {!showCc && <button type="button" className="mt-1 text-xs text-link hover:underline" onClick={() => setShowCc(true)}>Aggiungi Cc / Ccn</button>}</div>
         {showCc && <>
           <Label htmlFor="cc">Cc</Label><div><Input id="cc" name="cc" value={cc} onChange={(e) => { setCc(e.target.value); touch(); }} autoComplete="off" />{err("cc") && <p className="mt-1 text-xs text-danger">{err("cc")}</p>}</div>
           <Label htmlFor="bcc">Ccn</Label><div><Input id="bcc" name="bcc" value={bcc} onChange={(e) => { setBcc(e.target.value); touch(); }} autoComplete="off" />{err("bcc") && <p className="mt-1 text-xs text-danger">{err("bcc")}</p>}</div>
@@ -129,7 +129,7 @@ export function Composer({ accounts, defaults, templates, vars, lockAccount, quo
           <Button type="button" size="sm" variant="ghost" title="Inserisci link" aria-label="Inserisci link" onMouseDown={(e) => e.preventDefault()} onClick={() => { const u = window.prompt("Indirizzo del link (https://…)"); if (u && /^(https?:\/\/|mailto:)/i.test(u.trim())) { document.execCommand("createLink", false, u.trim()); touch(); } }}>Link</Button>
         </div>
         <div ref={editor} contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true" aria-label="Testo del messaggio" data-testid="editor" onInput={touch}
-          className="min-h-56 rounded-b-md border border-border bg-card p-3 text-sm focus-visible:outline-2 focus-visible:outline-primary [&_blockquote]:ml-2 [&_blockquote]:border-l-4 [&_blockquote]:border-border [&_blockquote]:pl-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-primary [&_a]:underline"
+          className="min-h-56 rounded-b-md border border-border bg-card p-3 text-sm focus-visible:outline-2 focus-visible:outline-primary [&_blockquote]:ml-2 [&_blockquote]:border-l-4 [&_blockquote]:border-border [&_blockquote]:pl-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_a]:text-link [&_a]:underline"
           dangerouslySetInnerHTML={{ __html: defaults.bodyHtml }} />
       </div>
 

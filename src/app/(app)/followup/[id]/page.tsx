@@ -57,8 +57,8 @@ export default async function FollowUpPage({ params }: { params: Promise<{ id: s
         <Badge>Priorità {PRIORITY_LABEL[f.priority as keyof typeof PRIORITY_LABEL].toLowerCase()}</Badge>
         {f.assignee_id && <Badge>Responsabile: {names.get(f.assignee_id as string) ?? "—"}</Badge>}
         {(cust as { archived_at?: string | null } | null)?.archived_at && <Badge>Cliente archiviato</Badge>}
-        {f.quote_id && <Link className="text-primary underline" href={`/preventivi/${f.quote_id}`}>Preventivo collegato</Link>}
-        {f.source_task_id && <Link className="text-primary underline" href={`/attivita/${f.source_task_id}`}>Da attività</Link>}
+        {f.quote_id && <Link className="text-link underline" href={`/preventivi/${f.quote_id}`}>Preventivo collegato</Link>}
+        {f.source_task_id && <Link className="text-link underline" href={`/attivita/${f.source_task_id}`}>Da attività</Link>}
       </div>
       {help && <p className="mb-4 text-sm text-muted">{help}</p>}
       <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">

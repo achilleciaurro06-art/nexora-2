@@ -26,7 +26,7 @@ export default async function PriceListsPage() {
           {lists.length === 0 && <li className="p-4 text-muted">Nessun listino.</li>}
           {lists.map((l) => (
             <li key={l.id} className="flex items-center justify-between gap-3 p-3">
-              <Link className="font-medium text-primary hover:underline" href={`/catalogo/listini/${l.id}`}>{l.name}</Link>
+              <Link className="font-medium text-link hover:underline" href={`/catalogo/listini/${l.id}`}>{l.name}</Link>
               <span className="text-xs text-muted">{n(counts.data, l.id)} prezzi · {n(customers.data, l.id)} clienti{l.active ? "" : " · non attivo"}</span>
             </li>
           ))}

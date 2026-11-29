@@ -68,7 +68,7 @@ export default async function CopilotPage({ searchParams }: { searchParams: Prom
             <Card className="p-4">
               <h2 className="mb-2 text-sm font-semibold">Contesto della conversazione</h2>
               {sourcesAll.length === 0 ? <p className="text-sm text-muted">Quando il Copilot consulta i tuoi dati, qui compaiono le fonti realmente utilizzate.</p> : (
-                <ul className="space-y-1.5 text-sm" data-testid="context-sources">{sourcesAll.map((x, i) => <li key={i}>{x.href ? <Link className="text-primary hover:underline" href={x.href}>{x.label}</Link> : x.label}</li>)}</ul>
+                <ul className="space-y-1.5 text-sm" data-testid="context-sources">{sourcesAll.map((x, i) => <li key={i}>{x.href ? <Link className="text-link hover:underline" href={x.href}>{x.label}</Link> : x.label}</li>)}</ul>
               )}
             </Card>
             <CreditsPanel quota={quota ? { limit: Number(quota.monthly_token_limit), used: Number(quota.tokens_used), inputPrice: quota.input_price_micro_per_mtok === null ? null : Number(quota.input_price_micro_per_mtok), outputPrice: quota.output_price_micro_per_mtok === null ? null : Number(quota.output_price_micro_per_mtok) } : null}

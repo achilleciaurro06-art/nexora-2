@@ -8,12 +8,12 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground shadow-card hover:bg-primary-hover",
-        outline: "border border-border bg-card text-foreground shadow-card hover:border-primary/40 hover:bg-subtle",
+        outline: "border border-input bg-card text-foreground shadow-card hover:border-primary hover:bg-subtle",
         ghost: "text-foreground hover:bg-foreground/[0.06]",
         danger: "bg-danger text-white shadow-card hover:opacity-90",
         dark: "bg-carbon text-white hover:bg-carbon-2",
         /** assistente AI: accento blu elettrico, riconoscibile ma non invadente */
-        ai: "border border-primary/30 bg-primary/[0.07] text-primary hover:border-primary/60 hover:bg-primary/[0.13]",
+        ai: "border border-primary bg-gradient-to-r from-primary to-blue text-white shadow-card hover:brightness-110",
       },
       size: { default: "h-10 px-4", sm: "h-8 px-3 text-xs", lg: "h-11 px-6 text-[0.95rem]" },
     },

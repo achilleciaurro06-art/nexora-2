@@ -61,10 +61,10 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
             {products.map((p) => (
               <tr key={p.id}>
                 <td className="text-muted">{p.code ?? "—"}</td>
-                <td><Link className="font-medium text-primary hover:underline" href={`/catalogo/${p.id}`}>{p.name}</Link></td>
+                <td><Link className="font-medium text-link hover:underline" href={`/catalogo/${p.id}`}>{p.name}</Link></td>
                 <td>{p.kind === "service" ? "Servizio" : "Prodotto"}</td><td>{p.category ? <Badge>{p.category}</Badge> : "—"}</td><td>{p.unit}</td>
                 <td className="text-right font-medium">{formatEur(p.unit_price_cents)}</td><td className="text-right">{p.vat_rate}%</td>
-                <td>{p.active ? <Badge className="border-success/30 bg-success/10 text-success">Attivo</Badge> : <span className="text-muted">Non attivo</span>}</td>
+                <td>{p.active ? <Badge className="border-success bg-success text-white">Attivo</Badge> : <span className="text-muted">Non attivo</span>}</td>
               </tr>
             ))}
           </tbody>

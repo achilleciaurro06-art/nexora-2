@@ -68,7 +68,7 @@ export default async function ThreadPage({ params, searchParams }: { params: Pro
                 <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 p-3 text-sm">
                   <span className="min-w-0 truncate"><strong>{m.direction === "inbound" ? from : `Tu (${m.from_address})`}</strong><span className="text-muted"> · {m.snippet as string}</span></span>
                   <span className="flex shrink-0 items-center gap-2 text-xs text-muted">
-                    {m.status === "failed" && <Badge className="border-danger text-danger">Invio non confermato</Badge>}
+                    {m.status === "failed" && <Badge className="border-danger bg-danger text-white">Invio non confermato</Badge>}
                     {m.status === "sending" && <Badge>Invio in corso</Badge>}
                     {m.direction === "outbound" && m.status === "sent" && <Badge>Inviata</Badge>}
                     {fmtDateTime(m.message_at as string)}
@@ -89,7 +89,7 @@ export default async function ThreadPage({ params, searchParams }: { params: Pro
                     <ul className="space-y-1 text-sm" data-testid="attachments">
                       {files.map((f) => (
                         <li key={f.id as string} className="flex flex-wrap items-center gap-2">
-                          <a className="text-primary hover:underline" href={`/email/allegati/${f.id}`} download>📎 {f.filename as string}</a>
+                          <a className="text-link hover:underline" href={`/email/allegati/${f.id}`} download>📎 {f.filename as string}</a>
                           <span className="text-xs text-muted">{fmtBytes(Number(f.size_bytes))}</span>
                           {canWrite && <SaveAttachmentButton id={f.id as string} name={f.filename as string} />}
                         </li>
@@ -111,10 +111,10 @@ export default async function ThreadPage({ params, searchParams }: { params: Pro
         <div className="space-y-4">
           <Card>
             <h3 className="mb-2 font-medium">Cliente</h3>
-            {customer ? <p className="mb-2 text-sm" data-testid="linked-customer"><Link className="text-primary hover:underline" href={`/clienti/${customer.id}`}>{customer.name}</Link>{customer.archived_at ? " (archiviato)" : ""} <span className="text-xs text-muted">· {t.link_status === "auto" ? "collegata in automatico" : t.link_status === "manual" ? "collegata a mano" : ""}</span></p> : <p className="mb-2 text-sm text-muted">Non collegata a un cliente.</p>}
+            {customer ? <p className="mb-2 text-sm" data-testid="linked-customer"><Link className="text-link hover:underline" href={`/clienti/${customer.id}`}>{customer.name}</Link>{customer.archived_at ? " (archiviato)" : ""} <span className="text-xs text-muted">· {t.link_status === "auto" ? "collegata in automatico" : t.link_status === "manual" ? "collegata a mano" : ""}</span></p> : <p className="mb-2 text-sm text-muted">Non collegata a un cliente.</p>}
             {t.link_status === "suggested" && !t.customer_id && candidates.length > 0 && canWrite && <div className="mb-3"><SuggestionList threadId={threadId} candidates={candidates} /></div>}
             {canWrite ? <LinkForm threadId={threadId} customers={customers.map((c) => ({ id: c.id, name: c.name }))} quotes={(quotes ?? []) as { id: string; number: string; title: string | null }[]} current={{ customerId: t.customer_id as string | null, contactId: t.contact_id as string | null, quoteId: t.quote_id as string | null }} /> : null}
-            {t.quote_id && <p className="mt-2 text-sm"><Link className="text-primary hover:underline" href={`/preventivi/${t.quote_id}`}>Vai al preventivo collegato</Link></p>}
+            {t.quote_id && <p className="mt-2 text-sm"><Link className="text-link hover:underline" href={`/preventivi/${t.quote_id}`}>Vai al preventivo collegato</Link></p>}
           </Card>
           {canWrite && <Card className="[&_button]:h-auto [&_button]:min-h-8 [&_button]:whitespace-normal [&_button]:py-1.5 [&_button]:text-left"><h3 className="mb-2 font-medium">Lavoro collegato</h3><WorkPanel threadId={threadId} hasCustomer={!!t.customer_id} task={taskRow.data as { id: string; title: string } | null} followUp={fuRow.data as { id: string; title: string } | null} openTasks={(openTasks ?? []) as { id: string; title: string }[]} openFollowUps={(openFus ?? []) as { id: string; title: string }[]} /></Card>}
           {lastMsg && can(ctx.org.role, "ai:use") && <Card><h3 className="mb-2 flex items-center gap-1.5 font-medium"><Sparkles className="size-4 text-primary" aria-hidden />Copilot AI</h3><div className="mb-3 flex flex-wrap gap-2"><AskCopilotButton question="Riassumi questa conversazione" label="Riassumi" /><AskCopilotButton question="Preparami una risposta professionale a questa conversazione" label="Prepara una risposta" /><AskCopilotButton question="Quali richieste e obiezioni commerciali ci sono in questa conversazione?" label="Richieste e obiezioni" /><AskCopilotButton question="Suggerisci un'attività collegata a questa conversazione" label="Suggerisci un'attività" /></div><AnalysisPanel messageId={lastMsg.id as string} threadId={threadId} canCreateFollowUp={!!t.customer_id} hasTask={!!t.task_id} hasFollowUp={!!t.follow_up_id} /></Card>}

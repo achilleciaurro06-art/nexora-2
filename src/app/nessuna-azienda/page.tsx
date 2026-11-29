@@ -13,7 +13,7 @@ export default function NoOrganizationPage() {
           Il tuo account non appartiene ancora a nessuna organizzazione. Usa il codice di attivazione ricevuto oppure
           chiedi un invito a un amministratore della tua azienda.
         </p>
-        <a className="mb-3 block text-sm text-primary underline" href="/attivazione">Ho un codice di attivazione</a>
+        <a className="mb-3 block text-sm text-link underline" href="/attivazione">Ho un codice di attivazione</a>
         <form action={logoutAction}><Button variant="outline" className="w-full">Esci</Button></form>
       </div>
     </main>

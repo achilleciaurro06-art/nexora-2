@@ -12,7 +12,7 @@ function InsightItem({ i, fresh, canWrite }: { i: InsightRow; fresh: boolean; ca
     <li className="rounded-md border border-border p-3 text-sm" data-testid="insight" data-rule={i.rule}>
       <div className="mb-1 flex flex-wrap items-center gap-1.5">
         {fresh && <Badge className="border-primary text-primary">Nuovo</Badge>}
-        <Badge className={i.priority === "high" ? "border-danger text-danger" : ""}>{PRIO_LABEL[i.priority]}</Badge>
+        <Badge className={i.priority === "high" ? "border-danger bg-danger text-white" : ""}>{PRIO_LABEL[i.priority]}</Badge>
       </div>
       <p className="font-medium">{i.title}</p>
       <p className="mt-0.5 text-muted">{i.description}</p>
@@ -22,7 +22,7 @@ function InsightItem({ i, fresh, canWrite }: { i: InsightRow; fresh: boolean; ca
         {i.evidence.length > 0 && <p className="mt-1">Dati: {i.evidence.map((e, k) => <span key={k}>{k > 0 && " · "}{e.href ? <Link className="underline" href={e.href}>{e.label}</Link> : e.label}</span>)}</p>}
         <p className="mt-1 text-muted">Generato il {new Date(i.generated_at).toLocaleDateString("it-IT")} dalle regole di NEXORA sui dati registrati (non è una previsione).</p>
       </details>
-      {i.action_href && <p className="mt-2"><Link href={i.action_href} className="text-primary underline">{i.action_label ?? "Apri"}</Link></p>}
+      {i.action_href && <p className="mt-2"><Link href={i.action_href} className="text-link underline">{i.action_label ?? "Apri"}</Link></p>}
       <InsightControls id={i.id} question={i.copilot_question} canWrite={canWrite} />
     </li>
   );

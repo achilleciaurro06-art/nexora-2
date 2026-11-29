@@ -61,7 +61,7 @@ export async function CustomerAiPanel({ db, orgId, customerId, customerName, can
       <ul className="mt-2 space-y-1 text-sm" data-testid="customer-ai-summary">
         <li>Preventivi: {qs.length} ({n("accepted")} accettati, {n("sent")} inviati, {n("rejected")} rifiutati). Accettato {formatEur(accepted)}; fatture registrate {formatEur(billed)}.</li>
         <li>Ultima attività registrata: {lastEvent ? `${idle} giorni fa (${fmtDay(lastEvent.slice(0, 10))})` : "nessuna"}.</li>
-        <li>Email collegate: {(threads ?? []).length} conversazioni{(threads ?? []).length ? <> · <Link className="text-primary hover:underline" href="?tab=documenti">vedi comunicazioni</Link></> : ""}.</li>
+        <li>Email collegate: {(threads ?? []).length} conversazioni{(threads ?? []).length ? <> · <Link className="text-link hover:underline" href="?tab=documenti">vedi comunicazioni</Link></> : ""}.</li>
       </ul>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div><h3 className="text-sm font-medium">Attenzione</h3>{attention.length ? <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-danger" data-testid="customer-ai-attention">{attention.map((t, i) => <li key={i}>{t}</li>)}</ul> : <p className="mt-1 text-sm text-muted">Nessuna criticità rilevata.</p>}</div>

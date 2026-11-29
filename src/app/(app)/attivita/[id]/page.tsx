@@ -63,14 +63,14 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
         <Badge>{STATUS_LABEL[task.status as keyof typeof STATUS_LABEL]}</Badge>
         <Badge>Priorità {PRIORITY_LABEL[task.priority as keyof typeof PRIORITY_LABEL].toLowerCase()}</Badge>
-        {task.due_at && <Badge className={overdue ? "border-danger text-danger" : ""}>{overdue ? "Scaduta il " : "Scade il "}{task.due_has_time ? fmtDateTime(task.due_at as string) : fmtDate(task.due_at as string)}</Badge>}
+        {task.due_at && <Badge className={overdue ? "border-danger bg-danger text-white" : ""}>{overdue ? "Scaduta il " : "Scade il "}{task.due_has_time ? fmtDateTime(task.due_at as string) : fmtDate(task.due_at as string)}</Badge>}
         {task.assignee_id && <Badge>Assegnata a {names.get(task.assignee_id as string) ?? "—"}</Badge>}
         {customer && ((customer as { deleted_at: string | null }).deleted_at
           ? <span className="text-muted">Cliente: {(customer as { name: string }).name} (rimosso)</span>
-          : <Link className="text-primary underline" href={`/clienti/${task.customer_id}`}>Cliente: {(customer as { name: string }).name}</Link>)}
+          : <Link className="text-link underline" href={`/clienti/${task.customer_id}`}>Cliente: {(customer as { name: string }).name}</Link>)}
         {quote && ((quote as { deleted_at: string | null }).deleted_at
           ? <span className="text-muted">Preventivo {(quote as { number: string }).number} (rimosso)</span>
-          : <Link className="text-primary underline" href={`/preventivi/${task.quote_id}`}>Preventivo {(quote as { number: string }).number}</Link>)}
+          : <Link className="text-link underline" href={`/preventivi/${task.quote_id}`}>Preventivo {(quote as { number: string }).number}</Link>)}
       </div>
       <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
         <Card>

@@ -59,10 +59,10 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   };
   const withOpen = customers.filter((c) => (qc.get(c.id)?.open ?? 0) > 0).length;
   const kpis = [
-    { label: archived ? "Archiviati" : "Clienti", value: customers.length, tone: archived ? "slate" : "violet", ink: archived ? "text-foreground" : "text-violet" },
-    { label: "Con preventivi aperti", value: withOpen, tone: "amber", ink: "text-warning" },
-    { label: "Potenziali", value: customers.filter((c) => c.status === "lead").length, tone: "blue", ink: "text-primary" },
-    { label: "Attivi", value: customers.filter((c) => c.status === "active").length, tone: "green", ink: "text-success" },
+    { label: archived ? "Archiviati" : "Clienti", value: customers.length, tone: archived ? "slate" : "violet", ink: "text-white" },
+    { label: "Con preventivi aperti", value: withOpen, tone: "amber", ink: "text-white" },
+    { label: "Potenziali", value: customers.filter((c) => c.status === "lead").length, tone: "blue", ink: "text-white" },
+    { label: "Attivi", value: customers.filter((c) => c.status === "active").length, tone: "green", ink: "text-white" },
   ];
 
   return (
@@ -72,7 +72,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       {sp.eliminato && <div className="mb-4"><Alert kind="success">Cliente eliminato definitivamente.</Alert></div>}
 
       <dl className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Indicatori dell'elenco">
-        {kpis.map((k) => <Card key={k.label} tone={k.tone as "violet" | "amber" | "blue" | "green" | "slate"} className="px-4 py-3"><dt className="text-xs font-semibold text-foreground/70">{k.label}</dt><dd className={`mt-0.5 text-2xl font-bold tabular-nums ${k.ink}`}>{k.value}</dd></Card>)}
+        {kpis.map((k) => <Card key={k.label} tone={k.tone as "violet" | "amber" | "blue" | "green" | "slate"} className="px-4 py-3"><dt className="text-xs font-semibold text-white">{k.label}</dt><dd className={`mt-0.5 text-2xl font-bold tabular-nums ${k.ink}`}>{k.value}</dd></Card>)}
       </dl>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -100,12 +100,12 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                 <td>
                   <Link className="flex items-center gap-3" href={`/clienti/${c.id}`}>
                     <Avatar name={c.name} size={34} />
-                    <span className="min-w-0"><span className="block truncate font-medium text-primary hover:underline">{c.name}</span><span className="block truncate text-xs text-muted">{CUSTOMER_TYPE_LABEL[c.customer_type ?? "company"]}{c.city ? ` · ${c.city}` : ""}</span></span>
+                    <span className="min-w-0"><span className="block truncate font-medium text-link hover:underline">{c.name}</span><span className="block truncate text-xs text-muted">{CUSTOMER_TYPE_LABEL[c.customer_type ?? "company"]}{c.city ? ` · ${c.city}` : ""}</span></span>
                   </Link>
                 </td>
                 <td><span className="block">{c.email ?? "—"}</span><span className="block text-xs text-muted">{c.phone ?? "—"}</span></td>
-                <td>{n ? <span><span className="font-medium">{n.n}</span>{n.open > 0 && <span className="ml-1.5 rounded-sm bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary">{n.open} aperti</span>}</span> : <span className="text-muted">0</span>}</td>
-                <td>{archived ? (c.archived_at ? new Date(c.archived_at).toLocaleDateString("it-IT") : "—") : <Badge className={c.status === "active" ? "border-success/30 bg-success/10 text-success" : c.status === "lead" ? "border-primary/30 bg-primary/10 text-primary" : ""}>{STATUS[c.status]}</Badge>}</td>
+                <td>{n ? <span><span className="font-medium">{n.n}</span>{n.open > 0 && <span className="ml-1.5 rounded-sm bg-warning px-1.5 py-0.5 text-xs font-semibold text-white">{n.open} aperti</span>}</span> : <span className="text-muted">0</span>}</td>
+                <td>{archived ? (c.archived_at ? new Date(c.archived_at).toLocaleDateString("it-IT") : "—") : <Badge className={c.status === "active" ? "border-success bg-success text-white" : c.status === "lead" ? "border-blue bg-blue text-white" : "border-neutral bg-neutral text-white"}>{STATUS[c.status]}</Badge>}</td>
                 {canWrite && (
                   <td className="text-right">
                     {archived
