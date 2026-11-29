@@ -72,7 +72,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       {sp.eliminato && <div className="mb-4"><Alert kind="success">Cliente eliminato definitivamente.</Alert></div>}
 
       <dl className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Indicatori dell'elenco">
-        {kpis.map((k) => <Card key={k.label} tone={k.tone as "violet" | "amber" | "blue" | "green" | "slate"} className="px-4 py-3"><dt className="text-xs font-semibold text-white">{k.label}</dt><dd className={`mt-0.5 text-2xl font-bold tabular-nums ${k.ink}`}>{k.value}</dd></Card>)}
+        {kpis.map((k) => <Card key={k.label} tone={k.tone as "violet" | "amber" | "blue" | "green" | "slate"} className="px-4 py-3"><dt className="text-sm font-bold text-white">{k.label}</dt><dd className={`mt-0.5 text-2xl font-bold tabular-nums ${k.ink}`}>{k.value}</dd></Card>)}
       </dl>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

@@ -105,6 +105,19 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .nx-sheen { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.65) 50%, transparent 60%); background-size: 280% 100%; background-position: 140% 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; animation: nx-sheen 1.6s cubic-bezier(0.2, 0.6, 0.2, 1) 0.7s 1 both; }
 @media (prefers-reduced-motion: reduce) { .nx-drift, .nx-twinkle, .nx-rise, .nx-mark-in { animation: none; } .nx-sheen { display: none; } }
 
+/* ------------------------------------------------------------ titoli delle sezioni
+   Titoli di card e di sezione più grandi, con un segno viola che li rende riconoscibili a colpo d'occhio
+   (regola non a livello «utilities»: prevale sulle dimensioni testo già presenti nei componenti). */
+main h2:not(.sr-only) { font-size: 1.45rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; color: var(--foreground); }
+main h2:not(.sr-only)::before { content: ""; display: inline-block; width: 5px; height: 1.05em; margin-right: 0.6rem; vertical-align: -0.14em; border-radius: 2px; background: var(--primary); }
+main h3:not(.sr-only):not(.uppercase) { font-size: 1.08rem; line-height: 1.35; font-weight: 700; }
+/* titoli DENTRO le card (h2 o h3): stessa dimensione e stesso segno, così ogni card si legge a colpo d'occhio */
+main :is(.rounded-lg, .rounded-xl) :is(h2, h3):not(.sr-only):not(.uppercase) { font-size: 1.22rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; color: var(--foreground); }
+main :is(.rounded-lg, .rounded-xl) h3:not(.sr-only):not(.uppercase)::before { content: ""; display: inline-block; width: 5px; height: 1.05em; margin-right: 0.6rem; vertical-align: -0.14em; border-radius: 2px; background: var(--primary); }
+main .nx-surface-dark h2:not(.sr-only) { color: #fff; }
+main .nx-surface-dark h2:not(.sr-only)::before { background: var(--sky); }
+@media (max-width: 640px) { main h2:not(.sr-only) { font-size: 1.25rem; } main :is(.rounded-lg, .rounded-xl) :is(h2, h3):not(.sr-only):not(.uppercase) { font-size: 1.12rem; } }
+
 /* transizioni coerenti (150–200 ms) */
 .nx-t { transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease), opacity 160ms var(--ease), transform 160ms var(--ease); }
 

@@ -165,10 +165,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <section aria-label="Il lavoro di oggi" className="mb-8" data-testid="today-work">
         <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-semibold">Cosa fare oggi</h2><Link className="text-sm font-medium text-link hover:underline" href="/promemoria">Apri i promemoria</Link></div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Link href="/promemoria?vista=oggi"><Card tone="violet" className="nx-t h-full p-4 hover:brightness-110"><p className="text-sm font-semibold">Da completare oggi</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-today">{ac.today}</p><p className="mt-0.5 text-xs font-medium text-white">{mineToday} assegnati a te</p></Card></Link>
-          <Link href="/promemoria?vista=ritardo"><Card tone={ac.overdue > 0 ? "red" : "slate"} className="nx-t h-full p-4 hover:brightness-110"><p className="text-sm font-semibold">Scaduti</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-overdue">{ac.overdue}</p><p className="mt-0.5 text-xs font-medium text-white">{ac.urgent} urgenti</p></Card></Link>
-          <Link href="/followup"><Card tone="amber" className="nx-t h-full p-4 hover:brightness-110"><p className="text-sm font-semibold">Follow-up da effettuare</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-followups">{followUpsDue}</p><p className="mt-0.5 text-xs font-medium text-white">con data di oggi o passata</p></Card></Link>
-          <Link href="/appuntamenti?vista=elenco"><Card tone="blue" className="nx-t h-full p-4 hover:brightness-110"><p className="text-sm font-semibold">Appuntamenti (7 giorni)</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-appointments">{nextApps.length}</p><p className="mt-0.5 text-xs font-medium text-white">{nextApps[0] ? `Prossimo: ${fmtDay(nextApps[0].when_date!)} ${fmtTime(nextApps[0].when_at!)}` : "nessuno in programma"}</p></Card></Link>
+          <Link href="/promemoria?vista=oggi"><Card tone="violet" className="nx-t h-full p-4 hover:brightness-110"><p className="text-base font-bold">Da completare oggi</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-today">{ac.today}</p><p className="mt-0.5 text-xs font-medium text-white">{mineToday} assegnati a te</p></Card></Link>
+          <Link href="/promemoria?vista=ritardo"><Card tone={ac.overdue > 0 ? "red" : "slate"} className="nx-t h-full p-4 hover:brightness-110"><p className="text-base font-bold">Scaduti</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-overdue">{ac.overdue}</p><p className="mt-0.5 text-xs font-medium text-white">{ac.urgent} urgenti</p></Card></Link>
+          <Link href="/followup"><Card tone="amber" className="nx-t h-full p-4 hover:brightness-110"><p className="text-base font-bold">Follow-up da effettuare</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-followups">{followUpsDue}</p><p className="mt-0.5 text-xs font-medium text-white">con data di oggi o passata</p></Card></Link>
+          <Link href="/appuntamenti?vista=elenco"><Card tone="blue" className="nx-t h-full p-4 hover:brightness-110"><p className="text-base font-bold">Appuntamenti (7 giorni)</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-appointments">{nextApps.length}</p><p className="mt-0.5 text-xs font-medium text-white">{nextApps[0] ? `Prossimo: ${fmtDay(nextApps[0].when_date!)} ${fmtTime(nextApps[0].when_at!)}` : "nessuno in programma"}</p></Card></Link>
         </div>
         <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
           <Card>
@@ -230,7 +230,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           const Icon = k.icon;
           const body = (
             <Card tone={k.tone} className="nx-t h-full hover:brightness-110">
-              <div className="flex items-start justify-between"><p className="text-sm font-semibold text-white">{k.label}</p><span className="inline-flex size-9 items-center justify-center rounded-md bg-white text-head"><Icon className="size-[18px]" /></span></div>
+              <div className="flex items-start justify-between"><p className="text-base font-bold text-white">{k.label}</p><span className="inline-flex size-9 items-center justify-center rounded-md bg-white text-head"><Icon className="size-[18px]" /></span></div>
               <p className={`mt-3 text-[2.1rem] font-bold leading-none tracking-tight tabular-nums ${k.ink}`}>{k.value}</p>
               {k.sub && <p className="mt-2 text-xs font-medium text-white">{k.sub}</p>}
             </Card>
