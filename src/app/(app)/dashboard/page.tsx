@@ -22,7 +22,8 @@ import { DashboardChat } from "@/modules/copilot/ui/dashboard-chat";
 import { DigitalTexture } from "@/components/brand/digital-texture";
 import { Avatar } from "@/components/ui/avatar";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { Bell, ChevronRight, FileText, Plus, Target, Upload, Users, Wallet } from "lucide-react";
+import { AlertTriangle, Bell, CalendarClock, CheckSquare, ChevronRight, FileText, Plus, Repeat, Target, Upload, Users, Wallet } from "lucide-react";
+import { PixelFade } from "@/components/brand/pixel-fade";
 import { quoteStatusBar } from "@/components/ui/status-badge";
 
 export const metadata = { title: "Dashboard" };
@@ -120,10 +121,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const one = <T,>(v: T | T[] | null | undefined): T | null => (Array.isArray(v) ? (v[0] ?? null) : (v ?? null));
 
   const mainKpis = [
-    { label: "Valore dei preventivi", value: formatEur(issuedCents), sub: "emessi (non è fatturato)", href: "/preventivi", icon: Wallet, tone: "blue" as const, ink: "text-white" },
-    { label: "Preventivi in attesa", value: formatEur(sum("sent")), sub: `${count("sent")} attivi · ${count("draft")} in preparazione`, href: "/preventivi?status=sent", icon: FileText, tone: "amber" as const, ink: "text-white" },
-    { label: "Clienti", value: String(customers.count ?? 0), sub: "attivi", href: "/clienti", icon: Users, tone: "violet" as const, ink: "text-white" },
-    { label: "Tasso di accettazione", value: rate === null ? "—" : `${rate}%`, sub: decided ? `${decided} preventivi decisi` : "nessun dato", icon: Target, tone: "green" as const, ink: "text-white" },
+    { label: "Valore dei preventivi", value: formatEur(issuedCents), sub: "emessi (non è fatturato)", href: "/preventivi", icon: Wallet, bar: "bg-blue", chip: "bg-blue" },
+    { label: "Preventivi in attesa", value: formatEur(sum("sent")), sub: `${count("sent")} attivi · ${count("draft")} in preparazione`, href: "/preventivi?status=sent", icon: FileText, bar: "bg-gradient-to-r from-warning to-warning-bright", chip: "bg-gradient-to-br from-warning to-warning-bright" },
+    { label: "Clienti", value: String(customers.count ?? 0), sub: "attivi", href: "/clienti", icon: Users, bar: "bg-gradient-to-r from-primary to-[#a56bff]", chip: "nx-grad-brand" },
+    { label: "Tasso di accettazione", value: rate === null ? "—" : `${rate}%`, sub: decided ? `${decided} preventivi decisi` : "nessun dato", icon: Target, bar: "bg-gradient-to-r from-success to-[#27c77c]", chip: "bg-gradient-to-br from-success to-[#27c77c]" },
   ];
   const secondary = [
     { label: `Accettati ${year}`, value: formatEur(acceptedYear), href: "/preventivi?status=accepted" },
@@ -136,10 +137,11 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       {/* intestazione scura compatta con trama digitale discreta */}
       <header className="nx-surface-dark relative -mx-4 -mt-4 mb-6 overflow-hidden rounded-b-xl px-5 py-6 md:-mx-8 md:-mt-8 md:px-8" data-testid="dash-header">
         <DigitalTexture intensity="low" />
+        <PixelFade side="right" tone="cyan" size={10} className="right-3 opacity-70 [mask-image:linear-gradient(to_left,black,transparent)] max-md:hidden" />
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-sky/90">{ctx.org.name}</p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-white md:text-[1.7rem]">{greeting}{firstName ? `, ${firstName}` : ""}</h1>
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-white md:text-[1.85rem]">{greeting}{firstName ? `, ${firstName}` : ""}</h1>
             <p className="mt-0.5 text-sm text-slate-300">Panoramica di {ctx.org.name}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -151,9 +153,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             </nav>
             {canWriteData && (
               <>
-                <Link href="/clienti/nuovo" className={`${buttonVariants({ size: "default", variant: "ghost" })} border border-white/50 text-white hover:bg-white/15`}><Users className="size-4" />Nuovo cliente</Link>
-                <Link href="/documenti" className={`${buttonVariants({ size: "default", variant: "ghost" })} border border-white/50 text-white hover:bg-white/15`}><Upload className="size-4" />Carica documento</Link>
-                <Link href="/preventivi/nuovo" className={`${buttonVariants({ size: "default", variant: "ghost" })} bg-white text-primary font-semibold hover:bg-[#efe9ff]`}><Plus className="size-4" />Nuovo preventivo</Link>
+                <Link href="/clienti/nuovo" className={buttonVariants({ size: "default", variant: "glass" })}><Users className="size-4" />Nuovo cliente</Link>
+                <Link href="/documenti" className={buttonVariants({ size: "default", variant: "glass" })}><Upload className="size-4" />Carica documento</Link>
+                <Link href="/preventivi/nuovo" className={buttonVariants({ size: "default", variant: "light" })}><Plus className="size-4" />Nuovo preventivo</Link>
               </>
             )}
             <Link href="/notifiche" aria-label="Apri le notifiche" className="nx-t relative rounded-md border border-white/15 p-2.5 text-slate-200 hover:bg-white/10"><Bell className="size-[18px]" />{(unreadCount ?? 0) > 0 && <span className="absolute -right-1 -top-1 min-w-4 rounded-sm bg-sky px-1 text-center text-[10px] font-bold text-carbon">{unreadCount}</span>}</Link>
@@ -164,17 +166,17 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
       <section aria-label="Il lavoro di oggi" className="mb-8" data-testid="today-work">
         <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-semibold">Cosa fare oggi</h2><Link className="text-sm font-medium text-link hover:underline" href="/promemoria">Apri i promemoria</Link></div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Link href="/promemoria?vista=oggi"><Card tone="violet" className="nx-t h-full p-4 hover:brightness-110"><p className="text-base font-bold">Da completare oggi</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-today">{ac.today}</p><p className="mt-0.5 text-xs font-medium text-white">{mineToday} assegnati a te</p></Card></Link>
-          <Link href="/promemoria?vista=ritardo"><Card tone={ac.overdue > 0 ? "red" : "slate"} className="nx-t h-full p-4 hover:brightness-110"><p className="text-base font-bold">Scaduti</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-overdue">{ac.overdue}</p><p className="mt-0.5 text-xs font-medium text-white">{ac.urgent} urgenti</p></Card></Link>
-          <Link href="/followup"><Card tone="amber" className="nx-t h-full p-4 hover:brightness-110"><p className="text-base font-bold">Follow-up da effettuare</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-followups">{followUpsDue}</p><p className="mt-0.5 text-xs font-medium text-white">con data di oggi o passata</p></Card></Link>
-          <Link href="/appuntamenti?vista=elenco"><Card tone="blue" className="nx-t h-full p-4 hover:brightness-110"><p className="text-base font-bold">Appuntamenti (7 giorni)</p><p className="mt-1 text-2xl font-bold tabular-nums" data-testid="dash-appointments">{nextApps.length}</p><p className="mt-0.5 text-xs font-medium text-white">{nextApps[0] ? `Prossimo: ${fmtDay(nextApps[0].when_date!)} ${fmtTime(nextApps[0].when_at!)}` : "nessuno in programma"}</p></Card></Link>
+        <div className="nx-stagger grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Link href="/promemoria?vista=oggi" className="block"><Card className="nx-lift h-full border-l-[5px] border-l-primary p-4"><div className="flex items-start justify-between gap-2"><p className="text-base font-bold">Da completare oggi</p><span className="nx-grad-brand inline-flex size-8 shrink-0 items-center justify-center rounded-md text-white shadow-md"><CheckSquare className="size-4" /></span></div><p className="mt-2 text-[2rem] font-extrabold leading-none tabular-nums text-primary" data-testid="dash-today">{ac.today}</p><p className="mt-1.5 text-xs font-medium text-muted">{mineToday} assegnati a te</p></Card></Link>
+          <Link href="/promemoria?vista=ritardo" className="block"><Card className={`nx-lift h-full border-l-[5px] p-4 ${ac.overdue > 0 ? "border-l-danger" : "border-l-neutral"}`}><div className="flex items-start justify-between gap-2"><p className="text-base font-bold">Scaduti</p><span className={`inline-flex size-8 shrink-0 items-center justify-center rounded-md text-white shadow-md ${ac.overdue > 0 ? "bg-gradient-to-br from-danger to-[#f0485a]" : "bg-neutral"}`}><AlertTriangle className="size-4" /></span></div><p className={`mt-2 text-[2rem] font-extrabold leading-none tabular-nums ${ac.overdue > 0 ? "text-danger" : "text-foreground"}`} data-testid="dash-overdue">{ac.overdue}</p><p className="mt-1.5 text-xs font-medium text-muted">{ac.urgent} urgenti</p></Card></Link>
+          <Link href="/followup" className="block"><Card className="nx-lift h-full border-l-[5px] border-l-warning-bright p-4"><div className="flex items-start justify-between gap-2"><p className="text-base font-bold">Follow-up da effettuare</p><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-warning to-warning-bright text-white shadow-md"><Repeat className="size-4" /></span></div><p className="mt-2 text-[2rem] font-extrabold leading-none tabular-nums text-warning" data-testid="dash-followups">{followUpsDue}</p><p className="mt-1.5 text-xs font-medium text-muted">con data di oggi o passata</p></Card></Link>
+          <Link href="/appuntamenti?vista=elenco" className="block"><Card className="nx-lift h-full border-l-[5px] border-l-blue p-4"><div className="flex items-start justify-between gap-2"><p className="text-base font-bold">Appuntamenti (7 giorni)</p><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-blue to-cyan text-white shadow-md"><CalendarClock className="size-4" /></span></div><p className="mt-2 text-[2rem] font-extrabold leading-none tabular-nums text-blue" data-testid="dash-appointments">{nextApps.length}</p><p className="mt-1.5 text-xs font-medium text-muted">{nextApps[0] ? `Prossimo: ${fmtDay(nextApps[0].when_date!)} ${fmtTime(nextApps[0].when_at!)}` : "nessuno in programma"}</p></Card></Link>
         </div>
         <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
           <Card>
             <h3 className="mb-2 text-sm font-semibold">Prossimi appuntamenti</h3>
             {nextApps.length === 0 ? <p className="text-sm text-muted">Nessun appuntamento nei prossimi 7 giorni.</p> : (
-              <ul className="space-y-1.5 text-sm">{nextApps.map((a) => <li key={a.id} className="flex justify-between gap-3"><Link className="truncate text-link hover:underline" href={a.href}>{a.title}</Link><span className="shrink-0 text-muted">{fmtDay(a.when_date!)} {fmtTime(a.when_at!)}</span></li>)}</ul>
+              <ul className="space-y-1.5 text-sm">{nextApps.map((a) => <li key={a.id} className="flex justify-between gap-3"><Link className="truncate text-link hover:underline" href={a.href}>{a.title}</Link><span className="shrink-0 rounded-sm bg-chip px-2 py-0.5 text-xs font-semibold tabular-nums text-head">{fmtDay(a.when_date!)} {fmtTime(a.when_at!)}</span></li>)}</ul>
             )}
           </Card>
           <Card data-testid="workload">
@@ -225,14 +227,23 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
       <h2 className="mb-3 text-lg font-semibold">Andamento dell&apos;attività</h2>
       {/* indicatori principali */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {mainKpis.map((k) => {
+      <div className="nx-stagger grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {mainKpis.map((k, idx) => {
           const Icon = k.icon;
-          const body = (
-            <Card tone={k.tone} className="nx-t h-full hover:brightness-110">
-              <div className="flex items-start justify-between"><p className="text-base font-bold text-white">{k.label}</p><span className="inline-flex size-9 items-center justify-center rounded-md bg-white text-head"><Icon className="size-[18px]" /></span></div>
-              <p className={`mt-3 text-[2.1rem] font-bold leading-none tracking-tight tabular-nums ${k.ink}`}>{k.value}</p>
-              {k.sub && <p className="mt-2 text-xs font-medium text-white">{k.sub}</p>}
+          const featured = idx === 0;
+          const body = featured ? (
+            <Card className="nx-lift nx-grad-night relative h-full overflow-hidden border-transparent p-5 text-white shadow-[0_8px_24px_rgba(42,20,120,0.45)]">
+              <PixelFade side="right" tone="cyan" size={6} className="bottom-2 right-2 top-auto translate-y-0 opacity-70 [mask-image:linear-gradient(to_left,black,transparent)]" />
+              <div className="relative flex items-start justify-between"><p className="text-base font-bold">{k.label}</p><span className="inline-flex size-10 items-center justify-center rounded-md bg-white text-primary shadow-md"><Icon className="size-5" /></span></div>
+              <p className="relative mt-3 text-[2.3rem] font-extrabold leading-none tracking-tight tabular-nums">{k.value}</p>
+              {k.sub && <p className="relative mt-2 text-xs font-medium text-[#d9ccff]">{k.sub}</p>}
+            </Card>
+          ) : (
+            <Card className="nx-lift relative h-full overflow-hidden p-5 pt-6">
+              <span aria-hidden className={`absolute inset-x-0 top-0 h-1.5 ${k.bar}`} />
+              <div className="flex items-start justify-between"><p className="text-base font-bold">{k.label}</p><span className={`inline-flex size-10 items-center justify-center rounded-md text-white shadow-md ${k.chip}`}><Icon className="size-5" /></span></div>
+              <p className="mt-3 text-[2.3rem] font-extrabold leading-none tracking-tight tabular-nums">{k.value}</p>
+              {k.sub && <p className="mt-2 text-xs font-medium text-muted">{k.sub}</p>}
             </Card>
           );
           return k.href ? <Link key={k.label} href={k.href} className="block">{body}</Link> : <div key={k.label}>{body}</div>;
@@ -278,7 +289,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           {(latestQuotes ?? []).length === 0 ? <p className="p-5 text-sm text-muted">Nessun preventivo ancora.</p> : (
             <ul className="divide-y divide-line">
               {(latestQuotes ?? []).map((x) => (
-                <li key={x.id as string}><Link href={`/preventivi/${x.id}`} className="nx-t flex items-center justify-between gap-3 px-5 py-3 text-sm hover:bg-primary/[0.03]">
+                <li key={x.id as string}><Link href={`/preventivi/${x.id}`} className="nx-t flex items-center justify-between gap-3 px-5 py-3 text-sm border-l-[3px] border-l-transparent hover:border-l-primary hover:bg-[#eceaff]">
                   <span className="min-w-0"><span className="block truncate font-medium">{x.number as string}{one(x.customers as { name: string } | { name: string }[])?.name ? ` · ${one(x.customers as { name: string } | { name: string }[])!.name}` : ""}</span><span className="block truncate text-xs text-muted">{(x.title as string | null) ?? "Senza oggetto"}</span></span>
                   <span className="shrink-0 text-right"><span className="block font-medium">{formatEur(x.total_cents as number)}</span><StatusBadge status={x.status as QuoteStatus} className="mt-0.5" /></span>
                 </Link></li>
@@ -291,7 +302,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           {(recentCustomers ?? []).length === 0 ? <p className="p-5 text-sm text-muted">Nessun cliente ancora.</p> : (
             <ul className="divide-y divide-line">
               {(recentCustomers ?? []).map((c) => (
-                <li key={c.id as string}><Link href={`/clienti/${c.id}`} className="nx-t flex items-center gap-3 px-5 py-3 text-sm hover:bg-primary/[0.03]">
+                <li key={c.id as string}><Link href={`/clienti/${c.id}`} className="nx-t flex items-center gap-3 px-5 py-3 text-sm border-l-[3px] border-l-transparent hover:border-l-primary hover:bg-[#eceaff]">
                   <Avatar name={c.name as string} size={32} />
                   <span className="min-w-0"><span className="block truncate font-medium">{c.name as string}</span><span className="block truncate text-xs text-muted">{(c.email as string | null) ?? "—"}</span></span>
                 </Link></li>
@@ -304,7 +315,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           {tasks.length === 0 ? <p className="p-5 text-sm text-muted">Nessuna attività aperta.</p> : (
             <ul className="divide-y divide-line">
               {tasks.slice(0, 6).map((t) => (
-                <li key={t.id as string}><Link href={`/attivita/${t.id}`} className="nx-t flex items-center justify-between gap-3 px-5 py-3 text-sm hover:bg-primary/[0.03]"><span className="truncate">{t.title as string}</span>
+                <li key={t.id as string}><Link href={`/attivita/${t.id}`} className="nx-t flex items-center justify-between gap-3 px-5 py-3 text-sm border-l-[3px] border-l-transparent hover:border-l-primary hover:bg-[#eceaff]"><span className="truncate">{t.title as string}</span>
                   <span className={`shrink-0 text-xs ${t.due_at && new Date(t.due_at as string) < now ? "font-medium text-danger" : "text-muted"}`}>{t.due_at ? new Date(t.due_at as string).toLocaleDateString("it-IT") : "—"}</span></Link></li>
               ))}
             </ul>
@@ -330,7 +341,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             {statuses.map((st) => (
               <li key={st} className="grid grid-cols-[90px_1fr_auto] items-center gap-3 text-sm">
                 <span>{QUOTE_STATUS_LABEL[st]}</span>
-                <span className="h-2 rounded-sm bg-line"><span className={`block h-2 rounded-sm ${quoteStatusBar(st)}`} style={{ width: `${(count(st) / maxCount) * 100}%` }} /></span>
+                <span className="h-2.5 rounded-sm bg-line"><span className={`nx-grow-x block h-2.5 rounded-sm ${quoteStatusBar(st)}`} style={{ width: `${(count(st) / maxCount) * 100}%` }} /></span>
                 <span className="text-muted">{count(st)} · {formatEur(sum(st))}</span>
               </li>
             ))}

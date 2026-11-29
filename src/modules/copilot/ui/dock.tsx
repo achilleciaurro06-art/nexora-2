@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Sparkles } from "lucide-react";
+import { PixelFade } from "@/components/brand/pixel-fade";
 import { Button } from "@/components/ui/button";
 import { ChatPanel } from "./chat";
 import { parsePageContext, suggestedQuestions } from "../page-context";
@@ -43,9 +44,10 @@ export function CopilotDock({ canUse, canConfirm }: { canUse: boolean; canConfir
   return (
     <>
       {!open && (
-        <button type="button" onClick={() => setOpen(true)} className="nx-t no-print fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 md:bottom-4 z-40 inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-primary to-blue pl-4 pr-5 text-sm font-medium text-primary-foreground shadow-lg ring-1 ring-sky/40 hover:ring-sky/80 hover:shadow-xl active:translate-y-px" aria-label="Apri il Copilot AI, l'assistente intelligente di NEXORA" title="Copilot AI: l'assistente intelligente di NEXORA" data-testid="copilot-open">
-          <Sparkles className="size-[18px] text-sky" aria-hidden />
-          Copilot AI
+        <button type="button" onClick={() => setOpen(true)} className="nx-t nx-ai-hover no-print fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 md:bottom-4 z-40 inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-primary to-blue pl-4 pr-5 text-sm font-medium text-primary-foreground shadow-lg ring-1 ring-sky/40 hover:ring-sky/80 hover:shadow-xl active:translate-y-px" aria-label="Apri il Copilot AI, l'assistente intelligente di NEXORA" title="Copilot AI: l'assistente intelligente di NEXORA" data-testid="copilot-open">
+          <PixelFade side="right" tone="cyan" size={5} className="right-1 opacity-70 [mask-image:linear-gradient(to_left,black,transparent)]" />
+          <Sparkles className="relative size-[18px] text-white" aria-hidden />
+          <span className="relative">Copilot AI</span>
         </button>
       )}
       {open && (

@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { ModuleChip } from "@/components/layout/module-chip";
+import { PixelFade } from "@/components/brand/pixel-fade";
 
 /** Superfici alternate: «plain» bianca; le altre sono tonalità leggere per distinguere le aree (non per decorare). */
 const CARD_TONE = {
@@ -25,6 +26,7 @@ export function PageHeader({ title, description, actions }: { title: string; des
         <ModuleChip />
         <div className="min-w-0">
           <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight text-foreground">{title}</h1>
+          <span aria-hidden className="mt-1 block h-[3px] w-14 rounded-full bg-gradient-to-r from-primary via-blue to-cyan" />
           {description ? <p className="mt-0.5 max-w-3xl text-sm text-muted">{description}</p> : null}
         </div>
       </div>
@@ -57,9 +59,11 @@ export function Alert({ kind = "error", children }: { kind?: "error" | "success"
 /** Stato vuoto: icona, spiegazione breve e un'azione suggerita (nessun contenuto AI superfluo). */
 export function EmptyState({ icon, title, description, action }: { icon?: React.ReactNode; title: string; description?: string; action?: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-2 px-6 py-10 text-center">
-      {icon && <span className="mb-1 inline-flex size-11 items-center justify-center rounded-lg bg-primary text-white">{icon}</span>}
-      <p className="font-medium">{title}</p>
+    <div className="relative flex flex-col items-center gap-2 overflow-hidden px-6 py-10 text-center">
+      <PixelFade side="right" tone="violet" size={8} className="opacity-60 [mask-image:linear-gradient(to_left,black,transparent)]" />
+      <PixelFade side="left" tone="violet" size={8} className="opacity-40 [mask-image:linear-gradient(to_right,black,transparent)]" />
+      {icon && <span className="nx-grad-brand relative mb-1 inline-flex size-12 items-center justify-center rounded-lg text-white shadow-[0_4px_14px_rgba(122,48,242,0.4)]">{icon}</span>}
+      <p className="relative text-lg font-bold">{title}</p>
       {description && <p className="max-w-sm text-sm text-muted">{description}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>
@@ -68,5 +72,5 @@ export function EmptyState({ icon, title, description, action }: { icon?: React.
 
 /** Scheletro di caricamento: da usare solo durante caricamenti effettivi. */
 export function Skeleton({ className }: { className?: string }) {
-  return <div aria-hidden className={cn("animate-pulse rounded-md bg-foreground/[0.07]", className)} />;
+  return <div aria-hidden className={cn("nx-skeleton rounded-md", className)} />;
 }

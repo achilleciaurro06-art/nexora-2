@@ -24,6 +24,9 @@
   --primary-foreground: #ffffff;
   --blue: #1757e6;            /* blu acceso: azioni, link, informazioni */
   --sky: #5aa0ff;             /* blu chiaro per i dettagli su fondo scuro */
+  --cyan: #1cc8e8;            /* ciano: accento secondario, luci localizzate */
+  --grad-brand: linear-gradient(135deg, #7a30f2 0%, #4f46e5 55%, #1757e6 100%);  /* viola → blu: azioni e icone */
+  --grad-night: linear-gradient(135deg, #0f0b3a 0%, #2a1478 52%, #1b2fa8 100%);  /* blu notte → viola: superfici in evidenza */
   /* stati: pieni e saturi */
   --danger: #d71f2f;
   --success: #0e8f47;
@@ -71,6 +74,7 @@
   --color-head: var(--head);
   --color-chip: var(--chip);
   --color-blue: var(--blue);
+  --color-cyan: var(--cyan);
   --color-link: var(--blue);
   --color-neutral: var(--neutral);
   --color-warning-bright: var(--warning-bright);
@@ -97,13 +101,40 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .nx-drift { animation: nx-drift 18s var(--ease) infinite alternate; }
 .nx-twinkle { animation: nx-twinkle 4.5s ease-in-out infinite; }
 .nx-rise { animation: nx-rise 200ms var(--ease) both; }
-.nx-surface-dark { background: radial-gradient(120% 140% at 85% 0%, #5b21c9 0%, #26105f 46%, #0f0730 100%); color: #f0eaff; }
+.nx-surface-dark {
+  background:
+    radial-gradient(60% 120% at 92% -10%, rgba(28, 200, 232, 0.22) 0%, transparent 55%),
+    radial-gradient(70% 140% at 78% 0%, rgba(122, 48, 242, 0.75) 0%, transparent 60%),
+    linear-gradient(120deg, #0b0a34 0%, #1d1066 48%, #1a2fae 100%);
+  color: #f0eaff;
+}
+/* movimento discreto: dissolvenza tra le schermate, crescita dei grafici (una sola volta), impulso al cambio di stato */
+@keyframes nx-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes nx-grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes nx-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes nx-pop { 0% { box-shadow: 0 0 0 0 rgba(122, 48, 242, 0.55); } 100% { box-shadow: 0 0 0 10px rgba(122, 48, 242, 0); } }
+@keyframes nx-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.nx-page { animation: nx-fade 240ms var(--ease) both; }
+.nx-grow-y { transform-origin: bottom; animation: nx-grow-y 650ms var(--ease) both; }
+.nx-grow-x { transform-origin: left; animation: nx-grow-x 700ms var(--ease) both; }
+.nx-pop { animation: nx-pop 650ms var(--ease) 1; }
+.nx-stagger > * { animation: nx-fade 360ms var(--ease) both; }
+.nx-stagger > *:nth-child(2) { animation-delay: 60ms; } .nx-stagger > *:nth-child(3) { animation-delay: 120ms; } .nx-stagger > *:nth-child(4) { animation-delay: 180ms; }
+.nx-lift { transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), border-color 180ms var(--ease); }
+.nx-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(20, 10, 56, 0.22); }
+.nx-grad-brand { background: var(--grad-brand); }
+.nx-grad-night { background: var(--grad-night); }
+.nx-skeleton { background: linear-gradient(100deg, #d9dcf3 30%, #eceefb 50%, #d9dcf3 70%); background-size: 200% 100%; animation: nx-shimmer 1.6s linear infinite; }
+/* scia luminosa del Copilot: solo al passaggio del mouse */
+.nx-ai-hover { overflow: hidden; } /* l'elemento deve essere già posizionato (relative/fixed) */
+.nx-ai-hover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.35) 50%, transparent 62%); transform: translateX(-120%); transition: transform 700ms var(--ease); }
+.nx-ai-hover:hover::after { transform: translateX(120%); }
 /* Simbolo NEXORA: ingresso morbido e un'unica scia di luce all'apertura (solo nel login) */
 @keyframes nx-mark-in { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
 @keyframes nx-sheen { from { background-position: 140% 0; } to { background-position: -40% 0; } }
 .nx-mark-in { animation: nx-mark-in 700ms var(--ease) both; }
 .nx-sheen { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.65) 50%, transparent 60%); background-size: 280% 100%; background-position: 140% 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; animation: nx-sheen 1.6s cubic-bezier(0.2, 0.6, 0.2, 1) 0.7s 1 both; }
-@media (prefers-reduced-motion: reduce) { .nx-drift, .nx-twinkle, .nx-rise, .nx-mark-in { animation: none; } .nx-sheen { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nx-drift, .nx-twinkle, .nx-rise, .nx-mark-in, .nx-page, .nx-grow-y, .nx-grow-x, .nx-pop, .nx-stagger > *, .nx-skeleton { animation: none; } .nx-sheen, .nx-ai-hover::after { display: none; } .nx-lift:hover { transform: none; } }
 
 /* ------------------------------------------------------------ titoli delle sezioni
    Titoli di card e di sezione più grandi, con un segno viola che li rende riconoscibili a colpo d'occhio
@@ -115,6 +146,9 @@ main h3:not(.sr-only):not(.uppercase) { font-size: 1.08rem; line-height: 1.35; f
 main :is(.rounded-lg, .rounded-xl) :is(h2, h3):not(.sr-only):not(.uppercase) { font-size: 1.22rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; color: var(--foreground); }
 main :is(.rounded-lg, .rounded-xl) h3:not(.sr-only):not(.uppercase)::before { content: ""; display: inline-block; width: 5px; height: 1.05em; margin-right: 0.6rem; vertical-align: -0.14em; border-radius: 2px; background: var(--primary); }
 main .nx-surface-dark h2:not(.sr-only) { color: #fff; }
+/* fasce scure dentro le card (es. chat della dashboard): titolo bianco e segno azzurro, con precedenza sulla regola delle card */
+main :is(.rounded-lg, .rounded-xl) .nx-surface-dark :is(h2, h3):not(.sr-only):not(.uppercase) { color: #fff; }
+main :is(.rounded-lg, .rounded-xl) .nx-surface-dark h2:not(.sr-only)::before { background: var(--sky); }
 main .nx-surface-dark h2:not(.sr-only)::before { background: var(--sky); }
 @media (max-width: 640px) { main h2:not(.sr-only) { font-size: 1.25rem; } main :is(.rounded-lg, .rounded-xl) :is(h2, h3):not(.sr-only):not(.uppercase) { font-size: 1.12rem; } }
 

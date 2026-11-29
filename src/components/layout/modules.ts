@@ -8,12 +8,12 @@ export type ModuleKey = "dashboard" | "clienti" | "preventivi" | "email" | "docu
 export type ModuleStyle = { icon: LucideIcon; chip: string; onDark: string; bar: string };
 
 const STYLE: Record<ModuleKey, Omit<ModuleStyle, "icon">> = {
-  dashboard: { chip: "bg-primary text-white", onDark: "text-[#c4a8ff]", bar: "bg-primary" },
-  clienti: { chip: "bg-primary text-white", onDark: "text-[#c4a8ff]", bar: "bg-primary" },
-  preventivi: { chip: "bg-blue text-white", onDark: "text-[#8db8ff]", bar: "bg-blue" },
-  email: { chip: "bg-blue text-white", onDark: "text-[#8db8ff]", bar: "bg-blue" },
-  documenti: { chip: "bg-primary text-white", onDark: "text-[#c4a8ff]", bar: "bg-primary" },
-  agenda: { chip: "bg-blue text-white", onDark: "text-[#8db8ff]", bar: "bg-blue" },
+  dashboard: { chip: "nx-grad-brand text-white", onDark: "text-[#c4a8ff]", bar: "bg-primary" },
+  clienti: { chip: "nx-grad-brand text-white", onDark: "text-[#c4a8ff]", bar: "bg-primary" },
+  preventivi: { chip: "bg-gradient-to-br from-blue to-[#4f46e5] text-white", onDark: "text-[#8db8ff]", bar: "bg-blue" },
+  email: { chip: "bg-gradient-to-br from-blue to-cyan text-white", onDark: "text-[#8db8ff]", bar: "bg-blue" },
+  documenti: { chip: "nx-grad-brand text-white", onDark: "text-[#c4a8ff]", bar: "bg-primary" },
+  agenda: { chip: "bg-gradient-to-br from-blue to-cyan text-white", onDark: "text-[#8db8ff]", bar: "bg-blue" },
   copilot: { chip: "bg-gradient-to-br from-primary to-blue text-white", onDark: "text-sky", bar: "bg-primary" },
   sistema: { chip: "bg-head text-white", onDark: "text-[#b3b0dd]", bar: "bg-head" },
 };

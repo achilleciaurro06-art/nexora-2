@@ -50,7 +50,7 @@ export function QuoteStatusMenu({ id, status, number }: { id: string; status: Qu
 
   return (
     <span className="inline-flex items-center gap-2" data-testid="quote-status-menu">
-      <span className={cn("nx-t relative inline-flex items-center rounded-sm border text-xs font-medium hover:brightness-95 focus-within:outline-2 focus-within:outline-primary/40", TONE_CLASS[tone], pending && "opacity-70")} data-status={current}>
+      <span className={cn("nx-t relative inline-flex items-center rounded-sm border text-xs font-medium hover:brightness-95 focus-within:outline-2 focus-within:outline-primary/40", TONE_CLASS[tone], pending && "opacity-70", feedback === "saved" && "nx-pop")} data-status={current}>
         <Icon className="pointer-events-none absolute left-2 size-3" aria-hidden />
         <select value={current} disabled={pending} onChange={(e) => change(e.target.value as QuoteStatus)} aria-label={`Stato del preventivo ${number}: cambia`}
           className="h-6 cursor-pointer appearance-none bg-transparent pl-6 pr-6 text-xs font-semibold focus:outline-none disabled:cursor-wait [&_option]:bg-white [&_option]:text-foreground">
