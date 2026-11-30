@@ -54,7 +54,7 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
     return (
       <Link key={i.href} href={i.href} aria-current={active ? "page" : undefined} title={collapsed ? label(i) : undefined}
         className={cn("nx-t group relative flex items-center gap-3 rounded-md px-3 text-sm", opts.child ? "h-[clamp(28px,3.8dvh,36px)] text-[0.82rem]" : "h-[clamp(30px,4.3dvh,40px)]",
-          active ? "nx-grad-brand nx-edge font-semibold text-white shadow-[0_2px_14px_rgba(105,54,223,0.55)]" : "text-slate-200 hover:bg-white/[0.08] hover:text-white", collapsed && "justify-center px-0")}>
+          active ? "nx-grad-brand font-semibold text-white shadow-[0_2px_14px_rgba(105,54,223,0.55)]" : "text-slate-200 hover:bg-white/[0.08] hover:text-white", collapsed && "justify-center px-0")}>
         {active && <span aria-hidden className="absolute inset-y-1.5 left-0 w-[3px] rounded-r bg-aqua shadow-[0_0_8px_rgba(63,210,228,0.9)]" />}
         <span className={cn("nx-t inline-flex shrink-0 items-center justify-center rounded-md", opts.child ? "size-6" : "size-7", active ? "bg-white/20" : "bg-white/[0.07] group-hover:bg-white/[0.14]")}>
           <Icon strokeWidth={1.8} className={cn(opts.child ? "size-[15px]" : "size-[17px]", active ? "text-white" : moduleStyle(moduleOf(i.href)).onDark)} />
@@ -85,10 +85,10 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
 
       <div className="space-y-1 border-t border-white/[0.07] p-3 pt-[clamp(6px,1.4dvh,12px)]">
         <Link href={COPILOT.href} aria-current={on(path, COPILOT.href) ? "page" : undefined} title={collapsed ? "Copilot AI" : undefined}
-          className={cn("nx-t nx-ai-hover nx-edge relative flex h-[clamp(36px,5.1dvh,46px)] items-center gap-3 rounded-md px-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(63,210,228,0.4),0_6px_18px_rgba(105,54,223,0.45),0_0_20px_rgba(8,165,185,0.28)] hover:shadow-[0_0_0_1px_rgba(63,210,228,0.8),0_6px_22px_rgba(105,54,223,0.55),0_0_26px_rgba(8,165,185,0.5)]", collapsed && "justify-center px-0",
+          className={cn("nx-t nx-ai-hover relative flex h-[clamp(36px,5.1dvh,46px)] items-center gap-3 rounded-md px-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(63,210,228,0.4),0_6px_18px_rgba(105,54,223,0.45),0_0_20px_rgba(8,165,185,0.28)] hover:shadow-[0_0_0_1px_rgba(63,210,228,0.8),0_6px_22px_rgba(105,54,223,0.55),0_0_26px_rgba(8,165,185,0.5)]", collapsed && "justify-center px-0",
             on(path, COPILOT.href) ? "nx-grad-fusion" : "bg-gradient-to-r from-primary via-[#3a5be0] to-[#0a8fb0]")}>
           {!collapsed && <PixelFade side="right" tone="cyan" size={5} className="right-1 opacity-60 [mask-image:linear-gradient(to_left,black,transparent)]" />}
-          <Sparkles className="relative size-[18px] shrink-0 text-white" />
+          <Sparkles className="nx-spark relative size-[18px] shrink-0 text-white" />
           {!collapsed && <span className="relative">Copilot AI</span>}
           {!collapsed && <span aria-hidden className="relative ml-auto rounded-sm bg-aqua px-1.5 py-px text-[10px] font-extrabold tracking-wide text-[#06222b]">AI</span>}
         </Link>

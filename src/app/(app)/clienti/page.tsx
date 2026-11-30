@@ -60,10 +60,10 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   };
   const withOpen = customers.filter((c) => (qc.get(c.id)?.open ?? 0) > 0).length;
   const kpis = [
-    { label: archived ? "Archiviati" : "Clienti", value: customers.length, featured: !archived, bar: "bg-neutral" },
-    { label: "Con preventivi aperti", value: withOpen, featured: false, bar: "bg-gradient-to-r from-warning to-[#f3b856]" },
-    { label: "Potenziali", value: customers.filter((c) => c.status === "lead").length, featured: false, bar: "bg-gradient-to-r from-blue to-cyan" },
-    { label: "Attivi", value: customers.filter((c) => c.status === "active").length, featured: false, bar: "bg-gradient-to-r from-success to-[#3fc79d]" },
+    { label: archived ? "Archiviati" : "Clienti", value: customers.length, featured: !archived, glow: "[--glow:90,101,120]", bar: "bg-neutral" },
+    { label: "Con preventivi aperti", value: withOpen, featured: false, glow: "[--glow:233,154,39]", bar: "bg-gradient-to-r from-warning to-[#f6c460]" },
+    { label: "Potenziali", value: customers.filter((c) => c.status === "lead").length, featured: false, glow: "[--glow:40,120,235]", bar: "bg-gradient-to-r from-blue to-cyan" },
+    { label: "Attivi", value: customers.filter((c) => c.status === "active").length, featured: false, glow: "[--glow:21,155,112]", bar: "bg-gradient-to-r from-success to-[#3fc79d]" },
   ];
 
   return (
@@ -74,8 +74,8 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
 
       <dl className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Indicatori dell'elenco">
         {kpis.map((k) => k.featured
-          ? <Card key={k.label} className="nx-grad-brand border-transparent px-4 py-3 text-white shadow-[0_6px_18px_rgba(77,88,230,0.35)]"><dt className="text-sm font-bold">{k.label}</dt><dd className="mt-0.5 text-2xl font-extrabold tabular-nums">{k.value}</dd></Card>
-          : <Card key={k.label} className="relative overflow-hidden px-4 py-3 pt-4"><span aria-hidden className={`absolute inset-x-0 top-0 h-1 ${k.bar}`} /><dt className="text-sm font-bold">{k.label}</dt><dd className="mt-0.5 text-2xl font-extrabold tabular-nums">{k.value}</dd></Card>)}
+          ? <Card key={k.label} className="nx-grad-brand border-transparent px-4 py-3 text-white shadow-[0_6px_18px_rgba(77,88,230,0.3)]"><dt className="text-[11px] font-semibold uppercase tracking-[0.12em]">{k.label}</dt><dd className="mt-1 text-[1.9rem] font-bold leading-none tabular-nums">{k.value}</dd></Card>
+          : <Card key={k.label} className={`nx-glow relative overflow-hidden px-4 py-3 pt-4 ${k.glow}`}><span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] ${k.bar}`} /><dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{k.label}</dt><dd className="mt-1 text-[1.9rem] font-bold leading-none tabular-nums">{k.value}</dd></Card>)}
       </dl>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

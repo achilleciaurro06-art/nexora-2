@@ -130,7 +130,7 @@ export function ChatPanel({ conversationId: initialId, initialMessages, initialP
           </div>
         )}
         {messages.map((m) => (
-          <div key={m.id} className={m.role === "user" ? "ml-8 min-w-0 rounded-lg bg-primary/10 p-3 text-sm [overflow-wrap:anywhere]" : "relative mr-4 min-w-0 overflow-hidden rounded-lg border border-border bg-gradient-to-b from-white to-[#f4f5fe] p-3 pl-4 text-sm [overflow-wrap:anywhere]"} data-testid={m.role === "assistant" ? "assistant-message" : "user-message"}>
+          <div key={m.id} className={m.role === "user" ? "ml-8 min-w-0 rounded-lg bg-primary/10 p-3 text-sm [overflow-wrap:anywhere]" : "relative mr-4 min-w-0 overflow-hidden rounded-lg border border-border bg-white p-3 pl-4 text-sm [overflow-wrap:anywhere]"} data-testid={m.role === "assistant" ? "assistant-message" : "user-message"}>
             {m.role === "assistant" && <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-primary via-blue to-cyan" />}
             <p className={m.role === "user" ? "mb-1 text-xs font-medium text-muted" : "mb-1 flex items-center gap-1 text-xs font-bold"}>{m.role === "user" ? "Tu" : <><Sparkles className="size-3 text-primary" aria-hidden /><span className="nx-text-fusion">Copilot AI</span></>}</p>
             {m.role === "user" ? <p className="whitespace-pre-wrap">{m.content}</p> : <RichText text={m.content} />}

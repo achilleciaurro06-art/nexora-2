@@ -7,13 +7,13 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "nx-grad-brand nx-edge text-primary-foreground shadow-[0_4px_14px_rgba(105,54,223,0.38)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_8px_22px_rgba(77,88,230,0.5)]",
+        default: "nx-grad-brand text-primary-foreground shadow-[0_4px_14px_rgba(105,54,223,0.38)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_8px_22px_rgba(77,88,230,0.5)]",
         outline: "border border-input bg-card text-foreground shadow-card hover:-translate-y-px hover:border-primary hover:bg-subtle hover:shadow-md",
         ghost: "text-foreground hover:bg-foreground/[0.06]",
         danger: "bg-danger text-white shadow-card hover:opacity-90",
         dark: "bg-carbon text-white hover:bg-carbon-2",
         /** assistente AI: accento blu elettrico, riconoscibile ma non invadente */
-        ai: "nx-ai-hover nx-grad-fusion nx-edge relative border border-primary text-white shadow-[0_4px_14px_rgba(105,54,223,0.35)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_6px_16px_rgba(40,120,235,0.45)]",
+        ai: "nx-ai-hover nx-grad-fusion relative border border-primary text-white shadow-[0_4px_14px_rgba(105,54,223,0.35)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_6px_16px_rgba(40,120,235,0.45)]",
         /** su fondi scuri: vetro con bordo luminoso */
         glass: "border border-white/35 bg-white/[0.08] text-white backdrop-blur-sm hover:-translate-y-px hover:border-aqua/80 hover:bg-white/[0.16]",
         /** azione principale su fondi scuri: bianco pieno */

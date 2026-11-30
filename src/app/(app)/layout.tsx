@@ -13,6 +13,7 @@ import { unreadCount } from "@/modules/email/queries";
 import { CopilotDock } from "@/modules/copilot/ui/dock";
 import { can } from "@/server/auth/permissions";
 import { AmbientGlow } from "@/components/layout/ambient-glow";
+import { AppShell } from "@/components/layout/app-shell";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const ctx = await requireContext();
@@ -47,7 +48,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   );
 
   return (
-    <div className="min-h-dvh md:flex">
+    <AppShell>
       <AmbientGlow />
       <Sidebar isPlatformAdmin={admin} labels={labels} badges={{ "/email": emailUnread }} unread={unread} orgSlot={orgSlot} userSlot={userSlot} />
       <div className="min-w-0 flex-1">
@@ -62,6 +63,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </div>
       <BottomNav isPlatformAdmin={admin} labels={labels} unread={unread} userSlot={userSlot} />
       <CopilotDock canUse={can(ctx.org.role, "ai:use")} canConfirm={can(ctx.org.role, "data:write")} />
-    </div>
+    </AppShell>
   );
 }

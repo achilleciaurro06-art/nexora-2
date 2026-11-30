@@ -39,17 +39,16 @@
   --violet: #6936df;
   --teal: #08a5b9;
   /* gradienti identitari */
-  --metal-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 44%, rgba(0, 0, 0, 0.12) 100%);   /* riflesso satinato dall'alto */
-  --metal-band: linear-gradient(112deg, transparent 34%, rgba(255, 255, 255, 0.13) 44%, transparent 54%);                         /* banda di luce diagonale */
   --grad-brand: linear-gradient(135deg, #8a5cf2 0%, #6936df 34%, #4a52e0 68%, #2878eb 100%);          /* viola → blu: selezione, icone, azioni */
   --grad-fusion: linear-gradient(120deg, #8a5cf2 0%, #6936df 22%, #2878eb 56%, #08a5b9 84%, #3fd2e4 100%);   /* viola → blu → ciano: Copilot AI */
   --grad-night: linear-gradient(135deg, #17123b 0%, #2c1a6e 38%, #4a2aa8 62%, #2c5ccf 100%);   /* navy → viola → blu: card e header */
   /* geometrie e ombre */
-  --radius-sm: 4px;
-  --radius-md: 7px;
-  --radius-lg: 9px;
-  --radius-xl: 12px;
-  --shadow-card: 0 1px 2px rgba(23, 18, 59, 0.08), 0 2px 8px rgba(23, 18, 59, 0.04);
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --shadow-card: 0 1px 2px rgba(23, 18, 59, 0.06), 0 6px 16px -8px rgba(57, 32, 120, 0.16);
+  --edge: #d2d7ec;                /* bordo sottile e definito delle card */
   --shadow-pop: 0 8px 24px rgba(16, 12, 46, 0.2), 0 2px 6px rgba(16, 12, 46, 0.12);
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
@@ -81,6 +80,7 @@
   --color-info: var(--info);
   --color-head: var(--head);
   --color-chip: var(--chip);
+  --color-edge: var(--edge);
   --color-blue: var(--blue);
   --color-cyan: var(--cyan);
   --color-aqua: var(--aqua);
@@ -111,25 +111,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .nx-drift { animation: nx-drift 18s var(--ease) infinite alternate; }
 .nx-twinkle { animation: nx-twinkle 4.5s ease-in-out infinite; }
 .nx-rise { animation: nx-rise 200ms var(--ease) both; }
-.nx-surface-dark {
-  background:
-    radial-gradient(52% 130% at 95% -18%, rgba(63, 210, 228, 0.34) 0%, transparent 58%),
-    radial-gradient(58% 150% at 68% 0%, rgba(138, 92, 242, 0.58) 0%, transparent 62%),
-    radial-gradient(40% 120% at 8% 120%, rgba(40, 120, 235, 0.30) 0%, transparent 65%),
-    linear-gradient(104deg, transparent 52%, rgba(255, 255, 255, 0.06) 60%, transparent 68%),
-    linear-gradient(118deg, #17123b 0%, #2f1c7a 46%, #3b3fc4 78%, #2563d6 100%);
-  color: #f0eeff;
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-/* linee digitali molto leggere (griglia sfumata verso sinistra) */
-.nx-grid-lines::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 44px 44px; -webkit-mask-image: linear-gradient(to left, black, transparent 70%); mask-image: linear-gradient(to left, black, transparent 70%); }
-/* luce sul bordo degli elementi principali: filo chiaro in alto, filo scuro in basso (si applica con la classe nx-edge) */
 @layer components {
-  .nx-edge { position: relative; }
-  .nx-edge::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.24); }
   .nx-text-fusion { background: linear-gradient(100deg, #6936df 0%, #2878eb 55%, #08a5b9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 }
 
@@ -158,9 +140,6 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .nx-stagger > *:nth-child(2) { animation-delay: 60ms; } .nx-stagger > *:nth-child(3) { animation-delay: 120ms; } .nx-stagger > *:nth-child(4) { animation-delay: 180ms; }
 .nx-lift { transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), border-color 180ms var(--ease); }
 .nx-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(20, 10, 56, 0.22); }
-.nx-grad-brand { background: var(--metal-sheen), var(--metal-band), var(--grad-brand); }
-.nx-grad-night { background: radial-gradient(70% 120% at 90% 0%, rgba(63, 210, 228, 0.26), transparent 56%), radial-gradient(60% 100% at 24% 112%, rgba(138, 92, 242, 0.42), transparent 62%), var(--metal-band), var(--grad-night); }
-.nx-grad-fusion { background: var(--metal-sheen), var(--metal-band), radial-gradient(40% 90% at 88% 100%, rgba(63, 210, 228, 0.35), transparent 70%), var(--grad-fusion); }
 .nx-skeleton { background: linear-gradient(100deg, #d9dcf3 30%, #eceefb 50%, #d9dcf3 70%); background-size: 200% 100%; animation: nx-shimmer 1.6s linear infinite; }
 /* scia luminosa del Copilot: solo al passaggio del mouse */
 .nx-ai-hover { overflow: hidden; } /* l'elemento deve essere già posizionato (relative/fixed) */
@@ -188,6 +167,51 @@ main :is(.rounded-lg, .rounded-xl) .nx-surface-dark :is(h2, h3):not(.sr-only):no
 main :is(.rounded-lg, .rounded-xl) .nx-surface-dark h2:not(.sr-only)::before { background: var(--sky); }
 main .nx-surface-dark h2:not(.sr-only)::before { background: var(--sky); }
 @media (max-width: 640px) { main h2:not(.sr-only) { font-size: 1.25rem; } main :is(.rounded-lg, .rounded-xl) :is(h2, h3):not(.sr-only):not(.uppercase) { font-size: 1.12rem; } }
+
+/* ============================================================ DIGITAL LIGHT
+   Futuristico ma aziendale: geometrie nette (raggi 6–10 px), bordi sottili e definiti, ombre leggere, gradienti blu/viola piatti
+   (nessun effetto metallico), bagliori localizzati e gradient mesh discreti. Vale per tutta l'app. */
+.nx-grad-brand { background: linear-gradient(120deg, #6936df 0%, #2878eb 100%); }
+.nx-grad-fusion { background: linear-gradient(120deg, #6936df 0%, #2878eb 55%, #08a5b9 100%); }
+.nx-grad-night {
+  background:
+    radial-gradient(60% 120% at 92% 0%, rgba(8, 165, 185, 0.34), transparent 58%),
+    radial-gradient(50% 100% at 20% 120%, rgba(105, 54, 223, 0.45), transparent 62%),
+    linear-gradient(130deg, #17123b 0%, #2a1a72 55%, #2b4fc9 100%);
+}
+/* header: bagliori ciano/viola localizzati su navy→blu, punti digitali discreti a destra */
+.nx-surface-dark {
+  background:
+    radial-gradient(55% 140% at 94% -20%, rgba(8, 165, 185, 0.42), transparent 58%),
+    radial-gradient(60% 150% at 64% -10%, rgba(105, 54, 223, 0.62), transparent 62%),
+    linear-gradient(115deg, #17123b 0%, #27186c 50%, #2a4fc8 100%);
+  color: #f0eeff;
+}
+.nx-grid-lines::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.6; background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1.3px); background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(to left, black, transparent 72%); mask-image: linear-gradient(to left, black, transparent 72%); }
+/* sidebar navy con bagliori agli angoli */
+.nx-dl > aside {
+  background:
+    radial-gradient(120% 45% at 0% 0%, rgba(105, 54, 223, 0.32), transparent 62%),
+    radial-gradient(90% 35% at 100% 100%, rgba(8, 165, 185, 0.18), transparent 70%),
+    linear-gradient(180deg, #17123b, #110c31);
+}
+/* gradient mesh dello sfondo (i due bagliori laterali cambiano leggermente da sezione a sezione) */
+.nx-dl .nx-ambient {
+  background:
+    radial-gradient(720px 420px at 8% -4%, rgba(105, 54, 223, 0.15), transparent 64%),
+    radial-gradient(760px 440px at 96% 2%, var(--glow-a, rgba(8, 165, 185, 0.13)), transparent 64%),
+    radial-gradient(900px 520px at 62% -8%, rgba(40, 120, 235, 0.11), transparent 66%),
+    radial-gradient(800px 520px at 0% 100%, var(--glow-b, rgba(40, 120, 235, 0.09)), transparent 66%);
+}
+/* card chiara con bagliore colorato in un angolo (--glow = r,g,b) */
+.nx-card.nx-glow { background: radial-gradient(90% 120% at 100% 0%, rgba(var(--glow), 0.2), transparent 62%), #fff; border-color: var(--edge); box-shadow: var(--shadow-card); }
+/* etichette (dt) delle card statistiche: maiuscoletto sobrio, come negli indicatori della dashboard */
+.nx-card[data-tone="plain"]:not([class*="nx-grad"]) > dt { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+/* micro-animazione sulle scintille dell'AI (solo al passaggio) */
+.nx-spark { transition: transform 240ms var(--ease); }
+.nx-ai-hover:hover .nx-spark { transform: rotate(-12deg) scale(1.15); }
 
 /* transizioni coerenti (150–200 ms) */
 .nx-t { transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease), opacity 160ms var(--ease), transform 160ms var(--ease); }

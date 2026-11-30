@@ -8,7 +8,7 @@ import { moduleOf, type ModuleKey } from "./modules";
  * Il tono cambia leggermente da sezione a sezione, senza mai diventare un colore dominante. Decorativo e statico.
  */
 const GLOW: Record<ModuleKey, [string, string, string]> = {
-  dashboard: ["105,54,223,.16", "40,120,235,.14", "8,165,185,.09"],
+  dashboard: ["8,165,185,.13", "40,120,235,.09", "105,54,223,.06"],
   clienti: ["105,54,223,.18", "40,120,235,.10", "8,165,185,.07"],
   preventivi: ["40,120,235,.16", "105,54,223,.12", "8,165,185,.08"],
   email: ["40,120,235,.15", "8,165,185,.12", "105,54,223,.08"],

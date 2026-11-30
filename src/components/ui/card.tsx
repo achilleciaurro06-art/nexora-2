@@ -5,7 +5,7 @@ import { PixelFade } from "@/components/brand/pixel-fade";
 
 /** Superfici alternate: «plain» bianca; le altre sono tonalità leggere per distinguere le aree (non per decorare). */
 const CARD_TONE = {
-  plain: "border-border bg-gradient-to-b from-white to-[#f5f6fd] shadow-[0_1px_2px_rgba(23,18,59,0.07),0_8px_20px_-10px_rgba(57,32,120,0.22)]",
+  plain: "border-edge bg-white shadow-card",
   blue: "border-link bg-link text-white",
   violet: "border-primary bg-primary text-white",
   amber: "border-warning bg-warning text-[#2b1a00]",
@@ -14,7 +14,7 @@ const CARD_TONE = {
   slate: "border-carbon-2 bg-carbon-2 text-white",
 } as const;
 export function Card({ className, tone = "plain", ...props }: React.HTMLAttributes<HTMLDivElement> & { tone?: keyof typeof CARD_TONE }) {
-  return <div className={cn("rounded-lg border p-5 shadow-card", CARD_TONE[tone], className)} {...props} />;
+  return <div data-tone={tone} className={cn("nx-card rounded-lg border p-5 shadow-card", CARD_TONE[tone], className)} {...props} />;
 }
 export function Badge({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
   return <span className={cn("inline-flex items-center rounded-sm border border-input bg-chip px-2 py-0.5 text-xs font-semibold text-head", className)} {...props} />;
@@ -39,7 +39,7 @@ export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTab
     <div className="overflow-x-auto rounded-lg border border-border bg-card shadow-card">
       <table
         className={cn(
-          "w-full text-left text-sm [&_td]:px-2.5 [&_td]:py-3 [&_th]:px-2.5 [&_th]:py-2.5 md:[&_td]:px-4 md:[&_th]:px-4 [&_th]:text-xs [&_th]:font-bold [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-white [&_thead]:bg-[linear-gradient(180deg,#4a2c9f_0%,#392078_58%,#2d1963_100%)] [&_thead]:shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] [&_tbody_tr]:nx-t [&_tbody_tr:nth-child(even)]:bg-subtle/70 [&_tbody_tr:hover]:bg-[#e6e2fa] [&_tr]:border-b [&_tr]:border-line last:[&_tr]:border-0",
+          "w-full text-left text-sm [&_td]:px-2.5 [&_td]:py-3 [&_th]:px-2.5 [&_th]:py-2.5 md:[&_td]:px-4 md:[&_th]:px-4 [&_th]:text-xs [&_th]:font-bold [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-white [&_thead]:bg-head [&_tbody_tr]:nx-t [&_tbody_tr:nth-child(even)]:bg-subtle/70 [&_tbody_tr:hover]:bg-[#e6e2fa] [&_tr]:border-b [&_tr]:border-line last:[&_tr]:border-0",
           className,
         )}
         {...props}
