@@ -92,7 +92,7 @@ export default async function EmailPage({ searchParams }: { searchParams: Promis
                   <p className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-muted">
                     <span>{accName.get(t.account_id) ?? ""}</span>
                     {t.customers && t.customer_id && <Link className="text-link hover:underline" href={`/clienti/${t.customer_id}`}>{t.customers.name}{t.customers.archived_at ? " (archiviato)" : ""}</Link>}
-                    {t.link_status === "suggested" && <span className="text-warning">Cliente da confermare</span>}
+                    {t.link_status === "suggested" && <span className="text-warning-ink">Cliente da confermare</span>}
                     {t.link_status === "none" && <span>Non collegata a un cliente</span>}
                   </p>
                 </div>

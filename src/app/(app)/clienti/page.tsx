@@ -59,10 +59,10 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   };
   const withOpen = customers.filter((c) => (qc.get(c.id)?.open ?? 0) > 0).length;
   const kpis = [
-    { label: archived ? "Archiviati" : "Clienti", value: customers.length, tone: archived ? "slate" : "violet", ink: "text-white" },
-    { label: "Con preventivi aperti", value: withOpen, tone: "amber", ink: "text-white" },
-    { label: "Potenziali", value: customers.filter((c) => c.status === "lead").length, tone: "blue", ink: "text-white" },
-    { label: "Attivi", value: customers.filter((c) => c.status === "active").length, tone: "green", ink: "text-white" },
+    { label: archived ? "Archiviati" : "Clienti", value: customers.length, featured: !archived, bar: "bg-neutral" },
+    { label: "Con preventivi aperti", value: withOpen, featured: false, bar: "bg-gradient-to-r from-warning to-[#f3b856]" },
+    { label: "Potenziali", value: customers.filter((c) => c.status === "lead").length, featured: false, bar: "bg-gradient-to-r from-blue to-cyan" },
+    { label: "Attivi", value: customers.filter((c) => c.status === "active").length, featured: false, bar: "bg-gradient-to-r from-success to-[#3fc79d]" },
   ];
 
   return (
@@ -72,7 +72,9 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       {sp.eliminato && <div className="mb-4"><Alert kind="success">Cliente eliminato definitivamente.</Alert></div>}
 
       <dl className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Indicatori dell'elenco">
-        {kpis.map((k) => <Card key={k.label} tone={k.tone as "violet" | "amber" | "blue" | "green" | "slate"} className="px-4 py-3"><dt className="text-sm font-bold text-white">{k.label}</dt><dd className={`mt-0.5 text-2xl font-bold tabular-nums ${k.ink}`}>{k.value}</dd></Card>)}
+        {kpis.map((k) => k.featured
+          ? <Card key={k.label} className="nx-grad-brand border-transparent px-4 py-3 text-white shadow-[0_6px_18px_rgba(77,88,230,0.35)]"><dt className="text-sm font-bold">{k.label}</dt><dd className="mt-0.5 text-2xl font-extrabold tabular-nums">{k.value}</dd></Card>
+          : <Card key={k.label} className="relative overflow-hidden px-4 py-3 pt-4"><span aria-hidden className={`absolute inset-x-0 top-0 h-1 ${k.bar}`} /><dt className="text-sm font-bold">{k.label}</dt><dd className="mt-0.5 text-2xl font-extrabold tabular-nums">{k.value}</dd></Card>)}
       </dl>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -104,8 +106,8 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                   </Link>
                 </td>
                 <td><span className="block">{c.email ?? "—"}</span><span className="block text-xs text-muted">{c.phone ?? "—"}</span></td>
-                <td>{n ? <span><span className="font-medium">{n.n}</span>{n.open > 0 && <span className="ml-1.5 rounded-sm bg-warning px-1.5 py-0.5 text-xs font-semibold text-white">{n.open} aperti</span>}</span> : <span className="text-muted">0</span>}</td>
-                <td>{archived ? (c.archived_at ? new Date(c.archived_at).toLocaleDateString("it-IT") : "—") : <Badge className={c.status === "active" ? "border-success bg-success text-white" : c.status === "lead" ? "border-blue bg-blue text-white" : "border-neutral bg-neutral text-white"}>{STATUS[c.status]}</Badge>}</td>
+                <td>{n ? <span><span className="font-medium">{n.n}</span>{n.open > 0 && <span className="ml-1.5 rounded-sm bg-warning px-1.5 py-0.5 text-xs font-semibold text-[#2b1a00]">{n.open} aperti</span>}</span> : <span className="text-muted">0</span>}</td>
+                <td>{archived ? (c.archived_at ? new Date(c.archived_at).toLocaleDateString("it-IT") : "—") : <Badge className={c.status === "active" ? "border-success-strong bg-success-strong text-white" : c.status === "lead" ? "border-blue bg-blue text-white" : "border-neutral bg-neutral text-white"}>{STATUS[c.status]}</Badge>}</td>
                 {canWrite && (
                   <td className="text-right">
                     {archived

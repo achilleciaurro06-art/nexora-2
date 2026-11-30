@@ -6,10 +6,10 @@ import { PixelFade } from "@/components/brand/pixel-fade";
 /** Superfici alternate: «plain» bianca; le altre sono tonalità leggere per distinguere le aree (non per decorare). */
 const CARD_TONE = {
   plain: "border-border bg-card",
-  blue: "border-blue bg-blue text-white",
+  blue: "border-link bg-link text-white",
   violet: "border-primary bg-primary text-white",
-  amber: "border-warning bg-warning text-white",
-  green: "border-success bg-success text-white",
+  amber: "border-warning bg-warning text-[#2b1a00]",
+  green: "border-success-strong bg-success-strong text-white",
   red: "border-danger bg-danger text-white",
   slate: "border-carbon-2 bg-carbon-2 text-white",
 } as const;
@@ -39,7 +39,7 @@ export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTab
     <div className="overflow-x-auto rounded-lg border border-border bg-card shadow-card">
       <table
         className={cn(
-          "w-full text-left text-sm [&_td]:px-4 [&_td]:py-3 [&_th]:px-4 [&_th]:py-2.5 [&_th]:text-xs [&_th]:font-bold [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-white [&_thead]:bg-head [&_tbody_tr]:nx-t [&_tbody_tr:nth-child(even)]:bg-subtle/70 [&_tbody_tr:hover]:bg-[#d9d2fb] [&_tr]:border-b [&_tr]:border-line last:[&_tr]:border-0",
+          "w-full text-left text-sm [&_td]:px-4 [&_td]:py-3 [&_th]:px-4 [&_th]:py-2.5 [&_th]:text-xs [&_th]:font-bold [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-white [&_thead]:bg-head [&_tbody_tr]:nx-t [&_tbody_tr:nth-child(even)]:bg-subtle/70 [&_tbody_tr:hover]:bg-[#e6e2fa] [&_tr]:border-b [&_tr]:border-line last:[&_tr]:border-0",
           className,
         )}
         {...props}
@@ -47,7 +47,7 @@ export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTab
     </div>
   );
 }
-const ALERT = { error: "border-danger bg-danger text-white", success: "border-success bg-success text-white" } as const;
+const ALERT = { error: "border-danger bg-danger text-white", success: "border-success-strong bg-success-strong text-white" } as const;
 export function Alert({ kind = "error", children }: { kind?: "error" | "success"; children: React.ReactNode }) {
   return (
     <p role={kind === "error" ? "alert" : "status"} className={cn("rounded-md border px-3 py-2 text-sm", ALERT[kind])}>

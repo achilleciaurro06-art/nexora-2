@@ -55,7 +55,7 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
       <Link key={i.href} href={i.href} aria-current={active ? "page" : undefined} title={collapsed ? label(i) : undefined}
         className={cn("nx-t group relative flex items-center gap-3 rounded-md px-3 text-sm", opts.child ? "h-[clamp(28px,3.8dvh,36px)] text-[0.82rem]" : "h-[clamp(30px,4.3dvh,40px)]",
           active ? "nx-grad-brand font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_14px_rgba(122,48,242,0.55)]" : "text-slate-200 hover:bg-white/[0.08] hover:text-white", collapsed && "justify-center px-0")}>
-        {active && <span aria-hidden className="absolute inset-y-1.5 left-0 w-[3px] rounded-r bg-cyan shadow-[0_0_8px_rgba(28,200,232,0.9)]" />}
+        {active && <span aria-hidden className="absolute inset-y-1.5 left-0 w-[3px] rounded-r bg-aqua shadow-[0_0_8px_rgba(63,210,228,0.9)]" />}
         <span className={cn("nx-t inline-flex shrink-0 items-center justify-center rounded-md", opts.child ? "size-6" : "size-7", active ? "bg-white/20" : "bg-white/[0.07] group-hover:bg-white/[0.14]")}>
           <Icon strokeWidth={1.8} className={cn(opts.child ? "size-[15px]" : "size-[17px]", active ? "text-white" : moduleStyle(moduleOf(i.href)).onDark)} />
         </span>
@@ -66,7 +66,7 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
   };
 
   return (
-    <aside className={cn("no-print sticky top-0 hidden h-dvh shrink-0 flex-col bg-gradient-to-b from-[#170c45] via-carbon to-deep text-slate-200 md:flex nx-t", collapsed ? "w-[72px]" : "w-[248px]")}>
+    <aside className={cn("no-print sticky top-0 hidden h-dvh shrink-0 flex-col bg-gradient-to-b from-carbon via-carbon to-deep text-slate-200 md:flex nx-t", collapsed ? "w-[72px]" : "w-[248px]")}>
       <div className={cn("flex h-[clamp(48px,7dvh,64px)] items-center border-b border-white/[0.07] px-4", collapsed ? "justify-center" : "justify-between")}>
         <Link href="/dashboard" aria-label="NEXORA home">{collapsed ? <LogoMark size={28} /> : <Logo />}</Link>
         {!collapsed && <button type="button" onClick={toggle} aria-label="Riduci la barra laterale" className="nx-t rounded-md p-1.5 text-slate-400 hover:bg-white/[0.06] hover:text-white"><ChevronsLeft className="size-4" /></button>}
@@ -85,12 +85,12 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
 
       <div className="space-y-1 border-t border-white/[0.07] p-3 pt-[clamp(6px,1.4dvh,12px)]">
         <Link href={COPILOT.href} aria-current={on(path, COPILOT.href) ? "page" : undefined} title={collapsed ? "Copilot AI" : undefined}
-          className={cn("nx-t nx-ai-hover relative flex h-[clamp(36px,5.1dvh,46px)] items-center gap-3 rounded-md px-3 text-sm font-semibold text-white ring-1 ring-cyan/40 hover:ring-cyan/80 hover:shadow-[0_0_18px_rgba(28,200,232,0.35)]", collapsed && "justify-center px-0",
-            on(path, COPILOT.href) ? "bg-gradient-to-r from-primary via-[#4f46e5] to-blue" : "bg-gradient-to-r from-[#4a1fb8] via-[#3a2bb5] to-[#1a47c9]")}>
+          className={cn("nx-t nx-ai-hover relative flex h-[clamp(36px,5.1dvh,46px)] items-center gap-3 rounded-md px-3 text-sm font-semibold text-white ring-1 ring-aqua/40 hover:ring-aqua/80 hover:shadow-[0_0_18px_rgba(8,165,185,0.45)]", collapsed && "justify-center px-0",
+            on(path, COPILOT.href) ? "nx-grad-fusion" : "bg-gradient-to-r from-primary via-[#3a5be0] to-[#0a8fb0]")}>
           {!collapsed && <PixelFade side="right" tone="cyan" size={5} className="right-1 opacity-60 [mask-image:linear-gradient(to_left,black,transparent)]" />}
           <Sparkles className="relative size-[18px] shrink-0 text-white" />
           {!collapsed && <span className="relative">Copilot AI</span>}
-          {!collapsed && <span aria-hidden className="relative ml-auto rounded-sm bg-cyan px-1.5 py-px text-[10px] font-extrabold tracking-wide text-[#06222b]">AI</span>}
+          {!collapsed && <span aria-hidden className="relative ml-auto rounded-sm bg-aqua px-1.5 py-px text-[10px] font-extrabold tracking-wide text-[#06222b]">AI</span>}
         </Link>
         <Link href="/notifiche" aria-label={unread ? `Notifiche: ${unread} non lette` : "Notifiche"} title={collapsed ? "Notifiche" : undefined}
           className={cn("nx-t relative flex h-[clamp(30px,4.3dvh,40px)] items-center gap-3 rounded-md px-3 text-sm text-slate-300 hover:bg-white/[0.06] hover:text-white", collapsed && "justify-center px-0")}>

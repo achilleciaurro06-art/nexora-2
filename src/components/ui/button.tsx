@@ -13,11 +13,11 @@ const buttonVariants = cva(
         danger: "bg-danger text-white shadow-card hover:opacity-90",
         dark: "bg-carbon text-white hover:bg-carbon-2",
         /** assistente AI: accento blu elettrico, riconoscibile ma non invadente */
-        ai: "nx-ai-hover relative border border-primary bg-gradient-to-r from-primary to-blue text-white shadow-card hover:-translate-y-px hover:brightness-110 hover:shadow-[0_6px_16px_rgba(23,87,230,0.45)]",
+        ai: "nx-ai-hover nx-grad-fusion relative border border-primary text-white shadow-card hover:-translate-y-px hover:brightness-110 hover:shadow-[0_6px_16px_rgba(40,120,235,0.45)]",
         /** su fondi scuri: vetro con bordo luminoso */
-        glass: "border border-white/35 bg-white/[0.08] text-white backdrop-blur-sm hover:-translate-y-px hover:border-cyan/70 hover:bg-white/[0.16]",
+        glass: "border border-white/35 bg-white/[0.08] text-white backdrop-blur-sm hover:-translate-y-px hover:border-aqua/80 hover:bg-white/[0.16]",
         /** azione principale su fondi scuri: bianco pieno */
-        light: "bg-white font-semibold text-primary shadow-[0_2px_10px_rgba(0,0,0,0.25)] hover:-translate-y-px hover:bg-[#f1ebff] hover:shadow-[0_6px_18px_rgba(28,200,232,0.35)]",
+        light: "bg-white font-semibold text-primary shadow-[0_2px_10px_rgba(0,0,0,0.25)] hover:-translate-y-px hover:bg-[#f0eeff] hover:shadow-[0_6px_18px_rgba(63,210,228,0.4)]",
       },
       size: { default: "h-10 px-4", sm: "h-8 px-3 text-xs", lg: "h-11 px-6 text-[0.95rem]" },
     },

@@ -59,7 +59,7 @@ export function QuoteStatusMenu({ id, status, number }: { id: string; status: Qu
         <ChevronDown className="pointer-events-none absolute right-1.5 size-3" aria-hidden />
       </span>
       <span role="status" aria-live="polite" className="text-xs">
-        {feedback === "saved" && <span className="inline-flex items-center gap-1 text-success"><Check className="size-3" aria-hidden />Salvato</span>}
+        {feedback === "saved" && <span className="inline-flex items-center gap-1 text-success-strong"><Check className="size-3" aria-hidden />Salvato</span>}
         {feedback === "error" && <span className="text-danger">Non salvato: riprova</span>}
       </span>
     </span>

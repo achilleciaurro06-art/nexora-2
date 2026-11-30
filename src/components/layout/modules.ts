@@ -8,14 +8,14 @@ export type ModuleKey = "dashboard" | "clienti" | "preventivi" | "email" | "docu
 export type ModuleStyle = { icon: LucideIcon; chip: string; onDark: string; bar: string };
 
 const STYLE: Record<ModuleKey, Omit<ModuleStyle, "icon">> = {
-  dashboard: { chip: "nx-grad-brand text-white", onDark: "text-[#c4a8ff]", bar: "bg-primary" },
-  clienti: { chip: "nx-grad-brand text-white", onDark: "text-[#c4a8ff]", bar: "bg-primary" },
-  preventivi: { chip: "bg-gradient-to-br from-blue to-[#4f46e5] text-white", onDark: "text-[#8db8ff]", bar: "bg-blue" },
-  email: { chip: "bg-gradient-to-br from-blue to-cyan text-white", onDark: "text-[#8db8ff]", bar: "bg-blue" },
-  documenti: { chip: "nx-grad-brand text-white", onDark: "text-[#c4a8ff]", bar: "bg-primary" },
-  agenda: { chip: "bg-gradient-to-br from-blue to-cyan text-white", onDark: "text-[#8db8ff]", bar: "bg-blue" },
-  copilot: { chip: "bg-gradient-to-br from-primary to-blue text-white", onDark: "text-sky", bar: "bg-primary" },
-  sistema: { chip: "bg-head text-white", onDark: "text-[#b3b0dd]", bar: "bg-head" },
+  dashboard: { chip: "nx-grad-brand text-white", onDark: "text-[#b9a3ff]", bar: "bg-primary" },
+  clienti: { chip: "nx-grad-brand text-white", onDark: "text-[#b9a3ff]", bar: "bg-primary" },
+  preventivi: { chip: "bg-gradient-to-br from-blue to-primary text-white", onDark: "text-[#8dbcff]", bar: "bg-blue" },
+  email: { chip: "bg-gradient-to-br from-blue to-cyan text-white", onDark: "text-[#8dbcff]", bar: "bg-blue" },
+  documenti: { chip: "nx-grad-brand text-white", onDark: "text-[#b9a3ff]", bar: "bg-primary" },
+  agenda: { chip: "bg-gradient-to-br from-blue to-cyan text-white", onDark: "text-[#8dbcff]", bar: "bg-blue" },
+  copilot: { chip: "nx-grad-fusion text-white", onDark: "text-aqua", bar: "bg-primary" },
+  sistema: { chip: "bg-head text-white", onDark: "text-[#aeb2dd]", bar: "bg-head" },
 };
 const ICON: Record<ModuleKey, LucideIcon> = { dashboard: LayoutDashboard, clienti: Users, preventivi: FileText, email: Mail, documenti: FolderOpen, agenda: Clock, copilot: Sparkles, sistema: Settings };
 

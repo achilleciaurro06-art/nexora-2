@@ -12,6 +12,7 @@ import { getSector } from "@/modules/settore/queries";
 import { unreadCount } from "@/modules/email/queries";
 import { CopilotDock } from "@/modules/copilot/ui/dock";
 import { can } from "@/server/auth/permissions";
+import { AmbientGlow } from "@/components/layout/ambient-glow";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const ctx = await requireContext();
@@ -47,6 +48,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="min-h-dvh md:flex">
+      <AmbientGlow />
       <Sidebar isPlatformAdmin={admin} labels={labels} badges={{ "/email": emailUnread }} unread={unread} orgSlot={orgSlot} userSlot={userSlot} />
       <div className="min-w-0 flex-1">
         <header className="no-print sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/10 bg-carbon px-4 md:hidden">

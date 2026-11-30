@@ -1,48 +1,54 @@
 @import "tailwindcss";
 
-/* ============================================================ NEXORA design tokens — PURPLE TECH
-   Viola elettrico (brand), blu acceso (azioni e informazioni), verde / arancione / rosso pieni per gli stati.
-   Colori saturi e pieni (nessun pastello); testo sempre leggibile. Tema chiaro unico. */
+/* ============================================================ NEXORA design tokens — GRADIENT BUSINESS FUSION
+   Midnight Navy · Deep Purple · Electric Purple · Electric Blue · Cyber Cyan. Funzionali: verde, ambra, rosso.
+   Superfici chiare e leggibili; i gradienti blu/viola sono l'elemento identitario (header, Copilot, selezione, card principali).
+   Tema chiaro unico. */
 :root {
   /* superfici */
-  --background: #c8cbee;      /* area di lavoro: lavanda-indaco marcato, non bianco */
-  --card: #ffffff;            /* tabelle, input, pannelli */
-  --subtle: #e6e7fa;          /* righe alternate e aree di supporto dentro le card */
-  --head: #2a1a78;            /* intestazioni di tabella: viola profondo pieno */
-  --chip: #dcd9fb;            /* etichette neutre */
-  --foreground: #100a33;
-  --muted: #423e6e;
-  --border: #9aa0d6;
-  --input: #7c84c6;           /* bordo dei campi di input */
-  --line: #d3d6f2;            /* separatori interni alle card */
+  --background: #f1f2fa;      /* base chiara fredda */
+  --card: #ffffff;            /* superficie: card, tabelle, input */
+  --subtle: #e9ecf8;          /* superficie secondaria: righe alternate, aree di supporto */
+  --head: #392078;            /* intestazioni di tabella: Deep Purple */
+  --chip: #e4e6f7;            /* etichette neutre */
+  --foreground: #17123b;      /* Midnight Navy */
+  --muted: #4a4872;
+  --border: #c9cfe6;
+  --input: #a6aed6;           /* bordo dei campi di input */
+  --line: #e0e4f4;            /* separatori interni alle card */
   /* brand */
-  --carbon: #140a38;          /* blu notte / viola molto scuro: sidebar e superfici scure */
-  --carbon-2: #22125e;
-  --deep: #0b0524;
-  --primary: #7a30f2;         /* viola elettrico */
-  --primary-hover: #6420d6;
+  --carbon: #17123b;          /* Midnight Navy: sidebar e superfici scure */
+  --carbon-2: #392078;        /* Deep Purple */
+  --deep: #100c2e;
+  --primary: #6936df;         /* Electric Purple */
+  --primary-hover: #5826c4;
   --primary-foreground: #ffffff;
-  --blue: #1757e6;            /* blu acceso: azioni, link, informazioni */
-  --sky: #5aa0ff;             /* blu chiaro per i dettagli su fondo scuro */
-  --cyan: #1cc8e8;            /* ciano: accento secondario, luci localizzate */
-  --grad-brand: linear-gradient(135deg, #7a30f2 0%, #4f46e5 55%, #1757e6 100%);  /* viola → blu: azioni e icone */
-  --grad-night: linear-gradient(135deg, #0f0b3a 0%, #2a1478 52%, #1b2fa8 100%);  /* blu notte → viola: superfici in evidenza */
-  /* stati: pieni e saturi */
-  --danger: #d71f2f;
-  --success: #0e8f47;
-  --warning: #d9480f;         /* arancione acceso */
-  --warning-bright: #ff7a00;  /* arancione per barre e indicatori */
-  --info: #1757e6;
-  --neutral: #55607a;
-  --violet: #7a30f2;
-  --teal: #0f766e;
+  --blue: #2878eb;            /* Electric Blue */
+  --link: #1f63cf;            /* blu per testo e link (contrasto AA su bianco) */
+  --cyan: #08a5b9;            /* Cyber Cyan */
+  --sky: #6fb0ff;             /* blu chiaro per i dettagli su fondo scuro */
+  --aqua: #3fd2e4;            /* ciano chiaro per luci su fondo scuro */
+  /* stati funzionali */
+  --success: #159b70;
+  --success-strong: #0f7d5a;  /* verde per chip con testo bianco (contrasto AA) */
+  --warning: #e99a27;         /* ambra */
+  --warning-ink: #8f5304;     /* ambra scuro per testo su fondo chiaro */
+  --danger: #dc3545;
+  --info: #1f63cf;
+  --neutral: #5b6578;
+  --violet: #6936df;
+  --teal: #08a5b9;
+  /* gradienti identitari */
+  --grad-brand: linear-gradient(135deg, #6936df 0%, #4d58e6 55%, #2878eb 100%);          /* viola → blu: selezione, icone, azioni */
+  --grad-fusion: linear-gradient(120deg, #6936df 0%, #2878eb 62%, #08a5b9 100%);         /* viola → blu → ciano: Copilot AI */
+  --grad-night: linear-gradient(135deg, #17123b 0%, #392078 55%, #2c5ccf 100%);          /* navy → viola → blu: card e header */
   /* geometrie e ombre */
   --radius-sm: 4px;
   --radius-md: 7px;
   --radius-lg: 9px;
   --radius-xl: 12px;
-  --shadow-card: 0 1px 2px rgba(20, 10, 56, 0.12);
-  --shadow-pop: 0 8px 24px rgba(11, 5, 36, 0.2), 0 2px 6px rgba(11, 5, 36, 0.12);
+  --shadow-card: 0 1px 2px rgba(23, 18, 59, 0.08), 0 2px 8px rgba(23, 18, 59, 0.04);
+  --shadow-pop: 0 8px 24px rgba(16, 12, 46, 0.2), 0 2px 6px rgba(16, 12, 46, 0.12);
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -75,9 +81,11 @@
   --color-chip: var(--chip);
   --color-blue: var(--blue);
   --color-cyan: var(--cyan);
-  --color-link: var(--blue);
+  --color-aqua: var(--aqua);
+  --color-link: var(--link);
+  --color-success-strong: var(--success-strong);
+  --color-warning-ink: var(--warning-ink);
   --color-neutral: var(--neutral);
-  --color-warning-bright: var(--warning-bright);
   --color-violet: var(--violet);
   --color-teal: var(--teal);
   --radius-sm: var(--radius-sm);
@@ -103,17 +111,32 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .nx-rise { animation: nx-rise 200ms var(--ease) both; }
 .nx-surface-dark {
   background:
-    radial-gradient(60% 120% at 92% -10%, rgba(28, 200, 232, 0.22) 0%, transparent 55%),
-    radial-gradient(70% 140% at 78% 0%, rgba(122, 48, 242, 0.75) 0%, transparent 60%),
-    linear-gradient(120deg, #0b0a34 0%, #1d1066 48%, #1a2fae 100%);
-  color: #f0eaff;
+    radial-gradient(55% 130% at 94% -15%, rgba(8, 165, 185, 0.30) 0%, transparent 58%),
+    radial-gradient(60% 150% at 70% 0%, rgba(105, 54, 223, 0.55) 0%, transparent 62%),
+    linear-gradient(118deg, #17123b 0%, #392078 50%, #2563d6 100%);
+  color: #f0eeff;
 }
+/* linee digitali molto leggere (griglia sfumata verso sinistra) */
+.nx-grid-lines::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px; -webkit-mask-image: linear-gradient(to left, black, transparent 70%); mask-image: linear-gradient(to left, black, transparent 70%); }
+/* sfondo ambientale (bagliori agli angoli): sotto ai contenuti, fisso, senza interazioni */
+.nx-ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(900px 560px at 100% 0%, var(--glow-a, rgba(105, 54, 223, 0.16)), transparent 66%),
+    radial-gradient(820px 560px at 0% 100%, var(--glow-b, rgba(40, 120, 235, 0.14)), transparent 66%),
+    radial-gradient(520px 380px at 58% 112%, var(--glow-c, rgba(8, 165, 185, 0.09)), transparent 72%); }
+
 /* movimento discreto: dissolvenza tra le schermate, crescita dei grafici (una sola volta), impulso al cambio di stato */
 @keyframes nx-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes nx-draw { to { stroke-dashoffset: 0; } }
+@keyframes nx-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes nx-grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes nx-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes nx-pop { 0% { box-shadow: 0 0 0 0 rgba(122, 48, 242, 0.55); } 100% { box-shadow: 0 0 0 10px rgba(122, 48, 242, 0); } }
+@keyframes nx-pop { 0% { box-shadow: 0 0 0 0 rgba(105, 54, 223, 0.55); } 100% { box-shadow: 0 0 0 10px rgba(105, 54, 223, 0); } }
 @keyframes nx-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.nx-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nx-draw 900ms var(--ease) 100ms forwards; }
+.nx-fade-in { animation: nx-fade-in 800ms var(--ease) 200ms both; }
 .nx-page { animation: nx-fade 240ms var(--ease) both; }
 .nx-grow-y { transform-origin: bottom; animation: nx-grow-y 650ms var(--ease) both; }
 .nx-grow-x { transform-origin: left; animation: nx-grow-x 700ms var(--ease) both; }
@@ -124,6 +147,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .nx-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(20, 10, 56, 0.22); }
 .nx-grad-brand { background: var(--grad-brand); }
 .nx-grad-night { background: var(--grad-night); }
+.nx-grad-fusion { background: var(--grad-fusion); }
 .nx-skeleton { background: linear-gradient(100deg, #d9dcf3 30%, #eceefb 50%, #d9dcf3 70%); background-size: 200% 100%; animation: nx-shimmer 1.6s linear infinite; }
 /* scia luminosa del Copilot: solo al passaggio del mouse */
 .nx-ai-hover { overflow: hidden; } /* l'elemento deve essere già posizionato (relative/fixed) */
@@ -134,7 +158,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
 @keyframes nx-sheen { from { background-position: 140% 0; } to { background-position: -40% 0; } }
 .nx-mark-in { animation: nx-mark-in 700ms var(--ease) both; }
 .nx-sheen { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.65) 50%, transparent 60%); background-size: 280% 100%; background-position: 140% 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; animation: nx-sheen 1.6s cubic-bezier(0.2, 0.6, 0.2, 1) 0.7s 1 both; }
-@media (prefers-reduced-motion: reduce) { .nx-drift, .nx-twinkle, .nx-rise, .nx-mark-in, .nx-page, .nx-grow-y, .nx-grow-x, .nx-pop, .nx-stagger > *, .nx-skeleton { animation: none; } .nx-sheen, .nx-ai-hover::after { display: none; } .nx-lift:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nx-drift, .nx-twinkle, .nx-rise, .nx-mark-in, .nx-page, .nx-grow-y, .nx-grow-x, .nx-pop, .nx-stagger > *, .nx-skeleton, .nx-fade-in { animation: none; } .nx-draw { animation: none; stroke-dashoffset: 0; } .nx-sheen, .nx-ai-hover::after { display: none; } .nx-lift:hover { transform: none; } }
 
 /* ------------------------------------------------------------ titoli delle sezioni
    Titoli di card e di sezione più grandi, con un segno viola che li rende riconoscibili a colpo d'occhio

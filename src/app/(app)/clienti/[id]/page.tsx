@@ -455,7 +455,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
                   <td>{i.quote_id ? <Link className="text-link hover:underline" href={`/preventivi/${i.quote_id}`}>{label.get(i.quote_id) ?? "vedi"}</Link> : "—"}</td>
                   <td className="text-right">{i.taxable_cents === null ? "—" : formatEur(i.taxable_cents)}</td><td className="text-right">{i.vat_cents === null ? "—" : formatEur(i.vat_cents)}</td>
                   <td className="text-right font-medium">{formatEur(i.amount_cents)}</td>
-                  <td>{i.payment_status === "paid" ? <span className="text-success">Incassata il {dt(i.paid_at)}</span> : <span className="text-warning">Da incassare</span>}</td>
+                  <td>{i.payment_status === "paid" ? <span className="text-success-strong">Incassata il {dt(i.paid_at)}</span> : <span className="text-warning-ink">Da incassare</span>}</td>
                   {canWrite && <td><InvoiceActions id={i.id} number={i.reference ?? "senza numero"} paid={i.payment_status === "paid"} canDelete={canDelete} today={today} /></td>}
                 </tr>
               ))}

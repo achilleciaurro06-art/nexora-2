@@ -144,7 +144,7 @@ export function SaveAttachmentButton({ id, name }: { id: string; name: string })
   return (
     <form onSubmit={onSubmit} className="inline-flex items-center gap-2">
       <Button size="sm" variant="ghost" disabled={pending} aria-label={`Salva ${name} nei documenti`}>Salva nei documenti</Button>
-      {state?.ok && <span role="status" className="text-xs text-success">Salvato</span>}
+      {state?.ok && <span role="status" className="text-xs text-success-strong">Salvato</span>}
       {state && !state.ok && <span role="alert" className="text-xs text-danger">{state.error}</span>}
     </form>
   );
