@@ -11,6 +11,7 @@ import { Input, Select } from "@/components/ui/input";
 import { dayRangeUtc, fmtDateTime } from "@/lib/datetime";
 import { isUuid } from "@/lib/ids";
 import { AgendaNav } from "@/components/layout/agenda-nav";
+import { MobileCollapse } from "@/components/ui/mobile-collapse";
 
 export const metadata = { title: "Chiamate" };
 
@@ -38,13 +39,13 @@ export default async function CallsPage({ searchParams }: { searchParams: Promis
       <PageHeader title="Chiamate" description="Registro manuale delle telefonate con i clienti (non è collegato a un centralino)."
         actions={canWrite ? <Link href="/chiamate/nuova" className={buttonVariants()}>Registra chiamata</Link> : null} />
       {sp.registrata && <div className="mb-4"><Alert kind="success">Chiamata registrata.</Alert></div>}
-      <form className="mb-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-6" role="search" aria-label="Filtri chiamate">
+      <MobileCollapse><form className="mb-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-6" role="search" aria-label="Filtri chiamate">
         <Select name="dir" defaultValue={sp.dir ?? ""} aria-label="Direzione"><option value="">Entrata e uscita</option>{Object.entries(CALL_DIRECTION_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select>
         <Select name="esito" defaultValue={sp.esito ?? ""} aria-label="Esito"><option value="">Tutti gli esiti</option>{CALL_OUTCOMES.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}</Select>
         <Select name="resp" defaultValue={sp.resp ?? ""} aria-label="Collaboratore"><option value="">Tutti i collaboratori</option><option value="me">Le mie</option>{members.map((m) => <option key={m.userId} value={m.userId}>{m.name}</option>)}</Select>
         <Select name="cliente" defaultValue={sp.cliente ?? ""} aria-label="Cliente"><option value="">Tutti i clienti</option>{customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select>
         <Input name="da" type="date" defaultValue={sp.da} aria-label="Dal" /><div className="flex min-w-0 gap-2"><Input className="min-w-0" name="a" type="date" defaultValue={sp.a} aria-label="Al" /><button className={buttonVariants({ variant: "outline" })}>Filtra</button></div>
-      </form>
+      </form></MobileCollapse>
       <Table>
         <thead><tr><th>Quando</th><th>Cliente</th><th>Direzione</th><th>Esito</th><th>Durata</th><th>Collaboratore</th><th>Note</th></tr></thead>
         <tbody>

@@ -13,6 +13,7 @@ import { Badge, Card, PageHeader, Table } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { StatusChip, type Tone } from "@/components/ui/status-chip";
+import { MobileCollapse } from "@/components/ui/mobile-collapse";
 
 export const metadata = { title: "Documenti" };
 export const maxDuration = 60;
@@ -54,7 +55,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
       <PageHeader title="Documenti" description="File archiviati in uno spazio privato, visibili solo alla tua organizzazione. L'originale resta sempre in archivio." />
       {canWrite && <Card className="mb-4"><UploadForm customers={customers.map((c) => ({ id: c.id, name: c.name }))} defaultCustomerId={customerFilter} /></Card>}
 
-      <form className="mb-3 grid gap-2 sm:grid-cols-[2fr_1fr_auto]" role="search">
+      <MobileCollapse><form className="mb-3 grid gap-2 sm:grid-cols-[2fr_1fr_auto]" role="search">
         <Input name="q" defaultValue={sp.q} placeholder="Cerca per nome o descrizione…" aria-label="Cerca documenti" />
         <Select name="cliente" defaultValue={customerFilter ?? ""} aria-label="Filtra per cliente">
           <option value="">Tutti i clienti</option>
@@ -62,7 +63,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
         </Select>
         <input type="hidden" name="tipo" value={sp.tipo ?? ""} />
         <Button variant="outline">Cerca</Button>
-      </form>
+      </form></MobileCollapse>
       <nav className="mb-4 flex flex-wrap gap-2" aria-label="Tipologia">
         {CATEGORY_FILTERS.map((c) => (
           <Link key={c.key} href={href({ tipo: c.key })} aria-current={(sp.tipo ?? "all") === c.key ? "true" : undefined}
@@ -71,7 +72,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
       </nav>
 
       <Table>
-        <thead><tr><th>Nome</th><th>Tipo</th><th>Cliente</th><th>Dimensione</th><th>Caricato il</th><th>Analisi AI</th><th /></tr></thead>
+        <thead><tr><th>Nome</th><th className="hidden md:table-cell">Tipo</th><th className="hidden md:table-cell">Cliente</th><th className="hidden lg:table-cell">Dimensione</th><th className="hidden lg:table-cell">Caricato il</th><th>Analisi AI</th><th className="hidden md:table-cell" /></tr></thead>
         <tbody>
           {(docs ?? []).length === 0 && <tr><td colSpan={7} className="text-muted">Nessun documento{term || mimes || customerFilter ? " con questi filtri" : ""}.</td></tr>}
           {(docs ?? []).map((d) => {
@@ -80,18 +81,23 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
             const viewable = mime === "application/pdf" || mime.startsWith("image/");
             return (
               <tr key={d.id as string}>
-                <td className="min-w-48"><Link className="font-medium text-link hover:underline" href={`/documenti/${d.id}`}>{d.name as string}</Link>{d.description ? <p className="text-xs text-muted">{d.description as string}</p> : null}</td>
-                <td><Badge>{documentLabel(mime)}</Badge></td>
-                <td>{c ? <Link className="hover:underline" href={`/clienti/${d.customer_id}`}>{(c as { name: string }).name}</Link> : "—"}</td>
-                <td>{(d.size_bytes as number) < 1_048_576 ? `${Math.max(1, Math.round((d.size_bytes as number) / 1024))} KB` : `${((d.size_bytes as number) / 1_048_576).toFixed(1)} MB`}</td>
-                <td>{new Date(d.created_at as string).toLocaleDateString("it-IT")}</td>
+                <td className="min-w-48"><Link className="font-medium text-link hover:underline" href={`/documenti/${d.id}`}>{d.name as string}</Link>{d.description ? <p className="text-xs text-muted">{d.description as string}</p> : null}<span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:hidden">
+                    {viewable && <Link className="text-link hover:underline" href={`/documenti/${d.id}/download?inline=1`} prefetch={false} target="_blank">Visualizza</Link>}
+                    <Link className="text-link hover:underline" href={`/documenti/${d.id}/download`} prefetch={false}>Scarica</Link>
+                    {can(ctx.org.role, "data:delete") && <form action={deleteDocumentAction.bind(null, d.id as string)} className="inline"><button className="text-danger hover:underline">Elimina</button></form>}
+                  </span>
+                </td>
+                <td className="hidden md:table-cell"><Badge>{documentLabel(mime)}</Badge></td>
+                <td className="hidden md:table-cell">{c ? <Link className="hover:underline" href={`/clienti/${d.customer_id}`}>{(c as { name: string }).name}</Link> : "—"}</td>
+                <td className="hidden lg:table-cell">{(d.size_bytes as number) < 1_048_576 ? `${Math.max(1, Math.round((d.size_bytes as number) / 1024))} KB` : `${((d.size_bytes as number) / 1_048_576).toFixed(1)} MB`}</td>
+                <td className="hidden lg:table-cell">{new Date(d.created_at as string).toLocaleDateString("it-IT")}</td>
                 <td>
                   {ANALYSIS_TONE[d.analysis_status as string] && <StatusChip tone={ANALYSIS_TONE[d.analysis_status as string]!} className="mb-1">{ANALYSIS[d.analysis_status as keyof typeof ANALYSIS]}</StatusChip>}
                   {canAnalyze && ANALYZABLE_MIMES.has(mime)
                     ? <AnalyzeForm documentId={d.id as string} label={d.analysis_status === "done" ? "Rianalizza" : d.analysis_status === "failed" ? "Riprova" : "Analizza con AI"} />
                     : !ANALYSIS_TONE[d.analysis_status as string] && <span className="text-muted">—</span>}
                 </td>
-                <td className="whitespace-nowrap text-right">
+                <td className="hidden whitespace-nowrap text-right md:table-cell">
                   {viewable && <Link className="mr-2 text-sm text-link hover:underline" href={`/documenti/${d.id}/download?inline=1`} prefetch={false} target="_blank">Visualizza</Link>}
                   <Link className="mr-2 text-sm text-link hover:underline" href={`/documenti/${d.id}/download`} prefetch={false}>Scarica</Link>
                   {can(ctx.org.role, "data:delete") && <form action={deleteDocumentAction.bind(null, d.id as string)} className="inline"><Button size="sm" variant="ghost">Elimina</Button></form>}

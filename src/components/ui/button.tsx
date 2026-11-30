@@ -19,7 +19,7 @@ const buttonVariants = cva(
         /** azione principale su fondi scuri: bianco pieno */
         light: "bg-white font-semibold text-primary shadow-[0_2px_10px_rgba(0,0,0,0.25)] hover:-translate-y-px hover:bg-[#f0eeff] hover:shadow-[0_6px_18px_rgba(63,210,228,0.4)]",
       },
-      size: { default: "h-10 px-4", sm: "h-8 px-3 text-xs", lg: "h-11 px-6 text-[0.95rem]" },
+      size: { default: "h-11 px-4 md:h-10", sm: "h-9 px-3 text-xs md:h-8", lg: "h-12 px-6 text-[0.95rem] md:h-11" },
     },
     defaultVariants: { variant: "default", size: "default" },
   },

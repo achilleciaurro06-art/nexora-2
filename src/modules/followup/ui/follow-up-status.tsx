@@ -16,7 +16,7 @@ const TONE: Record<FollowUpStatus, { tone: Tone; icon: typeof Clock }> = {
 export function FollowUpBadge({ status, overdue, className }: { status: FollowUpStatus; overdue?: boolean; className?: string }) {
   const t = TONE[status];
   return (
-    <span className="inline-flex items-center gap-1">
+    <span className="inline-flex flex-wrap items-center gap-1">
       <StatusChip data-status={status} round tone={t.tone} icon={t.icon} className={className}>{FOLLOW_UP_LABEL[status]}</StatusChip>
       {overdue && <StatusChip data-overdue round tone="danger" icon={AlertTriangle}>In ritardo</StatusChip>}
     </span>

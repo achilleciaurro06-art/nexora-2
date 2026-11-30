@@ -17,6 +17,7 @@ import { isUuid } from "@/lib/ids";
 import { cn } from "@/lib/utils";
 import { AgendaNav } from "@/components/layout/agenda-nav";
 import { StatusChip, type Tone } from "@/components/ui/status-chip";
+import { MobileCollapse } from "@/components/ui/mobile-collapse";
 
 export const metadata = { title: "Attività" };
 
@@ -79,7 +80,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
   const Cell = ({ t }: { t: Row }) => {
     const c = one(t.customers), qt = one(t.quotes);
     return (
-      <td className="text-sm">
+      <td className="hidden text-sm sm:table-cell">
         {c ? (c.deleted_at ? <span className="text-muted">{c.name} (rimosso)</span> : <Link className="text-link hover:underline" href={`/clienti/${t.customer_id}`}>{c.name}</Link>) : "—"}
         {c?.archived_at && <span className="text-muted"> (archiviato)</span>}
         {qt && <> · {qt.deleted_at ? <span className="text-muted">{qt.number} (rimosso)</span> : <Link className="text-link hover:underline" href={`/preventivi/${t.quote_id}`}>{qt.number}</Link>}</>}
@@ -88,7 +89,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
   };
   const table = (tasks: Row[], tone: "danger" | "default", empty: string) => (
     <Table>
-      <thead><tr><th>Attività</th><th>Tipologia</th><th>Cliente / Preventivo</th><th>Assegnata a</th><th>Scadenza</th><th>Priorità</th><th /></tr></thead>
+      <thead><tr><th>Attività</th><th className="hidden md:table-cell">Tipologia</th><th className="hidden sm:table-cell">Cliente / Preventivo</th><th className="hidden md:table-cell">Assegnata a</th><th>Scadenza</th><th className="hidden sm:table-cell">Priorità</th><th /></tr></thead>
       <tbody>
         {tasks.length === 0 && <tr><td colSpan={7} className="text-muted">{empty}</td></tr>}
         {tasks.map((t) => {
@@ -96,11 +97,11 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
           return (
             <tr key={t.id}>
               <td className={done ? "text-muted" : "font-medium"}><Link className={done ? "line-through hover:underline" : "hover:underline"} href={`/attivita/${t.id}`}>{t.title}</Link> <StatusChip tone={TASK_TONE[t.status] ?? "neutral"} className="ml-1 align-middle">{STATUS_LABEL[t.status as keyof typeof STATUS_LABEL] ?? t.status}</StatusChip></td>
-              <td className="text-sm">{one(t.task_types)?.label ?? "Attività generica"}</td>
+              <td className="hidden text-sm md:table-cell">{one(t.task_types)?.label ?? "Attività generica"}</td>
               <Cell t={t} />
-              <td>{t.assignee_id ? (names.get(t.assignee_id) ?? "—") : "—"}</td>
+              <td className="hidden md:table-cell">{t.assignee_id ? (names.get(t.assignee_id) ?? "—") : "—"}</td>
               <td className={tone === "danger" ? "text-danger" : ""}>{t.due_at ? (t.due_has_time ? fmtDateTime(t.due_at) : fmtDate(t.due_at)) : "—"}</td>
-              <td><Badge className={t.priority === "urgent" && !done ? "border-danger bg-danger text-white" : ""}>{PRIORITY_LABEL[t.priority]}</Badge></td>
+              <td className="hidden sm:table-cell"><Badge className={t.priority === "urgent" && !done ? "border-danger bg-danger text-white" : ""}>{PRIORITY_LABEL[t.priority]}</Badge></td>
               <td className="text-right">
                 {canWrite && (
                   <form action={setTaskStatusAction.bind(null, t.id)}>
@@ -152,7 +153,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
       <nav className="mb-3 flex gap-2" aria-label="Vista delle attività">
         {VIEWS.map((v) => <Link key={v.key} href={href({ vista: v.key })} aria-current={v.key === vista ? "page" : undefined} className={buttonVariants({ variant: v.key === vista ? "default" : "outline", size: "sm" })}>{v.label}</Link>)}
       </nav>
-      <form className="mb-2 grid gap-2 sm:grid-cols-3 lg:grid-cols-4" role="search" aria-label="Filtri delle attività">
+      <MobileCollapse><form className="mb-2 grid gap-2 sm:grid-cols-3 lg:grid-cols-4" role="search" aria-label="Filtri delle attività">
         <input type="hidden" name="vista" value={vista} />
         <Input name="q" defaultValue={sp.q} placeholder="Cerca nel titolo o nella descrizione" aria-label="Cerca attività" />
         <Select name="stato" defaultValue={sp.stato ?? ""} aria-label="Stato"><option value="">Tutti gli stati</option><option value="aperte">Solo aperte</option>{Object.entries(STATUS_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select>
@@ -162,7 +163,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
         <Select name="prio" defaultValue={sp.prio ?? ""} aria-label="Priorità"><option value="">Tutte le priorità</option>{Object.entries(PRIORITY_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select>
         <Select name="ordine" defaultValue={ordine} aria-label="Ordina per">{SORTS.map((s) => <option key={s.key} value={s.key}>Ordina: {s.label}</option>)}</Select>
         <div className="flex gap-2"><button className={buttonVariants({ variant: "outline" })}>Applica</button>{hasFilters && <Link className={cn(buttonVariants({ variant: "ghost" }))} href={`/attivita?vista=${vista}`}>Azzera</Link>}</div>
-      </form>
+      </form></MobileCollapse>
       {body}
 
       <h2 className="mb-2 mt-8 font-medium">Cronologia recente</h2>

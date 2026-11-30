@@ -15,6 +15,7 @@ import { isUuid } from "@/lib/ids";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui/avatar";
 import { Mail } from "lucide-react";
+import { MobileCollapse } from "@/components/ui/mobile-collapse";
 
 type SP = { cartella?: string; q?: string; casella?: string; cliente?: string; nonletti?: string; collegamento?: string; da?: string; a?: string; n?: string };
 const whenLabel = (iso: string) => (todayIn(new Date(iso)) === todayIn(new Date()) ? fmtTime(iso) : fmtDate(iso));
@@ -60,7 +61,7 @@ export default async function EmailPage({ searchParams }: { searchParams: Promis
     <>
       {accounts.length === 0 && <div className="mb-4"><Alert>Nessuna casella collegata. <Link className="underline" href="/email/caselle">Collega una casella</Link> per inviare e ricevere email da NEXORA.</Alert></div>}
       {accounts.some((a) => a.status === "needs_reauth") && <div className="mb-4"><Alert>Una casella richiede di essere ricollegata. <Link className="underline" href="/email/caselle">Apri le caselle</Link></Alert></div>}
-      <form className="mb-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-6" role="search" aria-label="Filtri email">
+      <MobileCollapse><form className="mb-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-6" role="search" aria-label="Filtri email">
         <input type="hidden" name="cartella" value={folder} />
         <Input name="q" defaultValue={sp.q} placeholder="Cerca oggetto, mittente, destinatario…" aria-label="Cerca email" className="lg:col-span-2" />
         <Select name="casella" defaultValue={sp.casella ?? ""} aria-label="Casella"><option value="">Tutte le caselle</option>{accounts.map((a) => <option key={a.id} value={a.id}>{a.address}</option>)}</Select>
@@ -69,7 +70,7 @@ export default async function EmailPage({ searchParams }: { searchParams: Promis
         <Input name="da" type="date" defaultValue={sp.da} aria-label="Dal" /><Input name="a" type="date" defaultValue={sp.a} aria-label="Al" />
         <label className="flex items-center gap-1.5 text-sm"><input type="checkbox" name="nonletti" value="1" defaultChecked={sp.nonletti === "1"} /> Solo non lette</label>
         <div className="flex items-center gap-2 lg:col-span-3"><button className={buttonVariants({ variant: "outline", size: "sm" })}>Applica</button>{filtered && <Link className={buttonVariants({ variant: "ghost", size: "sm" })} href={`/email?cartella=${folder}`}>Azzera</Link>}<SyncButton auto={stale} /></div>
-      </form>
+      </form></MobileCollapse>
       <Card className="p-0">
         <ul className="divide-y divide-line" data-testid="threads">
           {threads.length === 0 && <li className="p-8 text-center text-sm text-muted"><Mail className="mx-auto mb-2 size-6 text-primary/60" />{filtered ? "Nessuna conversazione con questi filtri." : folder === "arrivo" ? "La posta in arrivo è vuota." : folder === "inviate" ? "Nessuna email inviata." : "Nessuna email."}</li>}

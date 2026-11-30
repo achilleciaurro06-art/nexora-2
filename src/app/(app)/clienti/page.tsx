@@ -13,6 +13,7 @@ import { RemoveButton } from "@/components/ui/remove-button";
 import { archiveCustomerAction, restoreCustomerAction } from "@/modules/clienti/actions";
 import { getSector } from "@/modules/settore/queries";
 import { CUSTOMER_TYPE_LABEL } from "@/types/domain";
+import { MobileCollapse } from "@/components/ui/mobile-collapse";
 
 export const metadata = { title: "Clienti" };
 const STATUS = { lead: "Potenziale", active: "Attivo", inactive: "Inattivo" } as const;
@@ -82,17 +83,17 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
           <Link href={base("")} aria-current={!archived ? "page" : undefined} className={cn("nx-t rounded-sm px-3 py-1.5 text-sm", !archived ? "bg-primary text-white" : "text-muted hover:text-foreground")}>Attivi</Link>
           <Link href={base("archiviati")} aria-current={archived ? "page" : undefined} className={cn("nx-t rounded-sm px-3 py-1.5 text-sm", archived ? "bg-primary text-white" : "text-muted hover:text-foreground")}>Archiviati ({archivedCount})</Link>
         </nav>
-        <form className="flex flex-wrap gap-2" role="search">
+        <MobileCollapse><form className="flex flex-wrap gap-2" role="search">
           {archived && <input type="hidden" name="stato" value="archiviati" />}
           <div className="relative"><Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" /><Input name="q" defaultValue={sp.q} placeholder="Cerca per nome, P.IVA, email, città…" aria-label="Cerca cliente" className="w-72 pl-9" /></div>
           <Select name="filtro" defaultValue={sp.filtro ?? ""} aria-label="Filtra per stato" className="w-40"><option value="">Tutti gli stati</option>{Object.entries(STATUS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select>
           <Select name="tipo" defaultValue={sp.tipo ?? ""} aria-label="Filtra per tipologia" className="w-44"><option value="">Tutte le tipologie</option>{Object.entries(CUSTOMER_TYPE_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select>
           <button className={buttonVariants({ variant: "outline" })}>Filtra</button>
-        </form>
+        </form></MobileCollapse>
       </div>
 
       <Table>
-        <thead><tr><th>{sortLink("nome", "Nome")}</th><th>Contatto</th><th>{sortLink("preventivi", "Preventivi")}</th><th>{archived ? "Archiviato il" : sortLink("stato", "Stato")}</th>{canWrite && <th className="text-right">Azioni</th>}</tr></thead>
+        <thead><tr><th>{sortLink("nome", "Nome")}</th><th className="hidden md:table-cell">Contatto</th><th className="hidden sm:table-cell">{sortLink("preventivi", "Preventivi")}</th><th>{archived ? "Archiviato il" : sortLink("stato", "Stato")}</th>{canWrite && <th className="text-right">Azioni</th>}</tr></thead>
         <tbody>
           {visible.length === 0 && <tr><td colSpan={5}><EmptyState icon={<Users className="size-5" />} title={archived ? "Nessun cliente archiviato." : "Nessun cliente."} description={archived ? "I clienti archiviati compariranno qui e si potranno ripristinare." : sp.q || sp.filtro || sp.tipo ? "Prova a cambiare ricerca o filtri." : "Aggiungi il primo cliente per iniziare a lavorare sui preventivi."} action={canWrite && !archived && !sp.q ? <Link href="/clienti/nuovo" className={buttonVariants({ size: "sm" })}>Nuovo {terms.customer_singular.toLowerCase()}</Link> : undefined} /></td></tr>}
           {visible.map((c) => {
@@ -101,12 +102,12 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
               <tr key={c.id}>
                 <td>
                   <Link className="flex items-center gap-3" href={`/clienti/${c.id}`}>
-                    <Avatar name={c.name} size={34} />
-                    <span className="min-w-0"><span className="block truncate font-medium text-link hover:underline">{c.name}</span><span className="block truncate text-xs text-muted">{CUSTOMER_TYPE_LABEL[c.customer_type ?? "company"]}{c.city ? ` · ${c.city}` : ""}</span></span>
+                    <Avatar name={c.name} size={34} className="max-sm:hidden" />
+                    <span className="min-w-0"><span className="block truncate font-medium text-link hover:underline">{c.name}</span><span className="block truncate text-xs text-muted">{CUSTOMER_TYPE_LABEL[c.customer_type ?? "company"]}{c.city ? ` · ${c.city}` : ""}</span><span className="block truncate text-xs text-muted md:hidden">{c.phone ?? c.email ?? ""}</span></span>
                   </Link>
                 </td>
-                <td><span className="block">{c.email ?? "—"}</span><span className="block text-xs text-muted">{c.phone ?? "—"}</span></td>
-                <td>{n ? <span><span className="font-medium">{n.n}</span>{n.open > 0 && <span className="ml-1.5 rounded-sm bg-warning px-1.5 py-0.5 text-xs font-semibold text-[#2b1a00]">{n.open} aperti</span>}</span> : <span className="text-muted">0</span>}</td>
+                <td className="hidden md:table-cell"><span className="block">{c.email ?? "—"}</span><span className="block text-xs text-muted">{c.phone ?? "—"}</span></td>
+                <td className="hidden sm:table-cell">{n ? <span><span className="font-medium">{n.n}</span>{n.open > 0 && <span className="ml-1.5 rounded-sm bg-warning px-1.5 py-0.5 text-xs font-semibold text-[#2b1a00]">{n.open} aperti</span>}</span> : <span className="text-muted">0</span>}</td>
                 <td>{archived ? (c.archived_at ? new Date(c.archived_at).toLocaleDateString("it-IT") : "—") : <Badge className={c.status === "active" ? "border-success-strong bg-success-strong text-white" : c.status === "lead" ? "border-blue bg-blue text-white" : "border-neutral bg-neutral text-white"}>{STATUS[c.status]}</Badge>}</td>
                 {canWrite && (
                   <td className="text-right">
