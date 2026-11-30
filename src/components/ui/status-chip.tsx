@@ -19,7 +19,10 @@ export const TONE_CLASS: Record<Tone, string> = {
   info: "border-link bg-link text-white",
 };
 /** Colore pieno per barre e indicatori (stessa semantica dei chip). */
-export const TONE_BAR: Record<Tone, string> = { warning: "bg-warning", success: "bg-success", danger: "bg-danger", neutral: "bg-neutral", info: "bg-blue" };
+export const TONE_BAR: Record<Tone, string> = {
+  warning: "bg-gradient-to-r from-warning to-[#f6c460]", success: "bg-gradient-to-r from-success-strong to-[#2fc08f]", danger: "bg-gradient-to-r from-danger to-[#f0627a]",
+  neutral: "bg-gradient-to-r from-neutral to-[#8a94ab]", info: "bg-gradient-to-r from-blue to-[#4aa0ff]",
+};
 
 export const TONE_ICON: Record<Tone, LucideIcon> = { warning: Clock, success: Check, danger: X, neutral: Minus, info: CircleDot };
 export const ICON = { draft: Pencil, sent: Send, closed: Archive, alert: AlertTriangle } as const;
