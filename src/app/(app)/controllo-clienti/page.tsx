@@ -15,9 +15,12 @@ import { calendarDaysBetween, delayDays } from "@/modules/crm/engine";
 import { PRIORITIES, PRIORITY_LABEL, STATUSES, STATUS_LABEL, type CrmPriority, type CrmStatus } from "@/modules/crm/types";
 import { refreshCrmAction, resolveReviewAction, setFollowUpDaysAction } from "@/modules/crm/actions";
 import { StatusSelect } from "@/modules/crm/ui/status-select";
+import { AutoRefresh } from "@/modules/crm/ui/auto-refresh";
+import { fmtDateTime } from "@/lib/datetime";
 
 export const metadata = { title: "Controllo clienti" };
 type SP = { vista?: string; q?: string; stato?: string; priorita?: string; da?: string; a?: string };
+const isStale = (iso: string | null) => !iso || Date.now() - new Date(iso).getTime() > 5 * 60_000;
 const isoDay = (v?: string) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined);
 
 const STATUS_TONE: Record<CrmStatus, Tone> = { to_handle: "warning", quote_to_prepare: "progress", awaiting_reply: "info", to_recontact: "danger", contacted: "progress", done: "success" };
@@ -66,6 +69,13 @@ export default async function ControlloClientiPage({ searchParams }: { searchPar
   const priority = PRIORITIES.find((p) => p === sp.priorita);
   const f = { q: (sp.q ?? "").slice(0, 80), status, priority, from: isoDay(sp.da), to: isoDay(sp.a) };
   const [rows, reviews, days] = await Promise.all([listBoard(db, orgId, f), listReviews(db, orgId), followUpDays(orgId)]);
+  const [{ data: accs }, { data: lastMsg }] = await Promise.all([
+    db.from("email_accounts").select("last_sync_at, status").eq("organization_id", orgId).is("disconnected_at", null),
+    db.from("email_messages").select("message_at").eq("organization_id", orgId).eq("direction", "inbound").order("message_at", { ascending: false }).limit(1),
+  ]);
+  const lastSync = (accs ?? []).map((a) => a.last_sync_at as string | null).filter(Boolean).sort().pop() ?? null;
+  const lastMail = (lastMsg?.[0]?.message_at as string | undefined) ?? null;
+  const stale = (accs ?? []).length > 0 && isStale(lastSync);
   const list = sp.vista === "elenco";
   const now = new Date().toISOString();
   const cols = status ? [status] : [...STATUSES];
@@ -74,6 +84,10 @@ export default async function ControlloClientiPage({ searchParams }: { searchPar
       <PageHeader title="Controllo clienti" description="Le email dell'azienda, trasformate in un CRM: chi aspetta una risposta, chi aspetta un preventivo, chi va ricontattato."
         actions={canWrite ? <form action={refreshCrmAction}><Button variant="outline" className="gap-1.5" data-testid="crm-refresh"><RefreshCw className="size-4" />Aggiorna dalla posta</Button></form> : null} />
 
+      <AutoRefresh stale={stale} />
+      <p className="mb-1 text-xs text-muted" data-testid="crm-freshness">
+        {(accs ?? []).length === 0 ? "Nessuna casella collegata." : <>Ultima email ricevuta: <strong>{lastMail ? fmtDateTime(lastMail) : "—"}</strong> · Posta aggiornata: <strong>{lastSync ? fmtDateTime(lastSync) : "mai"}</strong></>}
+      </p>
       <p className="mb-3 text-xs text-muted">L&apos;AI classifica, organizza e suggerisce: non invia mai email ai clienti da sola. Il contenuto delle email è trattato come dato non attendibile.</p>
 
       <form method="get" className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-6" data-testid="crm-filters">
