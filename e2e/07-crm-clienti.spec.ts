@@ -138,7 +138,7 @@ test("attività: aperte, completate e follow-up nella scheda", async ({ page }) 
   await expect(page.getByRole("link", { name: "Richiamare Bianchi", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Sopralluogo fatto", exact: true })).toBeVisible();
   await expect(page.getByTestId("customer-followups")).toContainText(/follow-up il \d{2}\/\d{2}\/\d{4}/);
-  await expect(page.getByTestId("quick-create").getByRole("link", { name: "Registra chiamata" })).toBeVisible();
+  await expect(page.getByTestId("quick-create").getByRole("link", { name: "Registra chiamata" })).toHaveCount(0); // la sezione Chiamate non è più nella navigazione
   await page.getByRole("link", { name: "Richiamare Bianchi", exact: true }).click();
   await expect(page).toHaveURL(/\/attivita\/[0-9a-f-]{36}$/);
 });

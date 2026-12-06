@@ -156,7 +156,7 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
             </div>
             <h2 className="text-lg font-medium capitalize" data-testid="calendar-title">{titleFor(view, date)}</h2>
           </div>
-          {rows.length === 0 && <div className="mb-3"><Alert>Nessun appuntamento in questo periodo.</Alert></div>}
+          {rows.length === 0 && <div className="mb-3"><Alert kind="info">Nessun appuntamento in questo periodo.</Alert></div>}
           {view === "mese" && (
             <div className="overflow-x-auto"><div className="grid min-w-[44rem] grid-cols-7 gap-px rounded border border-border bg-border text-sm" role="grid" aria-label="Calendario mensile">
               {WD.map((d) => <div key={d} className="bg-card p-1 text-center text-xs font-medium text-muted">{d}</div>)}

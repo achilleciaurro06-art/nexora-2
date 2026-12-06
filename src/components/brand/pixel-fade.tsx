@@ -15,7 +15,7 @@ const CELLS = Array.from({ length: COLS * ROWS }, (_, i) => {
   return { c, r, on: rnd < 0.18 + fade * 0.62, o: 0.15 + fade * 0.7 * (0.4 + rnd * 0.6) };
 }).filter((x) => x.on);
 
-const TONE = { violet: "#b79bff", cyan: "#7fe6f7", white: "#ffffff" } as const;
+const TONE = { violet: "#a5b4fc", cyan: "#7dd3fc", white: "#ffffff" } as const;
 
 export function PixelFade({ side = "right", tone = "violet", size = 9, className }: { side?: "left" | "right"; tone?: keyof typeof TONE; size?: number; className?: string }) {
   const w = COLS * size, h = ROWS * size, gap = Math.max(1, Math.round(size * 0.22));

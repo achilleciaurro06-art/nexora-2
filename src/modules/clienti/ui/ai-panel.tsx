@@ -64,7 +64,7 @@ export async function CustomerAiPanel({ db, orgId, customerId, customerName, can
         <li>Email collegate: {(threads ?? []).length} conversazioni{(threads ?? []).length ? <> · <Link className="text-link hover:underline" href="?tab=documenti">vedi comunicazioni</Link></> : ""}.</li>
       </ul>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        <div><h3 className="text-sm font-medium">Attenzione</h3>{attention.length ? <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-danger" data-testid="customer-ai-attention">{attention.map((t, i) => <li key={i}>{t}</li>)}</ul> : <p className="mt-1 text-sm text-muted">Nessuna criticità rilevata.</p>}</div>
+        <div><h3 className="text-sm font-medium">Attenzione</h3>{attention.length ? <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-warning-ink" data-testid="customer-ai-attention">{attention.map((t, i) => <li key={i}>{t}</li>)}</ul> : <p className="mt-1 text-sm text-muted">Nessuna criticità rilevata.</p>}</div>
         <div><h3 className="text-sm font-medium">Opportunità</h3>{opportunities.length ? <ul className="mt-1 list-disc space-y-1 pl-5 text-sm" data-testid="customer-ai-opportunities">{opportunities.map((t, i) => <li key={i}>{t}</li>)}</ul> : <p className="mt-1 text-sm text-muted">Nessuna opportunità evidente dai dati.</p>}</div>
       </div>
       <p className="mt-3 rounded-md bg-border/30 p-2 text-sm" data-testid="customer-ai-next"><strong>Prossimo contatto suggerito:</strong> {nextContact}</p>

@@ -2,11 +2,11 @@ import { StatusChip, type Tone } from "@/components/ui/status-chip";
 import { AlertTriangle, Check, CircleDot, Clock, Hourglass, Minus, Play } from "lucide-react";
 import { FOLLOW_UP_LABEL, type FollowUpStatus } from "../states";
 
-/** Da gestire / in attesa = ambra; programmato / in corso = blu; fatto = verde; annullato = grigio; in ritardo = rosso. */
+/** Da gestire / in attesa = indaco scuro; in corso = indaco; programmato = azzurro; fatto = blu oceano; annullato = grigio; in ritardo = rosso. */
 const TONE: Record<FollowUpStatus, { tone: Tone; icon: typeof Clock }> = {
   todo: { tone: "warning", icon: Clock },
   scheduled: { tone: "info", icon: CircleDot },
-  in_progress: { tone: "info", icon: Play },
+  in_progress: { tone: "progress", icon: Play },
   waiting: { tone: "warning", icon: Hourglass },
   done: { tone: "success", icon: Check },
   cancelled: { tone: "neutral", icon: Minus },

@@ -299,7 +299,8 @@ test("centro Promemoria: viste, contatori, filtri, azioni rapide ed elementi urg
 test("scheda cliente: prossimo appuntamento/follow-up, creazione rapida, storico e ultimo contatto", async ({ page }) => {
   await page.goto(`/clienti/${customerId()}?tab=attivita`);
   const quick = page.getByTestId("quick-create");
-  for (const l of ["Nuova attività", "Nuovo appuntamento", "Registra chiamata", "Nuovo follow-up"]) await expect(quick.getByRole("link", { name: l })).toBeVisible();
+  for (const l of ["Nuova attività", "Nuovo appuntamento", "Nuovo follow-up"]) await expect(quick.getByRole("link", { name: l })).toBeVisible();
+  await expect(quick.getByRole("link", { name: "Registra chiamata" })).toHaveCount(0); // la sezione Chiamate non è più nella navigazione
   await expect(page.getByTestId("next-appointment")).toContainText("PRM appuntamento domani");
   await expect(page.getByTestId("next-followup")).not.toContainText("Nessuno");
   await expect(page.getByTestId("customer-calls")).toContainText("Da richiamare");

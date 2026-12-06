@@ -8,7 +8,7 @@ const CARD_TONE = {
   plain: "border-edge bg-white shadow-card",
   blue: "border-link bg-link text-white",
   violet: "border-primary bg-primary text-white",
-  amber: "border-warning bg-warning text-[#2b1a00]",
+  amber: "border-warning bg-warning text-white",
   green: "border-success-strong bg-success-strong text-white",
   red: "border-danger bg-danger text-white",
   slate: "border-carbon-2 bg-carbon-2 text-white",
@@ -47,8 +47,13 @@ export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTab
     </div>
   );
 }
-const ALERT = { error: "border-danger bg-danger text-white", success: "border-success-strong bg-success-strong text-white" } as const;
-export function Alert({ kind = "error", children }: { kind?: "error" | "success"; children: React.ReactNode }) {
+const ALERT = {
+  error: "border-danger bg-danger text-white",                               // errori reali
+  success: "border-success-strong bg-success-strong text-white",             // operazione riuscita
+  warning: "border-warning bg-warning text-white",                           // attenzione / verifica (indaco)
+  info: "border-sky bg-sky text-[#06283d]",                                   // informazione (azzurro)
+} as const;
+export function Alert({ kind = "error", children }: { kind?: "error" | "success" | "warning" | "info"; children: React.ReactNode }) {
   return (
     <p role={kind === "error" ? "alert" : "status"} className={cn("rounded-md border px-3 py-2 text-sm", ALERT[kind])}>
       {children}

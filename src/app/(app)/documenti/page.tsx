@@ -18,8 +18,8 @@ import { MobileCollapse } from "@/components/ui/mobile-collapse";
 export const metadata = { title: "Documenti" };
 export const maxDuration = 60;
 
-/** Colore dello stato di analisi: in corso = ambra, analizzato = verde, non riuscita = rosso; nessuna analisi = nessun chip. */
-const ANALYSIS_TONE: Record<string, Tone | undefined> = { pending: "warning", done: "success", failed: "danger" };
+/** Colore dello stato di analisi: in corso = indaco, analizzato = blu oceano, non riuscita = rosso; nessuna analisi = nessun chip. */
+const ANALYSIS_TONE: Record<string, Tone | undefined> = { pending: "progress", done: "success", failed: "danger" };
 const ANALYSIS = { none: "—", pending: "In corso", done: "Analizzato", failed: "Non riuscita" } as const;
 
 export default async function DocumentsPage({ searchParams }: { searchParams: Promise<{ q?: string; tipo?: string; cliente?: string }> }) {

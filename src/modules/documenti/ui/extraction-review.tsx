@@ -27,7 +27,7 @@ export type ReviewProps = {
   aiNotes?: string;
 };
 
-const Inferred = ({ path, list }: { path: string; list: string[] }) => (list.includes(path) ? <Badge className="ml-2 border-warning bg-warning text-[#2b1a00]">dedotto</Badge> : null);
+const Inferred = ({ path, list }: { path: string; list: string[] }) => (list.includes(path) ? <Badge className="ml-2 border-warning bg-warning text-white">dedotto</Badge> : null);
 
 export function ExtractionReview(p: ReviewProps) {
   const { state, pending, onSubmit } = useFormAction(p.action);
@@ -45,8 +45,8 @@ export function ExtractionReview(p: ReviewProps) {
       {(p.warnings.length > 0 || p.duplicates.length > 0 || p.missing.length > 0 || p.aiNotes) && (
         <div className="space-y-3 rounded-lg border border-border bg-card p-4 text-sm">
           {p.duplicates.length > 0 && (
-            <div role="alert" className="rounded-md border border-danger/40 p-3">
-              <p className="font-medium text-danger">Possibili duplicati</p>
+            <div role="alert" className="rounded-md border border-warning/40 p-3">
+              <p className="font-medium text-warning-ink">Possibili duplicati</p>
               <ul className="mt-1 list-disc pl-5">{p.duplicates.map((d) => <li key={`${d.type}${d.id}`}>{d.label}</li>)}</ul>
               <label className="mt-2 flex items-center gap-2"><input type="checkbox" name="confirmDuplicates" required /> Ho verificato: voglio creare comunque la bozza</label>
             </div>
@@ -100,7 +100,7 @@ export function ExtractionReview(p: ReviewProps) {
 
       <QuoteLinesEditor lines={lines} onChange={setLines} />
       {p.documentTotal !== null && (
-        <p className={`text-sm ${diff ? "text-danger" : "text-muted"}`} role={diff ? "alert" : undefined}>
+        <p className={`text-sm ${diff ? "text-warning-ink" : "text-muted"}`} role={diff ? "alert" : undefined}>
           Totale indicato nel documento: <strong>{formatEur(Math.round(p.documentTotal * 100))}</strong> · totale della bozza: <strong>{formatEur(totals.totalCents)}</strong>
           {diff ? " — non coincidono: verifica righe, sconti e IVA." : " — coincidono."}
         </p>

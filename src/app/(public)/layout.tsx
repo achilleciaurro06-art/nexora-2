@@ -11,7 +11,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       {/* desktop: area visuale */}
       <section aria-hidden className="nx-surface-dark relative hidden overflow-hidden lg:block">
         <DigitalTexture intensity="high" />
-        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_30%_30%,rgba(23,71,232,0.28),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_30%_30%,rgba(37,99,235,0.28),transparent_70%)]" />
         <div className="relative z-10 flex h-full min-h-dvh flex-col justify-between p-12 xl:p-16">
           <Logo size={34} />
           <div className="max-w-md">

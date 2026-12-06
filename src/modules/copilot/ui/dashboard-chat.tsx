@@ -25,7 +25,7 @@ export function DashboardChat({ canConfirm }: { canConfirm: boolean }) {
   }, []);
   return (
     <section ref={ref} aria-label="Chat con il Copilot" data-testid="dashboard-chat" className="overflow-hidden rounded-lg border border-border bg-card shadow-card">
-      <div className="nx-surface-dark relative overflow-hidden px-5 py-4">
+      <div className="nx-surface-ai relative overflow-hidden px-5 py-4">
         <DigitalTexture intensity="medium" />
         <div className="relative z-10">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-sky"><Sparkles className="size-3.5" />NEXORA Intelligence</p>

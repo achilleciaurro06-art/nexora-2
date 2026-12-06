@@ -50,25 +50,25 @@ export function TrendChart({ rows, mode, caption }: { rows: Row[]; mode: "value"
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-52 w-full overflow-visible" role="img" aria-label={caption}>
           <defs>
             <linearGradient id={`${uid}-la`} x1="0" x2="1" y1="0" y2="0">
-              {mode === "value" ? <><stop offset="0" stopColor="#3aa0ff" /><stop offset="0.55" stopColor="#4d58e6" /><stop offset="1" stopColor="#8a5cf2" /></> : <><stop offset="0" stopColor="#3fd2e4" /><stop offset="0.5" stopColor="#2878eb" /><stop offset="1" stopColor="#8a5cf2" /></>}
+              {mode === "value" ? <><stop offset="0" stopColor="#38bdf8" /><stop offset="0.55" stopColor="#2563eb" /><stop offset="1" stopColor="#6366f1" /></> : <><stop offset="0" stopColor="#7dd3fc" /><stop offset="0.5" stopColor="#2563eb" /><stop offset="1" stopColor="#6366f1" /></>}
             </linearGradient>
             <linearGradient id={`${uid}-fa`} x1="0" x2="0" y1="0" y2="1">
-              {mode === "value" ? <><stop offset="0" stopColor="#4d58e6" stopOpacity="0.38" /><stop offset="1" stopColor="#4d58e6" stopOpacity="0" /></> : <><stop offset="0" stopColor="#6936df" stopOpacity="0.36" /><stop offset="1" stopColor="#08a5b9" stopOpacity="0" /></>}
+              {mode === "value" ? <><stop offset="0" stopColor="#2563eb" stopOpacity="0.36" /><stop offset="1" stopColor="#2563eb" stopOpacity="0" /></> : <><stop offset="0" stopColor="#2563eb" stopOpacity="0.36" /><stop offset="1" stopColor="#0ea5e9" stopOpacity="0" /></>}
             </linearGradient>
-            <linearGradient id={`${uid}-lb`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#0f7d5a" /><stop offset="1" stopColor="#2fc08f" /></linearGradient>
-            <linearGradient id={`${uid}-fb`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#159b70" stopOpacity="0.42" /><stop offset="1" stopColor="#159b70" stopOpacity="0" /></linearGradient>
+            <linearGradient id={`${uid}-lb`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#0279b4" /><stop offset="1" stopColor="#38bdf8" /></linearGradient>
+            <linearGradient id={`${uid}-fb`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#0ea5e9" stopOpacity="0.42" /><stop offset="1" stopColor="#0ea5e9" stopOpacity="0" /></linearGradient>
           </defs>
-          {[0, 1, 2, 3].map((i) => <line key={i} x1="0" x2={W} y1={PT + (i * (H - PT - PB)) / 3} y2={PT + (i * (H - PT - PB)) / 3} stroke="#dde1f3" vectorEffect="non-scaling-stroke" />)}
+          {[0, 1, 2, 3].map((i) => <line key={i} x1="0" x2={W} y1={PT + (i * (H - PT - PB)) / 3} y2={PT + (i * (H - PT - PB)) / 3} stroke="#dce4f3" vectorEffect="non-scaling-stroke" />)}
           <path d={area(a)} fill={`url(#${uid}-fa)`} className="nx-fade-in" />
-          <path d={smooth(a)} fill="none" stroke={`url(#${uid}-la)`} strokeWidth="3.2" strokeLinecap="round" pathLength={1} className="nx-draw" style={{ filter: mode === "value" ? "drop-shadow(0 0 5px rgba(63,120,235,0.55))" : "drop-shadow(0 0 5px rgba(8,165,185,0.55))" }} vectorEffect="non-scaling-stroke" />
+          <path d={smooth(a)} fill="none" stroke={`url(#${uid}-la)`} strokeWidth="3.2" strokeLinecap="round" pathLength={1} className="nx-draw" style={{ filter: mode === "value" ? "drop-shadow(0 0 5px rgba(37,99,235,0.5))" : "drop-shadow(0 0 5px rgba(56,189,248,0.55))" }} vectorEffect="non-scaling-stroke" />
           {mode === "value" && <>
             <path d={area(b)} fill={`url(#${uid}-fb)`} className="nx-fade-in" />
-            <path d={smooth(b)} fill="none" stroke={`url(#${uid}-lb)`} strokeWidth="3" strokeLinecap="round" pathLength={1} className="nx-draw" style={{ animationDelay: "250ms", filter: "drop-shadow(0 0 5px rgba(21,155,112,0.5))" }} vectorEffect="non-scaling-stroke" />
+            <path d={smooth(b)} fill="none" stroke={`url(#${uid}-lb)`} strokeWidth="3" strokeLinecap="round" pathLength={1} className="nx-draw" style={{ animationDelay: "250ms", filter: "drop-shadow(0 0 5px rgba(14,165,233,0.5))" }} vectorEffect="non-scaling-stroke" />
           </>}
-          {active !== null && <line x1={xAt(active)} x2={xAt(active)} y1={PT - 6} y2={base} stroke="#6936df" strokeOpacity="0.45" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />}
+          {active !== null && <line x1={xAt(active)} x2={xAt(active)} y1={PT - 6} y2={base} stroke="#2563eb" strokeOpacity="0.45" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />}
         </svg>
         {/* punto luminoso sull'ultimo valore: indica dove si è arrivati */}
-        {n > 0 && active === null && <span aria-hidden className="nx-fade-in pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_2px_#6936df,0_0_12px_4px_rgba(138,92,242,0.55)]" style={{ left: pct(xAt(n - 1)), top: `${(yAt(val(rows[n - 1]!)) / H) * 100}%` }} />}
+        {n > 0 && active === null && <span aria-hidden className="nx-fade-in pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_2px_#2563eb,0_0_12px_4px_rgba(99,102,241,0.5)]" style={{ left: pct(xAt(n - 1)), top: `${(yAt(val(rows[n - 1]!)) / H) * 100}%` }} />}
         {/* punti attivi e tooltip (HTML, così il testo non si deforma) */}
         {active !== null && (
           <>
@@ -93,8 +93,8 @@ export function TrendChart({ rows, mode, caption }: { rows: Row[]; mode: "value"
       </div>
       {mode === "value" && (
         <p className="mt-2 flex gap-4 text-xs text-muted">
-          <span className="inline-flex items-center gap-1.5"><span className="inline-block h-1 w-4 rounded-full bg-gradient-to-r from-blue to-primary" />Valore preventivi</span>
-          <span className="inline-flex items-center gap-1.5"><span className="inline-block h-1 w-4 rounded-full bg-gradient-to-r from-success-strong to-[#2fc08f]" />di cui accettati</span>
+          <span className="inline-flex items-center gap-1.5"><span className="inline-block h-1 w-4 rounded-full bg-gradient-to-r from-sky to-primary" />Valore preventivi</span>
+          <span className="inline-flex items-center gap-1.5"><span className="inline-block h-1 w-4 rounded-full bg-gradient-to-r from-success-strong to-ocean" />di cui accettati</span>
         </p>
       )}
       <table className="sr-only">

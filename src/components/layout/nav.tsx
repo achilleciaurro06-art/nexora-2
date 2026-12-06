@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Bell, CalendarDays, ChevronsLeft, ChevronsRight, FileText, FolderOpen, LayoutDashboard, Mail, MoreHorizontal, Phone, Settings, ShieldCheck, Sparkles, Users, X, CheckSquare, Clock, Repeat, BellRing } from "lucide-react";
+import { Bell, CalendarDays, ChevronsLeft, ChevronsRight, FileText, FolderOpen, LayoutDashboard, Mail, MoreHorizontal, Settings, ShieldCheck, Sparkles, Users, X, CheckSquare, Clock, Repeat, BellRing } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { moduleOf, moduleStyle } from "./modules";
 import { PixelFade } from "@/components/brand/pixel-fade";
@@ -23,7 +23,6 @@ const AGENDA: Item[] = [
   { href: "/attivita", label: "Attività", icon: CheckSquare },
   { href: "/appuntamenti", label: "Appuntamenti", icon: Clock },
   { href: "/followup", label: "Follow-up", icon: Repeat },
-  { href: "/chiamate", label: "Chiamate", icon: Phone },
 ];
 const COPILOT: Item = { href: "/copilot", label: "Copilot AI", icon: Sparkles };
 const SETTINGS: Item = { href: "/impostazioni", label: "Impostazioni", icon: Settings };
@@ -54,19 +53,19 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
     return (
       <Link key={i.href} href={i.href} aria-current={active ? "page" : undefined} title={collapsed ? label(i) : undefined}
         className={cn("nx-t group relative flex items-center gap-3 rounded-md px-3 text-sm", opts.child ? "h-[clamp(28px,3.8dvh,36px)] text-[0.82rem]" : "h-[clamp(30px,4.3dvh,40px)]",
-          active ? "nx-grad-brand font-semibold text-white shadow-[0_2px_14px_rgba(105,54,223,0.55)]" : "text-slate-200 hover:bg-white/[0.08] hover:text-white", collapsed && "justify-center px-0")}>
-        {active && <span aria-hidden className="absolute inset-y-1.5 left-0 w-[3px] rounded-r bg-aqua shadow-[0_0_8px_rgba(63,210,228,0.9)]" />}
+          active ? "nx-grad-brand font-semibold text-white shadow-[0_2px_14px_rgba(37,99,235,0.5)]" : "text-slate-200 hover:bg-white/[0.08] hover:text-white", collapsed && "justify-center px-0")}>
+        {active && <span aria-hidden className="absolute inset-y-1.5 left-0 w-[3px] rounded-r bg-aqua shadow-[0_0_8px_rgba(125,211,252,0.9)]" />}
         <span className={cn("nx-t inline-flex shrink-0 items-center justify-center rounded-md", opts.child ? "size-6" : "size-7", active ? "bg-white/20" : "bg-white/[0.07] group-hover:bg-white/[0.14]")}>
           <Icon strokeWidth={1.8} className={cn(opts.child ? "size-[15px]" : "size-[17px]", active ? "text-white" : moduleStyle(moduleOf(i.href)).onDark)} />
         </span>
         {!collapsed && <span className="truncate">{label(i)}</span>}
-        {badge > 0 && <span className={cn("rounded-sm bg-primary px-1.5 text-[11px] font-semibold text-white", collapsed ? "absolute right-1.5 top-1" : "ml-auto")} aria-label={`${badge} non lette`}>{badge}</span>}
+        {badge > 0 && <span className={cn("rounded-sm bg-sky px-1.5 text-[11px] font-bold text-[#06283d]", collapsed ? "absolute right-1.5 top-1" : "ml-auto")} aria-label={`${badge} non lette`}>{badge}</span>}
       </Link>
     );
   };
 
   return (
-    <aside className={cn("no-print sticky top-0 hidden h-dvh shrink-0 flex-col bg-[radial-gradient(130%_55%_at_0%_0%,rgba(138,92,242,0.30),transparent_62%),radial-gradient(90%_40%_at_100%_100%,rgba(40,120,235,0.20),transparent_70%),linear-gradient(180deg,#1a1245,#17123b_45%,#100c2e)] text-slate-200 shadow-[inset_-1px_0_0_rgba(255,255,255,0.07)] md:flex nx-t", collapsed ? "w-[72px]" : "w-[248px]")}>
+    <aside className={cn("no-print sticky top-0 hidden h-dvh shrink-0 flex-col bg-[radial-gradient(130%_55%_at_0%_0%,rgba(99,102,241,0.30),transparent_62%),radial-gradient(90%_40%_at_100%_100%,rgba(56,189,248,0.18),transparent_70%),linear-gradient(180deg,#14224f,#0f1a3d_45%,#0a1130)] text-slate-200 shadow-[inset_-1px_0_0_rgba(255,255,255,0.07)] md:flex nx-t", collapsed ? "w-[72px]" : "w-[248px]")}>
       <div className={cn("flex h-[clamp(48px,7dvh,64px)] items-center border-b border-white/[0.07] px-4", collapsed ? "justify-center" : "justify-between")}>
         <Link href="/dashboard" aria-label="NEXORA home">{collapsed ? <LogoMark size={28} /> : <Logo />}</Link>
         {!collapsed && <button type="button" onClick={toggle} aria-label="Riduci la barra laterale" className="nx-t rounded-md p-1.5 text-slate-400 hover:bg-white/[0.06] hover:text-white"><ChevronsLeft className="size-4" /></button>}
@@ -77,7 +76,7 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
       <nav className="mt-[clamp(4px,1.2dvh,12px)] flex-1 space-y-0.5 overflow-y-auto px-3 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Principale">
         {MAIN.map((i) => link(i))}
         <p className={cn("flex items-center gap-2 px-3 pb-1 pt-[clamp(6px,1.8dvh,16px)] text-[11px] font-bold uppercase tracking-wider text-slate-400", collapsed && "justify-center px-0")}>
-          <CalendarDays className="size-3.5 text-[#67d4ee]" />{!collapsed && "Agenda"}
+          <CalendarDays className="size-3.5 text-sky" />{!collapsed && "Agenda"}
         </p>
         {AGENDA.map((i) => link(i, { child: true }))}
         {isPlatformAdmin && <div className="pt-2">{link(ADMIN)}</div>}
@@ -85,8 +84,8 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
 
       <div className="space-y-1 border-t border-white/[0.07] p-3 pt-[clamp(6px,1.4dvh,12px)]">
         <Link href={COPILOT.href} aria-current={on(path, COPILOT.href) ? "page" : undefined} title={collapsed ? "Copilot AI" : undefined}
-          className={cn("nx-t nx-ai-hover relative flex h-[clamp(36px,5.1dvh,46px)] items-center gap-3 rounded-md px-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(63,210,228,0.4),0_6px_18px_rgba(105,54,223,0.45),0_0_20px_rgba(8,165,185,0.28)] hover:shadow-[0_0_0_1px_rgba(63,210,228,0.8),0_6px_22px_rgba(105,54,223,0.55),0_0_26px_rgba(8,165,185,0.5)]", collapsed && "justify-center px-0",
-            on(path, COPILOT.href) ? "nx-grad-fusion" : "bg-gradient-to-r from-primary via-[#3a5be0] to-[#0a8fb0]")}>
+          className={cn("nx-t nx-ai-hover relative flex h-[clamp(36px,5.1dvh,46px)] items-center gap-3 rounded-md px-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(125,211,252,0.4),0_6px_18px_rgba(139,92,246,0.45),0_0_20px_rgba(56,189,248,0.28)] hover:shadow-[0_0_0_1px_rgba(125,211,252,0.8),0_6px_22px_rgba(139,92,246,0.55),0_0_26px_rgba(56,189,248,0.5)]", collapsed && "justify-center px-0",
+            on(path, COPILOT.href) ? "nx-grad-fusion" : "bg-gradient-to-r from-ai-strong via-indigo to-ocean")}>
           {!collapsed && <PixelFade side="right" tone="cyan" size={5} className="right-1 opacity-60 [mask-image:linear-gradient(to_left,black,transparent)]" />}
           <Sparkles className="nx-spark relative size-[18px] shrink-0 text-white" />
           {!collapsed && <span className="relative">Copilot AI</span>}
@@ -96,7 +95,7 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
           className={cn("nx-t relative flex h-[clamp(30px,4.3dvh,40px)] items-center gap-3 rounded-md px-3 text-sm text-slate-300 hover:bg-white/[0.06] hover:text-white", collapsed && "justify-center px-0")}>
           <Bell className="size-[18px] shrink-0 text-slate-400" />
           {!collapsed && <span>Notifiche</span>}
-          {unread > 0 && <span className={cn("rounded-sm bg-primary px-1.5 text-[11px] font-semibold text-white", collapsed ? "absolute right-1.5 top-1" : "ml-auto")}>{unread > 99 ? "99+" : unread}</span>}
+          {unread > 0 && <span className={cn("rounded-sm bg-sky px-1.5 text-[11px] font-bold text-[#06283d]", collapsed ? "absolute right-1.5 top-1" : "ml-auto")}>{unread > 99 ? "99+" : unread}</span>}
         </Link>
         {link(SETTINGS)}
         <div className={cn("pt-2", collapsed && "hidden")}>{userSlot}</div>
@@ -143,7 +142,7 @@ export function BottomNav({ isPlatformAdmin, labels = {}, unread, userSlot }: { 
                 const Icon = i.icon;
                 return (
                   <li key={i.href}>
-                    <Link href={i.href} className={cn("nx-t flex h-20 flex-col items-center justify-center gap-1.5 rounded-lg border border-white/10 text-xs", i.href === "/copilot" ? "bg-gradient-to-br from-deep to-[#0b2270] text-white" : "bg-white/[0.04] hover:bg-white/10", on(path, i.href) && "border-sky/60")}>
+                    <Link href={i.href} className={cn("nx-t flex h-20 flex-col items-center justify-center gap-1.5 rounded-lg border border-white/10 text-xs", i.href === "/copilot" ? "bg-gradient-to-br from-ai-strong to-indigo-strong text-white" : "bg-white/[0.04] hover:bg-white/10", on(path, i.href) && "border-sky/60")}>
                       <Icon className={cn("size-5", moduleStyle(moduleOf(i.href)).onDark)} />{labels[i.href] ?? i.label}
                     </Link>
                   </li>

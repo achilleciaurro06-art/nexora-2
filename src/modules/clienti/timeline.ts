@@ -38,7 +38,7 @@ export function eventHref(e: TimelineEvent, customerId: string): string | undefi
   if (e.entity === "appointment" && e.entity_id) return `/appuntamenti/${e.entity_id}`;
   if (e.entity === "follow_up" && e.entity_id) return `/followup/${e.entity_id}`;
   if (e.entity === "email" && e.entity_id) return `/email/${e.entity_id}`;
-  if (e.entity === "call") return `/chiamate?cliente=${customerId}`;
+  if (e.entity === "call") return `/clienti/${customerId}?tab=attivita`;
   if (e.entity === "document") return `/documenti`;
   return e.entity === "customer" ? undefined : `/clienti/${customerId}`;
 }

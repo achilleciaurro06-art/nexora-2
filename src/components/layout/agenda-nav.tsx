@@ -6,7 +6,6 @@ const ITEMS = [
   { key: "attivita", href: "/attivita", label: "Attività" },
   { key: "appuntamenti", href: "/appuntamenti", label: "Appuntamenti" },
   { key: "followup", href: "/followup", label: "Follow-up" },
-  { key: "chiamate", href: "/chiamate", label: "Chiamate" },
 ] as const;
 
 /** Barra comune alle cinque viste dell'agenda: da qualsiasi punto si passa alle altre senza tornare al menu. */

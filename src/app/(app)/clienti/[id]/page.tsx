@@ -270,7 +270,6 @@ export default async function CustomerPage({ params, searchParams }: { params: P
           <div className="flex flex-wrap gap-2" data-testid="quick-create">
             <Link href={`/attivita/nuova?cliente=${id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>Nuova attività</Link>
             <Link href={`/appuntamenti/nuovo?cliente=${id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>Nuovo appuntamento</Link>
-            <Link href={`/chiamate/nuova?cliente=${id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>Registra chiamata</Link>
             <Link href={`/followup/nuovo?cliente=${id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>Nuovo follow-up</Link>
           </div>
         )}
@@ -469,7 +468,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
             <InvoiceForm customerId={id} acceptedQuotes={(quotes ?? []).map((q) => ({ id: q.id as string, label: `${q.number as string}${q.title ? ` · ${q.title}` : ""} · ${formatEur(q.total_cents as number)}` }))} today={today} />
           </Card>
         )}
-        {!canWrite && !archived && <Alert>Il tuo ruolo consente solo la consultazione.</Alert>}
+        {!canWrite && !archived && <Alert kind="info">Il tuo ruolo consente solo la consultazione.</Alert>}
       </div>
     );
   }

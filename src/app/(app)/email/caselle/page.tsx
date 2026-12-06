@@ -17,7 +17,7 @@ import { fmtDateTime } from "@/lib/datetime";
 
 const STATUS: Record<string, { label: string; cls: string }> = {
   connected: { label: "Collegata", cls: "border-success-strong bg-success-strong text-white" }, error: { label: "Errore", cls: "border-danger bg-danger text-white" },
-  needs_reauth: { label: "Da ricollegare", cls: "border-warning bg-warning text-[#2b1a00]" }, disconnected: { label: "Disconnessa", cls: "text-muted" },
+  needs_reauth: { label: "Da ricollegare", cls: "border-warning bg-warning text-white" }, disconnected: { label: "Disconnessa", cls: "text-muted" },
 };
 const ERR: Record<string, string> = { "non-configurato": "Il collegamento non è ancora configurato su questo ambiente.", permessi: "Non hai i permessi per collegare caselle.", state: "Richiesta di collegamento scaduta o non valida: riprova.", negato: "Autorizzazione negata o annullata.", provider: "Provider non supportato." };
 
@@ -41,7 +41,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
     <div className="space-y-6">
       {sp.collegata && <Alert kind="success">Casella collegata. La prima sincronizzazione è partita: premi «Sincronizza» per aggiornare.</Alert>}
       {sp.errore && <Alert>{ERR[sp.errore] ?? decodeURIComponent(sp.errore)}</Alert>}
-      {!keyOk && <Alert>Per collegare caselle serve la chiave di cifratura dei segreti (<code>EMAIL_ENCRYPTION_KEY</code>), non ancora impostata su questo ambiente: nessuna credenziale viene salvata senza cifratura.</Alert>}
+      {!keyOk && <Alert kind="warning">Per collegare caselle serve la chiave di cifratura dei segreti (<code>EMAIL_ENCRYPTION_KEY</code>), non ancora impostata su questo ambiente: nessuna credenziale viene salvata senza cifratura.</Alert>}
 
       {canWrite && (
         <Card>

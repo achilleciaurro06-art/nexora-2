@@ -21,7 +21,7 @@ import { MobileCollapse } from "@/components/ui/mobile-collapse";
 
 export const metadata = { title: "Attività" };
 
-const TASK_TONE: Record<string, Tone> = { todo: "warning", in_progress: "info", done: "success", cancelled: "neutral" };
+const TASK_TONE: Record<string, Tone> = { todo: "warning", in_progress: "progress", done: "success", cancelled: "neutral" };
 type Row = {
   id: string; title: string; status: string; priority: keyof typeof PRIORITY_LABEL; due_at: string | null; due_has_time: boolean; created_at: string;
   assignee_id: string | null; customer_id: string | null; quote_id: string | null; type_id: string | null;
@@ -142,7 +142,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
   return (
     <>
       <AgendaNav active="attivita" />
-      <PageHeader title="Attività" description="Attività operative e commerciali. Gli appuntamenti, le chiamate e i follow-up hanno le loro sezioni; il centro Promemoria li riunisce."
+      <PageHeader title="Attività" description="Attività operative e commerciali. Gli appuntamenti e i follow-up hanno le loro sezioni; il centro Promemoria li riunisce."
         actions={
           <div className="flex flex-wrap gap-2">
             <Link href={href({ resp: resp === "me" ? undefined : "me" })} className={buttonVariants({ variant: resp === "me" ? "default" : "outline" })}>Solo le mie</Link>

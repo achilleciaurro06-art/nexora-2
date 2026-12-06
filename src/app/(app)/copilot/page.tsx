@@ -51,7 +51,7 @@ export default async function CopilotPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <header className="nx-surface-dark relative -mx-4 -mt-4 mb-5 overflow-hidden px-5 py-5 md:-mx-8 md:-mt-8 md:px-8">
+      <header className="nx-surface-ai relative -mx-4 -mt-4 mb-5 overflow-hidden px-5 py-5 md:-mx-8 md:-mt-8 md:px-8">
         <DigitalTexture intensity="medium" />
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
           <div>

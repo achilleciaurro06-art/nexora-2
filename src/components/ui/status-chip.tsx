@@ -1,30 +1,32 @@
-import { Archive, Check, CircleDot, Clock, Minus, Pencil, Send, X, AlertTriangle, type LucideIcon } from "lucide-react";
+import { Archive, Check, CircleDot, Clock, Info, Minus, Pencil, Send, X, AlertTriangle, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
  * Codifica cromatica unica degli stati in tutta l'app. Il colore non è mai l'unico segnale: ogni chip ha testo e icona.
- * - warning (ambra, testo scuro per il contrasto): in preparazione, in attesa, da gestire
- * - success (verde): fatto, completato, positivo
- * - danger (rosso): perso, scaduto, errore, richiede attenzione
- * - neutral (grigio): chiuso o non attivo, senza un esito positivo
- * - info (blu): programmato / informativo, in attesa di una data
+ * - warning (indaco scuro): in preparazione, in attesa, da gestire / verificare
+ * - progress (indaco): in corso, stati intermedi
+ * - success (blu oceano): completato, operazione riuscita
+ * - danger (rosso): solo errori reali, operazioni fallite, situazioni critiche
+ * - neutral (grigio): chiuso o non attivo
+ * - info (azzurro): informazioni, notifiche
  */
-export type Tone = "warning" | "success" | "danger" | "neutral" | "info";
+export type Tone = "warning" | "progress" | "success" | "danger" | "neutral" | "info";
 
 export const TONE_CLASS: Record<Tone, string> = {
-  warning: "border-warning bg-warning text-[#2b1a00]",
-  success: "border-success-strong bg-success-strong text-white",
-  danger: "border-danger bg-danger text-white",
-  neutral: "border-neutral bg-neutral text-white",
-  info: "border-link bg-link text-white",
+  warning: "border-warning bg-warning text-white",          // indaco scuro: da gestire / in attesa / da verificare
+  progress: "border-indigo-chip bg-indigo-chip text-white",           // indaco: in corso, stati intermedi
+  success: "border-success-strong bg-success-strong text-white", // blu oceano: completato, riuscito
+  danger: "border-danger bg-danger text-white",             // rosso: solo errori reali e situazioni critiche
+  neutral: "border-neutral bg-neutral text-white",          // grigio: chiuso o non attivo
+  info: "border-sky bg-sky text-[#06283d]",                 // azzurro: informazioni
 };
 /** Colore pieno per barre e indicatori (stessa semantica dei chip). */
 export const TONE_BAR: Record<Tone, string> = {
-  warning: "bg-gradient-to-r from-warning to-[#f6c460]", success: "bg-gradient-to-r from-success-strong to-[#2fc08f]", danger: "bg-gradient-to-r from-danger to-[#f0627a]",
-  neutral: "bg-gradient-to-r from-neutral to-[#8a94ab]", info: "bg-gradient-to-r from-blue to-[#4aa0ff]",
+  warning: "bg-gradient-to-r from-indigo-strong to-indigo", progress: "bg-gradient-to-r from-indigo to-[#818cf8]", success: "bg-gradient-to-r from-success-strong to-ocean",
+  danger: "bg-gradient-to-r from-danger to-danger-bright", neutral: "bg-gradient-to-r from-neutral to-[#8a94ab]", info: "bg-gradient-to-r from-sky to-[#7dd3fc]",
 };
 
-export const TONE_ICON: Record<Tone, LucideIcon> = { warning: Clock, success: Check, danger: X, neutral: Minus, info: CircleDot };
+export const TONE_ICON: Record<Tone, LucideIcon> = { warning: Clock, progress: CircleDot, success: Check, danger: X, neutral: Minus, info: Info };
 export const ICON = { draft: Pencil, sent: Send, closed: Archive, alert: AlertTriangle } as const;
 
 export function StatusChip({ tone, icon, round, className, children, ...rest }: { tone: Tone; icon?: LucideIcon; round?: boolean; className?: string; children: React.ReactNode } & Omit<React.HTMLAttributes<HTMLSpanElement>, "className" | "children">) {

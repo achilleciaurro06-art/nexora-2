@@ -26,7 +26,7 @@ export default async function ComposePage({ searchParams }: { searchParams: Prom
     db.from("profiles").select("full_name").eq("id", ctx.userId).maybeSingle(),
   ]);
   const accounts = accountsAll.filter((a) => a.status === "connected");
-  if (accounts.length === 0) return <Alert>Nessuna casella collegata e pronta all&apos;invio. Collega una casella dalla sezione «Caselle collegate».</Alert>;
+  if (accounts.length === 0) return <Alert kind="info">Nessuna casella collegata e pronta all&apos;invio. Collega una casella dalla sezione «Caselle collegate».</Alert>;
   const userSig = (sig?.signature as string | undefined) || null;
   const defaultAccount = accounts.find((a) => a.is_default) ?? accounts[0]!;
 
@@ -89,7 +89,7 @@ export default async function ComposePage({ searchParams }: { searchParams: Prom
       }
     } else d.bodyHtml = withSignature("<p></p>", defaultAccount.signature ?? userSig);
   }
-  if (blocked) return <Alert>{blocked}</Alert>;
+  if (blocked) return <Alert kind="warning">{blocked}</Alert>;
   let documents: { id: string; name: string }[] = [];
   if (customerId) { const { data } = await db.from("documents").select("id, name").eq("organization_id", orgId).eq("customer_id", customerId).is("deleted_at", null).order("created_at", { ascending: false }).limit(15); documents = (data ?? []) as { id: string; name: string }[]; }
   if (!vars.referente && vars.cliente) vars.referente = vars.cliente;

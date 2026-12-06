@@ -58,7 +58,7 @@ export default async function FollowUpsPage({ searchParams }: { searchParams: Pr
       <Table>
         <thead><tr><th>Follow-up</th><th className="hidden sm:table-cell">Cliente</th><th>Data prevista</th><th>Stato</th><th className="hidden md:table-cell">Priorità</th><th className="hidden md:table-cell">Responsabile</th>{canWrite && <th />}</tr></thead>
         <tbody>
-          {rows.length === 0 && <tr><td colSpan={7} className="text-muted">Nessun follow-up. Registra una chiamata con «prossimo contatto» o creane uno dalla scheda cliente.</td></tr>}
+          {rows.length === 0 && <tr><td colSpan={7} className="text-muted">Nessun follow-up. Creane uno dalla scheda cliente.</td></tr>}
           {rows.map((f) => {
             const c = Array.isArray(f.customers) ? f.customers[0] : f.customers;
             const st = f.status as FollowUpStatus;

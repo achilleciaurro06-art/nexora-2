@@ -52,7 +52,7 @@ export default async function AppointmentPage({ params }: { params: Promise<{ id
             {can(ctx.org.role, "data:delete") && <RemoveButton variant="danger" size="default" label="Elimina" action={deleteAppointmentAction.bind(null, id)} confirmMessage="Eliminare l'appuntamento? Non comparirà più negli elenchi (resta traccia nel registro delle operazioni)." />}
           </div>
         } />
-      {toClose && <div className="mb-4"><Alert>L&apos;appuntamento è passato e non è ancora stato chiuso: segnalo come completato o annullalo.</Alert></div>}
+      {toClose && <div className="mb-4"><Alert kind="warning">L&apos;appuntamento è passato e non è ancora stato chiuso: segnalo come completato o annullalo.</Alert></div>}
       <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
         <StatusChip data-testid="appointment-status" tone={status === "completed" ? "success" : status === "cancelled" ? "neutral" : "info"}>{APPOINTMENT_STATUS_LABEL[status]}</StatusChip>
         {a.assignee_id && <Badge>Responsabile: {names.get(a.assignee_id as string) ?? "—"}</Badge>}
