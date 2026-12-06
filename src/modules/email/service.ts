@@ -10,6 +10,7 @@ import { htmlToText, sanitizeEmailHtml, snippetOf, textToHtml } from "./sanitize
 import { cleanMessageId, lookupIds, parseReferences, pickThread } from "./threading";
 import { MAX_ATTACHMENTS_PER_MESSAGE, MAX_SEND_ATTACHMENTS_BYTES, downloadMime, isDangerousFile, safeFilename } from "./limits";
 import { getProvider, type ProviderKind } from "./providers";
+import { processOrg } from "@/modules/crm/pipeline";
 import { parseRaw } from "./providers/parse";
 import { newMessageId } from "./providers/smtp-imap";
 import { ProviderError, type AccountSettings, type OutgoingAttachment, type ProviderAccount, type RawMessage, type Secret } from "./providers/types";
@@ -135,6 +136,7 @@ export async function syncAccount(accountId: string, opts: { limit?: number } = 
       catch { sum.failed++; }
     }
     sum.hasMore = res.hasMore;
+    if (sum.imported > 0) void processOrg(acc.organization_id, { maxAi: 8 }).catch(() => undefined); // CRM: solo i messaggi nuovi; il recupero periodico copre eventuali interruzioni
     await db.from("email_accounts").update({ sync_cursor: res.cursor, last_sync_at: new Date().toISOString(), last_sync_error: null, sync_failures: 0, status: "connected", status_detail: null, sync_started_at: null }).eq("id", acc.id);
   } catch (e) {
     const pe = e instanceof ProviderError ? e : new ProviderError("Errore imprevisto durante la sincronizzazione", "temporary");

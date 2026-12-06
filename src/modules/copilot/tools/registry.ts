@@ -7,6 +7,7 @@ import { analyzeQuote, getQuoteDetails, searchQuotes } from "./quotes";
 import { getInvoiceSummary, getSalesStatistics } from "./billing";
 import { getAppointmentBriefing, getMyDay, getPendingFollowups, getUpcomingAppointments } from "./agenda";
 import { getEmailThread, searchEmails } from "./emails";
+import { getCrmOverview } from "./crm";
 import { getCatalogProducts } from "./catalog";
 import { getBusinessSummary, getInsightsTool } from "./summary";
 import { clampJson } from "../packs";
@@ -15,7 +16,7 @@ export const TOOLS: AnyTool[] = [
   searchClients, getClientDetails, getClientHistory, getRecontactCandidates, topClients,
   searchQuotes, getQuoteDetails, analyzeQuote, getInvoiceSummary, getSalesStatistics,
   getMyDay, getPendingFollowups, getUpcomingAppointments, getAppointmentBriefing,
-  searchEmails, getEmailThread, getCatalogProducts, getBusinessSummary, getInsightsTool,
+  searchEmails, getEmailThread, getCatalogProducts, getBusinessSummary, getInsightsTool, getCrmOverview,
 ];
 const byName = new Map(TOOLS.map((t) => [t.name, t]));
 

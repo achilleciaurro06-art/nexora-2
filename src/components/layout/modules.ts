@@ -25,7 +25,7 @@ export const moduleStyle = (k: ModuleKey, icon?: LucideIcon): ModuleStyle => ({ 
 export function moduleOf(path: string): ModuleKey {
   const p = "/" + (path.split("?")[0] ?? "").split("/").filter(Boolean)[0];
   if (p === "/dashboard") return "dashboard";
-  if (p === "/clienti") return "clienti";
+  if (p === "/clienti" || p === "/controllo-clienti") return "clienti";
   if (p === "/preventivi" || p === "/catalogo") return "preventivi";
   if (p === "/email") return "email";
   if (p === "/documenti") return "documenti";

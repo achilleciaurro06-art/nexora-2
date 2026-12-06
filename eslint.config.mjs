@@ -16,6 +16,7 @@ const config = [
       "src/modules/organizzazioni/**",
       "src/server/ai/**",
       "src/modules/email/**",
+      "src/modules/crm/**",
     ],
     rules: {
       "no-restricted-imports": ["error", { patterns: [{ group: ["**/supabase/admin"], message: "Il client service-role è vietato fuori dai moduli autorizzati." }] }],

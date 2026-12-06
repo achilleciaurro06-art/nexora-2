@@ -23,6 +23,7 @@ import { OPEN_STATUSES, isOverdue, type FollowUpStatus } from "@/modules/followu
 import { eventHref } from "@/modules/clienti/timeline";
 import { CustomerAiPanel } from "@/modules/clienti/ui/ai-panel";
 import { listThreads } from "@/modules/email/queries";
+import { CustomerCrmCard } from "@/modules/crm/ui/customer-crm";
 import { Alert, Badge, Card, PageHeader, Table } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { RemoveButton } from "@/components/ui/remove-button";
@@ -125,6 +126,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
     ];
     return (
       <div className="space-y-6">
+      <CustomerCrmCard db={db} orgId={orgId} customerId={id} canWrite={canWrite} />
       <CustomerAiPanel db={db} orgId={orgId} customerId={id} customerName={customer!.name} canUseAi={can(ctx.org.role, "ai:use")} />
       <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
         <Card>

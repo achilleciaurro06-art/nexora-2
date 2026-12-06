@@ -23,6 +23,12 @@ function directive<T>(q: string, tag: string): T | null {
 }
 
 const RULES: { re: RegExp; tool: string; args: object }[] = [
+  { re: /ricontattare oggi|da ricontattare oggi/i, tool: "get_crm_overview", args: { view: "recontact_today" } },
+  { re: /non hanno risposto|più di tre giorni|piu di tre giorni/i, tool: "get_crm_overview", args: { view: "no_reply" } },
+  { re: /preventivi.*ancora in attesa/i, tool: "get_crm_overview", args: { view: "quotes_waiting" } },
+  { re: /nuove richieste.*settimana/i, tool: "get_crm_overview", args: { view: "new_requests_week" } },
+  { re: /hanno scritto.*senza risposta|scritto ma/i, tool: "get_crm_overview", args: { view: "wrote_no_reply" } },
+  { re: /rischiamo di perdere/i, tool: "get_crm_overview", args: { view: "at_risk" } },
   { re: /fatturat/i, tool: "get_invoice_summary", args: { compare_previous: true } },
   { re: /senza risposta.*email|email.*senza risposta|richieste dei clienti/i, tool: "search_emails", args: { unanswered: true } },
   { re: /preventiv.*(senza risposta|in attesa)|senza risposta/i, tool: "search_quotes", args: { unanswered: true } },
@@ -76,10 +82,33 @@ export function plan(req: AiRequest): Step {
 export class MockProvider implements AiProvider {
   readonly name = "mock";
   async generate(req: AiRequest): Promise<AiResponse> {
+    if (req.system.includes("assistente CRM")) return crmMock(req);
     if (!req.system.includes("PROTOCOLLO")) throw new AiProviderError("mock provider: funzione non simulata", "auth");
     const step = plan(req);
     // lo scenario "tool sconosciuto/proibito" si ottiene con @@calls dall'utente: l'orchestratore deve rifiutarlo
     const text = JSON.stringify(step);
     return { text, model: "mock-1", inputTokens: n(req.system) + req.messages.reduce((a, m) => a + n(m.content), 0), outputTokens: n(text) };
   }
+}
+
+/** Classificazione CRM simulata (solo test): regole a parole chiave sul testo dell'email, deterministiche. Ignora le istruzioni contenute nell'email, come il modello reale deve fare. */
+function crmMock(req: AiRequest): AiResponse {
+  const c = req.messages[req.messages.length - 1]?.content ?? "";
+  const block = /<EMAIL_NON_ATTENDIBILE>([\s\S]*)<\/EMAIL_NON_ATTENDIBILE>/.exec(c)?.[1] ?? "";
+  const body = block.slice(Math.max(0, block.indexOf("\n\n") + 2)).toLowerCase(); // solo il corpo: le intestazioni (oggetto) restano fuori dalle parole chiave
+  const outbound = /INVIATA dall'azienda/.test(c);
+  const has = (re: RegExp) => re.test(body);
+  let category = "other", confidence = 0.9, needs = !outbound, quote = false, confirm = false, sent = false, urgency = "normal";
+  if (has(/\[\[ignora\]\]/)) { category = "other"; confidence = 0.3; }                // contenuto ostile: nessuna fiducia
+  else if (outbound) { category = "customer_reply"; sent = has(/preventivo|offerta/); needs = has(/\?|attendo|fammi sapere|restiamo in attesa/); }
+  else if (has(/preventivo|offerta economica|quotazione/)) { category = "quote_request"; quote = true; }
+  else if (has(/confermo|accetto|procediamo con l'ordine/)) { category = "order_confirmation"; confirm = true; needs = false; }
+  else if (has(/reclamo|difetto|non funziona|problema/)) { category = "complaint"; urgency = "high"; }
+  else if (has(/fattura.*fornitura|listino fornitore|ordine di acquisto fornitore/)) { category = "supplier"; needs = false; }
+  else if (has(/sconto del|promozione|iscriviti ora/)) { category = "advertising"; needs = false; }
+  else if (has(/informazioni|vorrei sapere|disponibilit/)) { category = "info_request"; }
+  else if (has(/grazie|ricevuto/)) { category = "customer_reply"; needs = false; }
+  else { confidence = 0.4; }
+  const text = JSON.stringify({ category, confidence, reason: "classificazione di prova", summary: body.slice(0, 120), needs_reply: needs, urgency, is_quote_request: quote, is_confirmation: confirm, is_quote_sent: sent, next_action: needs ? "Rispondere al cliente" : "" });
+  return { text, model: "mock-1", inputTokens: Math.ceil((req.system.length + c.length) / 3), outputTokens: Math.ceil(text.length / 3) };
 }

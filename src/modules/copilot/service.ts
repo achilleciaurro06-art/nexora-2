@@ -81,7 +81,7 @@ export type CopilotResult =
   | { ok: false; error: string; kind: "quota" | "provider" | "duplicate" | "protocol" };
 
 const TOOL_STATUS: Record<string, string> = {
-  search_clients: "Cerco tra i clienti…", get_client_details: "Consulto la scheda cliente…", get_client_history: "Ricostruisco la cronologia del cliente…", get_clients_to_recontact: "Verifico i clienti da ricontattare…", get_top_clients: "Calcolo la classifica clienti…",
+  search_clients: "Cerco tra i clienti…", get_client_details: "Consulto la scheda cliente…", get_client_history: "Ricostruisco la cronologia del cliente…", get_crm_overview: "Controllo i clienti da seguire…", get_clients_to_recontact: "Verifico i clienti da ricontattare…", get_top_clients: "Calcolo la classifica clienti…",
   search_quotes: "Cerco tra i preventivi…", get_quote_details: "Leggo il preventivo…", analyze_quote: "Analizzo il preventivo e confronto i prezzi con lo storico…", get_invoice_summary: "Consulto il fatturato registrato…", get_sales_statistics: "Elaboro l'andamento mensile…",
   get_my_day: "Controllo la tua giornata…", get_pending_followups: "Controllo i follow-up…", get_upcoming_appointments: "Controllo gli appuntamenti…", get_appointment_briefing: "Preparo il briefing…",
   search_emails: "Cerco tra le email…", get_email_thread: "Leggo la conversazione email…", get_catalog_products: "Controllo il catalogo…", get_business_activity_summary: "Raccolgo il quadro d'insieme dell'attività…", get_insights: "Consulto le segnalazioni…",

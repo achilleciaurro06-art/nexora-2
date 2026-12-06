@@ -163,7 +163,7 @@ test("Copilot: domande su fatture, preventivi, attività con dati REALI, fonti, 
   expect(Number(rows[0])).toBeGreaterThanOrEqual(8); // almeno 2 chiamate al modello per domanda (strumento + risposta)
   expect(sql(`select count(*) from public.ai_usage where feature = 'copilot' and status = 'completed' and (tokens_source <> 'provider' or model <> 'mock-1')`)).toBe("0");
   expect(sql(`select count(*) from public.ai_reservations where organization_id = '${ORG()}' and status = 'reserved'`)).toBe("0");
-  expect(used() - usedBefore).toBe(Number(sql(`select coalesce(sum(actual_tokens), 0) from public.ai_reservations where organization_id = '${ORG()}' and status = 'settled' and created_at > now() - interval '10 minutes'`)));
+  expect(used() - usedBefore).toBe(Number(sql(`select coalesce(sum(actual_tokens), 0) from public.ai_reservations where organization_id = '${ORG()}' and feature = 'copilot' and status = 'settled' and created_at > now() - interval '10 minutes'`)));
   await expect(page.getByTestId("credits")).toContainText("Crediti AI del mese");
   await expect(page.getByTestId("usage-history")).toContainText("Copilot");
   await expect(page.getByTestId("credits-state")).toContainText("Crediti disponibili");
