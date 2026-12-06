@@ -7,6 +7,7 @@ import { ProviderError, type AccountSettings, type OAuthSecret, type PasswordSec
 import { encryptionKey, storeSecret, syncAccount } from "./service";
 import type { z } from "zod";
 import type { connectImapSchema } from "./schemas";
+import type { Detection } from "./autodetect";
 
 type Who = { userId: string; orgId: string; role: string };
 type Result = { ok: true; accountId: string } | { ok: false; error: string };
@@ -48,6 +49,30 @@ export async function connectPasswordAccount(who: Who, v: z.output<typeof connec
   const r = await upsertAccount(who, "imap_smtp", v.address, v.displayName, settings, secret);
   if (r.ok) void syncAccount(r.accountId, { limit: 40 }).catch(() => undefined);
   return r;
+}
+
+/**
+ * Collegamento rapido: solo indirizzo e password. Si provano le impostazioni riconosciute dal dominio (fornitore noto, MX o nomi comuni):
+ * si salva SOLO la prima combinazione che la verifica reale (IMAP + SMTP) conferma. Password rifiutata = server giusto: ci si ferma senza altri tentativi.
+ */
+export async function connectQuick(who: Who, v: { address: string; password: string; displayName: string | null }, d: Detection): Promise<Result & { oauthHint?: "gmail" | "outlook" }> {
+  if (d.candidates.length === 0) return { ok: false, error: "Indirizzo email non valido" };
+  let last = "";
+  for (const c of d.candidates) {
+    const settings: AccountSettings = { imap: { ...c.imap, username: v.address }, smtp: { ...c.smtp, username: v.address } };
+    const secret: PasswordSecret = { kind: "password", imapPassword: v.password, smtpPassword: v.password };
+    try { await getProvider("imap_smtp").verify(secret, { id: "new", address: v.address, displayName: null, settings, cursor: {} }); }
+    catch (e) {
+      const pe = e instanceof ProviderError ? e : null;
+      last = pe?.message ?? "Connessione non riuscita";
+      if (pe?.kind === "auth") return { ok: false, error: d.oauth ? `${last}. Per questo indirizzo usa il pulsante «Collega con ${d.oauth === "gmail" ? "Google" : "Microsoft"}» qui sopra.` : last, ...(d.oauth ? { oauthHint: d.oauth } : {}) };
+      continue;
+    }
+    const r = await upsertAccount(who, "imap_smtp", v.address, v.displayName, settings, secret);
+    if (r.ok) void syncAccount(r.accountId, { limit: 40 }).catch(() => undefined);
+    return r;
+  }
+  return { ok: false, error: `Non sono riuscito a trovare le impostazioni da solo${last ? ` (${last})` : ""}. Apri «Impostazioni manuali» qui sotto e inserisci i dati del server.`, ...(d.oauth ? { oauthHint: d.oauth } : {}) };
 }
 
 export async function connectOAuthAccount(who: Who, _db: SupabaseClient, kind: OAuthKind, code: string, redirectUri: string): Promise<Result> {

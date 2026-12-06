@@ -10,7 +10,10 @@ import { fail, type ActionResult } from "@/lib/result";
 import { fieldErrors } from "@/lib/forms";
 import { isUuid } from "@/lib/ids";
 import { accountEditSchema, composeSchema, connectImapSchema, linkSchema, signatureSchema, templateSchema } from "./schemas";
-import { connectPasswordAccount, disconnectAccount } from "./accounts";
+import { connectPasswordAccount, connectQuick, disconnectAccount } from "./accounts";
+import { detect } from "./autodetect";
+import { resolveMx } from "node:dns/promises";
+import { z } from "zod";
 import { BUCKET, sendEmail, syncAccount } from "./service";
 import { generateQuotePdf } from "@/modules/preventivi/pdf-data";
 import { createAdminClient } from "@/server/supabase/admin";
@@ -27,6 +30,20 @@ export async function connectImapAction(_prev: ActionResult | null, formData: Fo
   const parsed = connectImapSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Controlla i campi", fieldErrors(parsed.error));
   const r = await connectPasswordAccount({ userId: ctx.userId, orgId: ctx.org.organizationId, role: ctx.org.role }, parsed.data);
+  if (!r.ok) return fail(r.error);
+  refresh();
+  redirect("/email/caselle?collegata=1");
+}
+
+const quickSchema = z.object({ address: z.string().trim().toLowerCase().email("Indirizzo email non valido").max(254), password: z.string().min(1, "Indica la password").max(500), displayName: z.string().trim().max(120).optional() });
+/** Collegamento rapido: indirizzo + password; il server riconosce da solo il provider. */
+export async function connectQuickAction(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const ctx = await requirePermission("data:write");
+  const parsed = quickSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Controlla i campi", fieldErrors(parsed.error));
+  const domain = parsed.data.address.split("@")[1] ?? "";
+  const mx = await Promise.race([resolveMx(domain).then((r) => r.sort((a, b) => a.priority - b.priority).map((x) => x.exchange)), new Promise<string[]>((res) => setTimeout(() => res([]), 3000))]).catch(() => [] as string[]);
+  const r = await connectQuick({ userId: ctx.userId, orgId: ctx.org.organizationId, role: ctx.org.role }, { address: parsed.data.address, password: parsed.data.password, displayName: parsed.data.displayName || null }, detect(parsed.data.address, mx));
   if (!r.ok) return fail(r.error);
   refresh();
   redirect("/email/caselle?collegata=1");

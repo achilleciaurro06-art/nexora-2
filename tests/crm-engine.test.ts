@@ -74,3 +74,22 @@ describe("CRM rules (pre-filtro senza AI)", () => {
     expect(ruleClassify({ ...base, direction: "outbound", fromAddress: "noreply@mia.it" })).toBeNull();
   });
 });
+
+import { detect } from "@/modules/email/autodetect";
+describe("riconoscimento automatico della casella", () => {
+  it("provider noti", () => {
+    expect(detect("a@libero.it").candidates[0]?.imap.host).toBe("imapmail.libero.it");
+    expect(detect("a@gmail.com").oauth).toBe("gmail");
+    expect(detect("a@hotmail.it").oauth).toBe("outlook");
+  });
+  it("dominio aziendale ospitato su Google/Microsoft/Aruba riconosciuto dall'MX", () => {
+    expect(detect("info@azienda.it", ["aspmx.l.google.com."]).oauth).toBe("gmail");
+    expect(detect("info@azienda.it", ["azienda-it.mail.protection.outlook.com"]).oauth).toBe("outlook");
+    expect(detect("info@azienda.it", ["mx.aruba.it"]).candidates[0]?.imap.host).toBe("imaps.aruba.it");
+  });
+  it("dominio sconosciuto: nomi comuni, indirizzo non valido: nessun tentativo", () => {
+    const d = detect("info@azienda.it", ["mail.altro.net"]);
+    expect(d.oauth).toBeNull(); expect(d.candidates.length).toBe(4); expect(d.candidates[0]?.imap.host).toBe("mail.azienda.it");
+    expect(detect("non-un-indirizzo").candidates).toEqual([]);
+  });
+});

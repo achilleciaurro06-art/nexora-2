@@ -4,7 +4,7 @@ import { createClient } from "@/server/supabase/server";
 import { can } from "@/server/auth/permissions";
 import { listAccounts } from "@/modules/email/queries";
 import { listMembers, nameMap } from "@/modules/organizzazioni/queries";
-import { addMemberAction, connectImapAction, disconnectAccountAction, removeMemberAction, saveSignatureAction, setDefaultAccountAction, syncAccountAction, updateAccountAction } from "@/modules/email/actions";
+import { addMemberAction, connectImapAction, connectQuickAction, disconnectAccountAction, removeMemberAction, saveSignatureAction, setDefaultAccountAction, syncAccountAction, updateAccountAction } from "@/modules/email/actions";
 import { missingConfig } from "@/modules/email/providers/oauth";
 import { encryptionKey } from "@/modules/email/service";
 import { PROVIDER_LABEL } from "@/modules/email/providers";
@@ -57,8 +57,17 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
               </div>
             ))}
           </div>
+          <div className="mb-4 rounded-md border border-border p-3" data-testid="quick-connect">
+            <p className="mb-2 text-sm font-medium">Collegamento rapido: indirizzo e password</p>
+            <ActionForm action={connectQuickAction} submitLabel="Collega" successMessage="Casella collegata">
+              <div><Label htmlFor="qaddress">Il tuo indirizzo di posta *</Label><Input id="qaddress" name="address" type="email" required autoComplete="off" /></div>
+              <div><Label htmlFor="qpassword">Password della casella *</Label><Input id="qpassword" name="password" type="password" required autoComplete="new-password" /></div>
+              <div><Label htmlFor="qname">Nome visualizzato (facoltativo)</Label><Input id="qname" name="displayName" maxLength={120} placeholder="Es. Ufficio vendite" /></div>
+            </ActionForm>
+            <p className="mt-2 text-xs text-muted">NEXORA riconosce da sola il server di posta e verifica la connessione prima di salvare. La password è cifrata e non torna mai al browser.</p>
+          </div>
           <details className="rounded-md border border-border p-3" open={!!sp.errore && accounts.length === 0}>
-            <summary className="cursor-pointer text-sm font-medium">{PROVIDER_LABEL.imap_smtp}</summary>
+            <summary className="cursor-pointer text-sm font-medium">Altra casella (IMAP/SMTP): impostazioni manuali</summary>
             <div className="mt-3">
               <ActionForm action={connectImapAction} submitLabel="Verifica e collega" successMessage="Casella collegata">
                 <div><Label htmlFor="address">Indirizzo email *</Label><Input id="address" name="address" type="email" required /></div>

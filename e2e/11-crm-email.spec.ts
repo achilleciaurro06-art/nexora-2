@@ -137,3 +137,14 @@ test("impostazioni: giorni configurabili e calcolo in giorni di calendario", asy
   await page.locator("#days").fill("3"); await page.getByRole("button", { name: "Salva" }).click();
   await expect.poll(() => sql(`select follow_up_days from public.crm_settings where organization_id = '${ORG()}'`)).toBe("3");
 });
+
+test("collegamento rapido: dominio non riconoscibile → messaggio chiaro, nessuna casella salvata", async ({ page }) => {
+  await page.goto("/email/caselle");
+  const quick = page.getByTestId("quick-connect");
+  await expect(quick).toBeVisible();
+  await quick.locator("#qaddress").fill(`prova${TAG}@dominio-inesistente-nx.invalid`);
+  await quick.locator("#qpassword").fill("password-di-prova");
+  await quick.getByRole("button", { name: "Collega" }).click();
+  await expect(page.getByText(/Non sono riuscito a trovare le impostazioni da solo/)).toBeVisible({ timeout: 60_000 });
+  expect(sql(`select count(*) from public.email_accounts where address like 'prova${TAG}@%'`)).toBe("0");
+});
