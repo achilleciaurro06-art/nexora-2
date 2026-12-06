@@ -18,6 +18,8 @@ const schema = z.object({
   MS_OAUTH_CLIENT_ID: optional(z.string().min(10)),
   MS_OAUTH_CLIENT_SECRET: optional(z.string().min(10)),
   MS_OAUTH_TENANT: z.preprocess((v) => (v === "" ? undefined : v), z.string().default("common")),
+  // "true": il collegamento Google/Microsoft chiede SOLO permessi di lettura (niente invio dall'app)
+  EMAIL_OAUTH_READONLY: optional(z.enum(["true", "false"])),
   EMAIL_ALLOW_PRIVATE_HOSTS: optional(z.enum(["true", "false"])),
   CRON_SECRET: optional(z.string().min(16)),
   // SOLO test: "mock" usa il provider simulato (mai attivo su Vercel produzione, vedi getAiProvider)

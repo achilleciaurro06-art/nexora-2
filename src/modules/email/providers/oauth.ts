@@ -18,12 +18,15 @@ export function missingConfig(kind: OAuthKind): string[] {
   return m;
 }
 
+const readOnlyScopes = (scopes: string[]) => scopes.filter((x) => !/send/i.test(x));
+
 export function oauthConfig(kind: OAuthKind): Cfg {
   const e = env();
+  const ro = e.EMAIL_OAUTH_READONLY === "true";
   if (missingConfig(kind).length) throw new ProviderError("Collegamento non configurato", "config");
-  if (kind === "gmail") return { authUrl: "https://accounts.google.com/o/oauth2/v2/auth", tokenUrl: "https://oauth2.googleapis.com/token", scopes: GOOGLE_SCOPES, clientId: e.GOOGLE_OAUTH_CLIENT_ID!, clientSecret: e.GOOGLE_OAUTH_CLIENT_SECRET!, profileUrl: "https://openidconnect.googleapis.com/v1/userinfo" };
+  if (kind === "gmail") return { authUrl: "https://accounts.google.com/o/oauth2/v2/auth", tokenUrl: "https://oauth2.googleapis.com/token", scopes: ro ? readOnlyScopes(GOOGLE_SCOPES) : GOOGLE_SCOPES, clientId: e.GOOGLE_OAUTH_CLIENT_ID!, clientSecret: e.GOOGLE_OAUTH_CLIENT_SECRET!, profileUrl: "https://openidconnect.googleapis.com/v1/userinfo" };
   const t = e.MS_OAUTH_TENANT;
-  return { authUrl: `https://login.microsoftonline.com/${t}/oauth2/v2.0/authorize`, tokenUrl: `https://login.microsoftonline.com/${t}/oauth2/v2.0/token`, scopes: MS_SCOPES, clientId: e.MS_OAUTH_CLIENT_ID!, clientSecret: e.MS_OAUTH_CLIENT_SECRET!, profileUrl: "https://graph.microsoft.com/v1.0/me" };
+  return { authUrl: `https://login.microsoftonline.com/${t}/oauth2/v2.0/authorize`, tokenUrl: `https://login.microsoftonline.com/${t}/oauth2/v2.0/token`, scopes: ro ? readOnlyScopes(MS_SCOPES) : MS_SCOPES, clientId: e.MS_OAUTH_CLIENT_ID!, clientSecret: e.MS_OAUTH_CLIENT_SECRET!, profileUrl: "https://graph.microsoft.com/v1.0/me" };
 }
 
 export function buildAuthUrl(kind: OAuthKind, state: string, redirectUri: string, loginHint?: string): string {

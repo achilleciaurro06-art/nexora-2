@@ -47,6 +47,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
         <Card>
           <h2 className="mb-1 font-medium">Collega una casella</h2>
           <p className="mb-4 text-sm text-muted">Gmail e Outlook si collegano con il login del provider (nessuna password salvata in NEXORA). Le altre caselle usano IMAP e SMTP: le password sono cifrate e non tornano mai al browser.</p>
+          <p className="mb-4 rounded-md border border-border bg-surface p-3 text-xs text-muted" data-testid="privacy-notice">Collegando la casella autorizzi NEXORA a leggere i messaggi per classificarli e aggiornare i clienti. NEXORA non cancella né sposta email e non ne invia ai clienti senza una tua azione esplicita. Assicurati di essere autorizzato a collegare questa casella e che mittenti e destinatari siano informati (informativa privacy).</p>
           <div className="mb-4 grid gap-3 sm:grid-cols-2">
             {([["gmail", g], ["outlook", o]] as const).map(([k, miss]) => (
               <div key={k} className="rounded-md border border-border p-3 text-sm">
