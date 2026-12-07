@@ -195,6 +195,7 @@ export async function sendEmail(ctx: Ctx, db: SupabaseClient, input: SendInput, 
   const { data: acc } = await db.from("email_accounts").select("*").eq("id", input.accountId).eq("organization_id", orgId).is("disconnected_at", null).maybeSingle();
   if (!acc) return { ok: false, error: "Casella non trovata o non autorizzata" };
   const account = acc as AccountRow;
+  if (account.settings?.readOnly) return { ok: false, error: "Questa casella è collegata in sola lettura: NEXORA non invia email da qui" };
   if (account.status !== "connected") return { ok: false, error: account.status === "needs_reauth" ? "La casella richiede di essere ricollegata" : "La casella non è collegata correttamente" };
   const recipients = [...input.to, ...input.cc, ...input.bcc];
   if (input.to.length === 0) return { ok: false, error: "Indica almeno un destinatario" };

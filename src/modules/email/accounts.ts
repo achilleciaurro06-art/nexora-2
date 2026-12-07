@@ -2,7 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/server/supabase/admin";
 import { getProvider } from "./providers";
-import { accessToken, profileAddress, exchangeCode, type OAuthKind } from "./providers/oauth";
+import { accessToken, profileAddress, exchangeCode, oauthReadOnly, type OAuthKind } from "./providers/oauth";
 import { ProviderError, type AccountSettings, type OAuthSecret, type PasswordSecret, type Secret } from "./providers/types";
 import { encryptionKey, storeSecret, syncAccount } from "./service";
 import type { z } from "zod";
@@ -34,6 +34,7 @@ async function upsertAccount(who: Who, provider: "gmail" | "outlook" | "imap_smt
   }
   try { await storeSecret(id, secret); }
   catch (e) { if (!existing) await a.from("email_accounts").delete().eq("id", id); return { ok: false, error: e instanceof ProviderError ? e.message : "Impossibile salvare le credenziali" }; }
+  await a.from("organizations").update({ email_onboarding_pending: false }).eq("id", who.orgId).eq("email_onboarding_pending", true);
   return { ok: true, accountId: id };
 }
 
@@ -58,21 +59,26 @@ export async function connectPasswordAccount(who: Who, v: z.output<typeof connec
 export async function connectQuick(who: Who, v: { address: string; password: string; displayName: string | null }, d: Detection): Promise<Result & { oauthHint?: "gmail" | "outlook" }> {
   if (d.candidates.length === 0) return { ok: false, error: "Indirizzo email non valido" };
   let last = "";
+  // SOLA LETTURA: serve solo il server IMAP (nessun SMTP provato né salvato); i candidati con lo stesso IMAP si provano una volta sola
+  const seen = new Set<string>();
   for (const c of d.candidates) {
-    const settings: AccountSettings = { imap: { ...c.imap, username: v.address }, smtp: { ...c.smtp, username: v.address } };
-    const secret: PasswordSecret = { kind: "password", imapPassword: v.password, smtpPassword: v.password };
+    const key = `${c.imap.host}:${c.imap.port}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const settings: AccountSettings = { imap: { ...c.imap, username: v.address }, readOnly: true };
+    const secret: PasswordSecret = { kind: "password", imapPassword: v.password, smtpPassword: "" };
     try { await getProvider("imap_smtp").verify(secret, { id: "new", address: v.address, displayName: null, settings, cursor: {} }); }
     catch (e) {
       const pe = e instanceof ProviderError ? e : null;
       last = pe?.message ?? "Connessione non riuscita";
-      if (pe?.kind === "auth") return { ok: false, error: d.oauth ? `${last}. Per questo indirizzo usa il pulsante «Collega con ${d.oauth === "gmail" ? "Google" : "Microsoft"}» qui sopra.` : last, ...(d.oauth ? { oauthHint: d.oauth } : {}) };
+      if (pe?.kind === "auth") return { ok: false, error: d.oauth ? `${last}. Per questo indirizzo usa il pulsante «Collega con ${d.oauth === "gmail" ? "Google" : "Microsoft"}».` : last, ...(d.oauth ? { oauthHint: d.oauth } : {}) };
       continue;
     }
     const r = await upsertAccount(who, "imap_smtp", v.address, v.displayName, settings, secret);
     if (r.ok) void syncAccount(r.accountId, { limit: 40 }).catch(() => undefined);
     return r;
   }
-  return { ok: false, error: `Non sono riuscito a trovare le impostazioni da solo${last ? ` (${last})` : ""}. Apri «Impostazioni manuali» qui sotto e inserisci i dati del server.`, ...(d.oauth ? { oauthHint: d.oauth } : {}) };
+  return { ok: false, error: `Non sono riuscito a trovare le impostazioni da solo${last ? ` (${last})` : ""}. Usa le impostazioni manuali.`, ...(d.oauth ? { oauthHint: d.oauth } : {}) };
 }
 
 export async function connectOAuthAccount(who: Who, _db: SupabaseClient, kind: OAuthKind, code: string, redirectUri: string): Promise<Result> {
@@ -80,7 +86,7 @@ export async function connectOAuthAccount(who: Who, _db: SupabaseClient, kind: O
     const secret: OAuthSecret = await exchangeCode(kind, code, redirectUri);
     const { token } = await accessToken(kind, secret);
     const address = await profileAddress(kind, token);
-    const r = await upsertAccount(who, kind, address, null, {}, secret);
+    const r = await upsertAccount(who, kind, address, null, oauthReadOnly() ? { readOnly: true } : {}, secret);
     if (r.ok) void syncAccount(r.accountId, { limit: 40 }).catch(() => undefined);
     return r;
   } catch (e) { return { ok: false, error: e instanceof ProviderError ? e.message : "Collegamento non riuscito" }; }

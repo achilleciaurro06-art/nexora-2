@@ -48,6 +48,12 @@ export async function requireContext(): Promise<Context> {
   if (ctx) return ctx;
   const user = await getUser();
   if (!user) redirect("/login");
+  // Registrazione autonoma confermata via email: la prima volta si crea qui l'ambiente aziendale isolato (idempotente)
+  const { data: authUser } = await (await createClient()).auth.getUser();
+  if (authUser.user) {
+    const { bootstrapOrganization } = await import("@/modules/auth/bootstrap");
+    if (await bootstrapOrganization(authUser.user.id, authUser.user.user_metadata)) redirect("/dashboard");
+  }
   // Utente autenticato ma senza azienda: niente cicli di redirect.
   const admin = await isPlatformAdmin(user.id).catch((e) => { console.error("isPlatformAdmin fallito:", e instanceof Error ? e.message : e); return false; });
   redirect(admin ? "/admin" : "/nessuna-azienda");

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { requireContext } from "@/server/auth/session";
 import { createClient } from "@/server/supabase/server";
 import { Card } from "@/components/ui/card";
@@ -32,6 +33,11 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const sp = await searchParams;
   const ctx = await requireContext();
   const db = await createClient();
+  // primo accesso di un nuovo account senza casella collegata: schermata dedicata (una volta sola)
+  if (can(ctx.org.role, "data:write")) {
+    const { data: onb } = await db.from("organizations").select("email_onboarding_pending").eq("id", ctx.org.organizationId).maybeSingle();
+    if (onb?.email_onboarding_pending) redirect("/collega-email");
+  }
   const { data: prof } = await db.from("profiles").select("preferences").eq("id", ctx.userId).maybeSingle();
   const range = parseRange(sp.range ?? parseUserPrefs(prof?.preferences).appearance.dashboard_range);
   const orgId = ctx.org.organizationId;

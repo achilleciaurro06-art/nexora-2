@@ -20,3 +20,17 @@ export const invitationAcceptSchema = z.object({
   email: z.email("Email non valida").transform((v) => v.toLowerCase()),
   password,
 });
+
+/** Registrazione autonoma: ogni account crea il proprio ambiente aziendale isolato. */
+export const registerSchema = z.object({
+  fullName: z.string().trim().min(2, "Inserisci nome e cognome").max(120),
+  orgName: z.string().trim().min(2, "Inserisci il nome dell'azienda").max(120),
+  email: z.email("Email non valida").transform((v) => v.toLowerCase()),
+  password,
+  confirmPassword: z.string(),
+}).refine((v) => v.password === v.confirmPassword, { message: "Le password non coincidono", path: ["confirmPassword"] });
+
+export const forgotPasswordSchema = z.object({ email: z.email("Email non valida").transform((v) => v.toLowerCase()) });
+
+export const resetPasswordSchema = z.object({ password, confirmPassword: z.string() })
+  .refine((v) => v.password === v.confirmPassword, { message: "Le password non coincidono", path: ["confirmPassword"] });

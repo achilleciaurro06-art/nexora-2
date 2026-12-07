@@ -87,11 +87,18 @@ export const smtpImapProvider: EmailProvider = {
 
   async verify(secret, account) {
     const s = pwd(secret);
-    try { await (await transportFor(need(account.settings.smtp, "SMTP"), s.smtpPassword)).verify(); } catch (e) { throw classifySmtpError(e); }
+    // casella in sola lettura: nessun SMTP da verificare (non viene nemmeno salvato)
+    if (!account.settings.readOnly) { try { await (await transportFor(need(account.settings.smtp, "SMTP"), s.smtpPassword)).verify(); } catch (e) { throw classifySmtpError(e); } }
     const imap = account.settings.imap;
     if (imap) {
       const c = await imapFor(imap, s.imapPassword);
-      try { await c.connect(); await c.logout(); } catch (e) { throw classifyImapError(e); }
+      try {
+        await c.connect();
+        // prova di accesso in SOLA LETTURA: INBOX aperta con EXAMINE (nessuna modifica possibile, nemmeno il flag «letto»)
+        const lock = await c.getMailboxLock("INBOX", { readOnly: true });
+        lock.release();
+        await c.logout();
+      } catch (e) { await c.logout().catch(() => undefined); throw classifyImapError(e); }
     }
   },
 

@@ -7,7 +7,8 @@ export type Secret = OAuthSecret | PasswordSecret;
 export type Security = "ssl" | "starttls" | "none";
 export type ServerSettings = { host: string; port: number; security: Security; username: string };
 /** Impostazioni NON segrete di una casella (le password stanno solo nel segreto cifrato). */
-export type AccountSettings = { imap?: ServerSettings; smtp?: ServerSettings };
+/** `readOnly`: casella collegata in sola lettura (nessuna credenziale/permesso di invio): NEXORA non può inviare, rispondere, cancellare o spostare. */
+export type AccountSettings = { imap?: ServerSettings; smtp?: ServerSettings; readOnly?: boolean };
 
 export type ProviderAccount = { id: string; address: string; displayName: string | null; settings: AccountSettings; cursor: Record<string, unknown> };
 

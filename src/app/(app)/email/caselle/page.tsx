@@ -108,7 +108,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
                   <p className="font-medium">{a.display_name ? `${a.display_name} <${a.address}>` : a.address}</p>
                   <p className="text-xs text-muted">{PROVIDER_LABEL[a.provider]} · {a.visibility === "shared" ? "condivisa con tutta l'azienda" : "riservata ai collaboratori autorizzati"} · creata da {a.created_by ? (names.get(a.created_by) ?? "—") : "—"}</p>
                 </div>
-                <p className="flex items-center gap-2"><Badge className={st.cls}>{st.label}</Badge>{a.is_default && <Badge>Predefinita per l&apos;invio</Badge>}</p>
+                <p className="flex items-center gap-2"><Badge className={st.cls}>{st.label}</Badge>{a.read_only ? <Badge>Sola lettura</Badge> : a.is_default && <Badge>Predefinita per l&apos;invio</Badge>}</p>
               </div>
               {a.status_detail && <p className="mt-1 text-xs text-danger">{a.status_detail}</p>}
               <p className="mt-1 text-xs text-muted">Ultima sincronizzazione: {a.last_sync_at ? fmtDateTime(a.last_sync_at) : "mai"}{a.last_sync_error ? ` · ${a.last_sync_error}` : ""}</p>
@@ -116,7 +116,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   {canWrite && a.status !== "needs_reauth" && <form action={syncAccountAction.bind(null, a.id)}><Button size="sm" variant="outline">Sincronizza ora</Button></form>}
                   {(a.provider === "gmail" || a.provider === "outlook") && manage && (a.status === "needs_reauth" || a.status === "error") && <a className={buttonVariants({ size: "sm" })} href={`/api/email/oauth/${a.provider}/start`}>Ricollega</a>}
-                  {canManageAll && !a.is_default && a.status === "connected" && <form action={setDefaultAccountAction.bind(null, a.id)}><Button size="sm" variant="ghost">Imposta come predefinita</Button></form>}
+                  {canManageAll && !a.is_default && !a.read_only && a.status === "connected" && <form action={setDefaultAccountAction.bind(null, a.id)}><Button size="sm" variant="ghost">Imposta come predefinita</Button></form>}
                   {manage && <RemoveButton variant="outline" size="sm" label="Disconnetti" action={disconnectAccountAction.bind(null, a.id)} confirmMessage={`Disconnettere ${a.address}?\n\nLe credenziali vengono eliminate e la casella non sarà più sincronizzata né usabile. I messaggi già importati restano nello storico.`} />}
                 </div>
               )}

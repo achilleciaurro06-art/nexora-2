@@ -12,7 +12,8 @@ import { isUuid } from "@/lib/ids";
 import { accountEditSchema, composeSchema, connectImapSchema, linkSchema, signatureSchema, templateSchema } from "./schemas";
 import { connectPasswordAccount, connectQuick, disconnectAccount } from "./accounts";
 import { detect } from "./autodetect";
-import { resolveMx } from "node:dns/promises";
+import { lookupMx } from "./mx";
+import { oauthConfigured } from "./providers/oauth";
 import { z } from "zod";
 import { BUCKET, sendEmail, syncAccount } from "./service";
 import { generateQuotePdf } from "@/modules/preventivi/pdf-data";
@@ -42,11 +43,34 @@ export async function connectQuickAction(_prev: ActionResult | null, formData: F
   const parsed = quickSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Controlla i campi", fieldErrors(parsed.error));
   const domain = parsed.data.address.split("@")[1] ?? "";
-  const mx = await Promise.race([resolveMx(domain).then((r) => r.sort((a, b) => a.priority - b.priority).map((x) => x.exchange)), new Promise<string[]>((res) => setTimeout(() => res([]), 3000))]).catch(() => [] as string[]);
+  const mx = await lookupMx(domain);
   const r = await connectQuick({ userId: ctx.userId, orgId: ctx.org.organizationId, role: ctx.org.role }, { address: parsed.data.address, password: parsed.data.password, displayName: parsed.data.displayName || null }, detect(parsed.data.address, mx));
   if (!r.ok) return fail(r.error);
   refresh();
-  redirect("/email/caselle?collegata=1");
+  redirect(formData.get("next") === "onboarding" ? "/collega-email?ok=1" : "/email/caselle?collegata=1");
+}
+
+export type ProviderDetection =
+  | { kind: "invalid" }
+  | { kind: "oauth"; provider: "gmail" | "outlook"; label: string; available: boolean }
+  | { kind: "password"; label: string | null };
+
+/** Riconosce il provider dall'indirizzo (nessun segreto coinvolto): Google e Microsoft passano dall'autorizzazione OAuth, gli altri da IMAP. */
+export async function detectProviderAction(address: string): Promise<ProviderDetection> {
+  await requirePermission("data:write");
+  const parsed = z.string().trim().toLowerCase().email().max(254).safeParse(address);
+  if (!parsed.success) return { kind: "invalid" };
+  const d = detect(parsed.data, await lookupMx(parsed.data.split("@")[1] ?? ""));
+  if (d.oauth) return { kind: "oauth", provider: d.oauth, label: d.oauth === "gmail" ? "Google" : "Microsoft", available: oauthConfigured(d.oauth) };
+  const first = d.candidates[0]?.label ?? null;
+  return { kind: "password", label: first && !first.includes(".") ? first : null };
+}
+
+/** «Lo farò dopo»: l'utente entra in NEXORA senza collegare la posta (potrà farlo da Email → Caselle). */
+export async function skipEmailOnboardingAction() {
+  const ctx = await requirePermission("data:write");
+  await createAdminClient().from("organizations").update({ email_onboarding_pending: false }).eq("id", ctx.org.organizationId);
+  redirect("/dashboard");
 }
 
 async function ownAccount(id: string) {

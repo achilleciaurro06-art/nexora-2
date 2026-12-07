@@ -7,8 +7,9 @@ import { createClient } from "@/server/supabase/server";
 import { createAdminClient } from "@/server/supabase/admin";
 import { ORG_COOKIE, requireContext } from "@/server/auth/session";
 import { rateLimit } from "@/lib/rate-limit";
-import { fail, type ActionResult } from "@/lib/result";
-import { activationSchema, invitationAcceptSchema, loginSchema } from "./schemas";
+import { fail, ok, type ActionResult } from "@/lib/result";
+import { activationSchema, forgotPasswordSchema, invitationAcceptSchema, loginSchema, registerSchema, resetPasswordSchema } from "./schemas";
+import { bootstrapOrganization } from "./bootstrap";
 import { hashSecret } from "./crypto";
 
 async function clientIp() {
@@ -26,6 +27,57 @@ export async function loginAction(_prev: ActionResult | null, formData: FormData
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) return fail("Email o password non corretti");
+  redirect("/dashboard");
+}
+
+async function appOrigin() {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  const proto = h.get("x-forwarded-proto") ?? (host?.startsWith("localhost") || host?.startsWith("127.") ? "http" : "https");
+  return process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ?? `${proto}://${host}`;
+}
+
+const REGISTER_ERROR = "Non è stato possibile creare l'account. Se hai già un account, accedi oppure recupera la password.";
+
+/** Registrazione autonoma: crea l'utente e, a email confermata, il suo ambiente aziendale isolato. */
+export async function registerAction(_prev: ActionResult<{ confirm: boolean }> | null, formData: FormData): Promise<ActionResult<{ confirm: boolean }>> {
+  const parsed = registerSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return fail("Controlla i campi", parsed.error.flatten().fieldErrors);
+  const { fullName, orgName, email, password } = parsed.data;
+  const ip = await clientIp();
+  if (!rateLimit(`register:${ip}`, 10, 60 * 60_000) || !rateLimit(`register:${email}`, 3, 60 * 60_000)) return fail("Troppi tentativi. Riprova più tardi.");
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signUp({
+    email, password,
+    options: { data: { full_name: fullName, org_name: orgName }, emailRedirectTo: `${await appOrigin()}/auth/callback?next=/dashboard` },
+  });
+  if (error || !data.user) return fail(REGISTER_ERROR);
+  // con la conferma email attiva non c'è ancora una sessione: l'azienda viene creata al primo accesso confermato
+  if (!data.session) return ok({ confirm: true });
+  await bootstrapOrganization(data.user.id, data.user.user_metadata);
+  redirect("/dashboard");
+}
+
+/** Recupero password: risposta sempre identica, così non si scopre quali email sono registrate. */
+export async function forgotPasswordAction(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = forgotPasswordSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return fail("Inserisci un indirizzo email valido");
+  const ip = await clientIp();
+  if (!rateLimit(`forgot:${ip}`, 10, 60 * 60_000) || !rateLimit(`forgot:${parsed.data.email}`, 3, 60 * 60_000)) return fail("Troppi tentativi. Riprova più tardi.");
+  const supabase = await createClient();
+  await supabase.auth.resetPasswordForEmail(parsed.data.email, { redirectTo: `${await appOrigin()}/auth/callback?next=/reimposta-password` });
+  return ok();
+}
+
+/** Imposta la nuova password dopo il link di recupero (sessione di recupero attiva). */
+export async function resetPasswordAction(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = resetPasswordSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return fail("Controlla i campi", parsed.error.flatten().fieldErrors);
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  if (!data?.claims?.sub) return fail("Il link non è più valido: richiedine uno nuovo.");
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) return fail("Non è stato possibile cambiare la password. Richiedi un nuovo link.");
   redirect("/dashboard");
 }
 

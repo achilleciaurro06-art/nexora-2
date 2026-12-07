@@ -46,9 +46,9 @@ describe("configurazione OAuth", () => {
     const g = new URL(o.buildAuthUrl("gmail", "STATE123", "https://app.it/cb"));
     expect(g.origin + g.pathname).toBe("https://accounts.google.com/o/oauth2/v2/auth");
     expect(g.searchParams.get("state")).toBe("STATE123"); expect(g.searchParams.get("access_type")).toBe("offline"); expect(g.searchParams.get("redirect_uri")).toBe("https://app.it/cb");
-    expect(g.searchParams.get("scope")).toContain("gmail.send"); expect(g.searchParams.get("scope")).not.toContain("mail.google.com");
+    expect(g.searchParams.get("scope")).toContain("gmail.readonly"); expect(g.searchParams.get("scope")).not.toContain("gmail.send"); expect(g.searchParams.get("scope")).not.toContain("mail.google.com");
     const m = new URL(o.buildAuthUrl("outlook", "S", "https://app.it/cb"));
-    expect(m.pathname).toContain("/common/oauth2/v2.0/authorize"); expect(m.searchParams.get("scope")).toContain("Mail.Send"); expect(m.searchParams.get("scope")).toContain("offline_access");
+    expect(m.pathname).toContain("/common/oauth2/v2.0/authorize"); expect(m.searchParams.get("scope")).toContain("Mail.Read"); expect(m.searchParams.get("scope")).not.toContain("Mail.Send"); expect(m.searchParams.get("scope")).toContain("offline_access");
   });
   it("token: usa la cache, rinnova alla scadenza, segnala la revoca come errore di autorizzazione", async () => {
     const o = await load<typeof import("@/modules/email/providers/oauth")>("@/modules/email/providers/oauth");

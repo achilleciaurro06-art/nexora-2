@@ -77,6 +77,29 @@ describe.skipIf(!reachable)("SMTP e IMAP reali (posta di prova locale)", () => {
     expect(sent[0]!.raw.toString()).toContain(`Message-ID: ${id}`);
   });
 
+  it("SOLA LETTURA: verifica senza SMTP, sincronizza e non cambia lo stato di lettura dei messaggi", async () => {
+    const ro = { ...acct(), settings: { imap: settings.imap, readOnly: true } };
+    const roSecret = { kind: "password" as const, imapPassword: "secret123", smtpPassword: "" };
+    await expect(provider.verify(roSecret, ro)).resolves.toBeUndefined();
+    await expect(provider.verify({ ...roSecret, imapPassword: "sbagliata" }, ro)).rejects.toMatchObject({ kind: "auth" });
+    // l'invio non è possibile: nessuna configurazione SMTP salvata
+    await expect(provider.send(roSecret, ro, { from: { address: "ufficio@test.local" }, to: [{ address: "x@esterno.it" }], cc: [], bcc: [], subject: "no", html: "<p>x</p>", text: "x", attachments: [], messageId: "<ro@test.local>" })).rejects.toBeTruthy();
+    const subject = `Sola lettura ${Date.now()}`;
+    inject(subject);
+    const r = await provider.sync(roSecret, ro, { limit: 200 });
+    expect(r.messages.some((m) => m.raw.toString().includes(subject))).toBe(true);
+    // dopo la lettura il messaggio risulta ANCORA non letto sul server
+    const { ImapFlow } = await import("imapflow");
+    const c = new ImapFlow({ host: "127.0.0.1", port: 1143, secure: false, auth: { user: "ufficio@test.local", pass: "secret123" }, logger: false });
+    await c.connect();
+    const lock = await c.getMailboxLock("INBOX", { readOnly: true });
+    try {
+      let seen: boolean | null = null;
+      for await (const m of c.fetch("1:*", { flags: true, envelope: true })) if (m.envelope?.subject === subject) seen = m.flags?.has("\\Seen") ?? false;
+      expect(seen).toBe(false);
+    } finally { lock.release(); await c.logout(); }
+  });
+
   it("il server di posta interno è irraggiungibile se non si è in ambiente di prova (protezione SSRF)", async () => {
     process.env.EMAIL_ALLOW_PRIVATE_HOSTS = "false";
     const { resolveMailHost } = await import("@/modules/email/host-guard");

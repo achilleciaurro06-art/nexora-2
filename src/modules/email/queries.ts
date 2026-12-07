@@ -49,10 +49,10 @@ export async function unreadCount(db: SupabaseClient, orgId: string): Promise<nu
   return count ?? 0;
 }
 
-export type Account = { id: string; provider: "gmail" | "outlook" | "imap_smtp"; address: string; display_name: string | null; status: string; status_detail: string | null; visibility: string; is_default: boolean; signature: string | null; last_sync_at: string | null; last_sync_error: string | null; created_by: string | null };
+export type Account = { id: string; provider: "gmail" | "outlook" | "imap_smtp"; address: string; display_name: string | null; status: string; status_detail: string | null; visibility: string; is_default: boolean; signature: string | null; last_sync_at: string | null; last_sync_error: string | null; created_by: string | null; read_only: boolean };
 export async function listAccounts(db: SupabaseClient, orgId: string, includeDisconnected = false): Promise<Account[]> {
-  let q = db.from("email_accounts").select("id, provider, address, display_name, status, status_detail, visibility, is_default, signature, last_sync_at, last_sync_error, created_by").eq("organization_id", orgId).order("created_at");
+  let q = db.from("email_accounts").select("id, provider, address, display_name, status, status_detail, visibility, is_default, signature, last_sync_at, last_sync_error, created_by, settings").eq("organization_id", orgId).order("created_at");
   if (!includeDisconnected) q = q.is("disconnected_at", null);
   const { data } = await q;
-  return (data ?? []) as Account[];
+  return (data ?? []).map(({ settings, ...a }) => ({ ...a, read_only: Boolean((settings as { readOnly?: boolean } | null)?.readOnly) })) as Account[];
 }
