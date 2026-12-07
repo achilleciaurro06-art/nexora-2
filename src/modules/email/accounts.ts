@@ -2,11 +2,11 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/server/supabase/admin";
 import { getProvider } from "./providers";
-import { accessToken, profileAddress, exchangeCode, oauthReadOnly, type OAuthKind } from "./providers/oauth";
+import { accessToken, profileAddress, exchangeCode, type OAuthKind } from "./providers/oauth";
 import { ProviderError, type AccountSettings, type OAuthSecret, type PasswordSecret, type Secret } from "./providers/types";
 import { encryptionKey, storeSecret, syncAccount } from "./service";
 import type { z } from "zod";
-import type { connectImapSchema } from "./schemas";
+import type { connectImapReadOnlySchema, connectImapSchema } from "./schemas";
 import type { Detection } from "./autodetect";
 
 type Who = { userId: string; orgId: string; role: string };
@@ -52,6 +52,17 @@ export async function connectPasswordAccount(who: Who, v: z.output<typeof connec
   return r;
 }
 
+/** Configurazione manuale in sola lettura: solo IMAP (nessun SMTP), prova reale prima di salvare. */
+export async function connectImapReadOnly(who: Who, v: z.output<typeof connectImapReadOnlySchema>): Promise<Result> {
+  const settings: AccountSettings = { imap: { host: v.imapHost, port: v.imapPort, security: v.imapSecurity, username: v.imapUser || v.address }, readOnly: true };
+  const secret: PasswordSecret = { kind: "password", imapPassword: v.imapPassword, smtpPassword: "" };
+  try { await getProvider("imap_smtp").verify(secret, { id: "new", address: v.address, displayName: null, settings, cursor: {} }); }
+  catch (e) { return { ok: false, error: e instanceof ProviderError ? e.message : "Connessione non riuscita" }; }
+  const r = await upsertAccount(who, "imap_smtp", v.address, null, settings, secret);
+  if (r.ok) void syncAccount(r.accountId, { limit: 40 }).catch(() => undefined);
+  return r;
+}
+
 /**
  * Collegamento rapido: solo indirizzo e password. Si provano le impostazioni riconosciute dal dominio (fornitore noto, MX o nomi comuni):
  * si salva SOLO la prima combinazione che la verifica reale (IMAP + SMTP) conferma. Password rifiutata = server giusto: ci si ferma senza altri tentativi.
@@ -86,7 +97,7 @@ export async function connectOAuthAccount(who: Who, _db: SupabaseClient, kind: O
     const secret: OAuthSecret = await exchangeCode(kind, code, redirectUri);
     const { token } = await accessToken(kind, secret);
     const address = await profileAddress(kind, token);
-    const r = await upsertAccount(who, kind, address, null, oauthReadOnly() ? { readOnly: true } : {}, secret);
+    const r = await upsertAccount(who, kind, address, null, { readOnly: true }, secret);
     if (r.ok) void syncAccount(r.accountId, { limit: 40 }).catch(() => undefined);
     return r;
   } catch (e) { return { ok: false, error: e instanceof ProviderError ? e.message : "Collegamento non riuscito" }; }

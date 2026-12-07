@@ -40,10 +40,14 @@ test("attivazione di una nuova azienda con il codice e accesso alla dashboard", 
   await page.goto("/attivazione");
   await page.getByLabel("Codice di attivazione").fill(code);
   await page.getByLabel("Nome azienda").fill(OWNER.org);
-  await page.getByLabel("Il tuo nome").fill(OWNER.name);
+  await page.getByLabel("Nome e cognome").fill(OWNER.name);
   await page.getByLabel(/^Email/).fill(OWNER.email);
   await page.getByLabel(/^Password/).fill(OWNER.password);
-  await page.getByRole("button", { name: "Attiva azienda" }).click();
+  await page.getByLabel("Conferma password").fill(OWNER.password);
+  await page.getByRole("button", { name: "Crea account" }).click();
+  // primo accesso senza casella: schermata di benvenuto; qui si prosegue senza collegare la posta
+  await expect(page.getByRole("heading", { name: "Benvenuto in Nexora" })).toBeVisible();
+  await page.getByRole("button", { name: "Lo farò dopo" }).click();
   await expect(page).toHaveURL(/\/dashboard/);
   await expect(page.getByText(`Panoramica di ${OWNER.org}`)).toBeVisible();
   await page.context().storageState({ path: "e2e/.auth/owner.json" }); // sessione riusata dai test successivi
@@ -53,9 +57,10 @@ test("il codice è monouso", async ({ page }) => {
   await page.goto("/attivazione");
   await page.getByLabel("Codice di attivazione").fill(code);
   await page.getByLabel("Nome azienda").fill("Altra Azienda");
-  await page.getByLabel("Il tuo nome").fill("Qualcuno");
+  await page.getByLabel("Nome e cognome").fill("Qualcuno");
   await page.getByLabel(/^Email/).fill(OWNER.email);
   await page.getByLabel(/^Password/).fill("Un-altra-password-123");
-  await page.getByRole("button", { name: "Attiva azienda" }).click();
+  await page.getByLabel("Conferma password").fill("Un-altra-password-123");
+  await page.getByRole("button", { name: "Crea account" }).click();
   await expect(page.getByText(/non valido, scaduto/)).toBeVisible();
 });

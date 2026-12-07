@@ -13,10 +13,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       {sp.errore === "link" && <Alert>Il link non è valido o è scaduto. Accedi oppure richiedine uno nuovo.</Alert>}
       <LoginForm />
       <p className="mt-4 text-center text-sm text-muted">
-        Non hai un account? <Link className="text-link underline" href="/registrazione">Registrati</Link>
-      </p>
-      <p className="mt-1 text-center text-xs text-muted">
-        Hai un codice di attivazione? <Link className="text-link underline" href="/attivazione">Attiva la tua azienda</Link>
+        Hai un codice di attivazione? <Link className="text-link underline" href="/registrazione">Crea il tuo account</Link>
       </p>
     </>
   );

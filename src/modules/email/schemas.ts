@@ -14,6 +14,14 @@ export const connectImapSchema = z.object({
   smtpHost: host, smtpPort: port, smtpSecurity: security, smtpUser: z.string().trim().min(1, "Indica l'utente SMTP").max(254), smtpPassword: z.string().min(1, "Indica la password SMTP").max(500),
 });
 
+/** Configurazione manuale in SOLA LETTURA: solo IMAP, nessun SMTP. */
+export const connectImapReadOnlySchema = z.object({
+  address: z.string().trim().toLowerCase().email("Indirizzo email non valido").max(254),
+  imapHost: host, imapPort: port, imapSecurity: security,
+  imapUser: z.string().trim().max(254).optional().default(""),
+  imapPassword: z.string().min(1, "Indica la password").max(500),
+});
+
 export const accountEditSchema = z.object({
   displayName: optionalText(120), signature: optionalText(2000), visibility: z.enum(["shared", "restricted"], "Visibilità non valida"),
 });

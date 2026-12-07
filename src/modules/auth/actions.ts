@@ -8,8 +8,7 @@ import { createAdminClient } from "@/server/supabase/admin";
 import { ORG_COOKIE, requireContext } from "@/server/auth/session";
 import { rateLimit } from "@/lib/rate-limit";
 import { fail, ok, type ActionResult } from "@/lib/result";
-import { activationSchema, forgotPasswordSchema, invitationAcceptSchema, loginSchema, registerSchema, resetPasswordSchema } from "./schemas";
-import { bootstrapOrganization } from "./bootstrap";
+import { activationSchema, forgotPasswordSchema, invitationAcceptSchema, loginSchema, resetPasswordSchema } from "./schemas";
 import { hashSecret } from "./crypto";
 
 async function clientIp() {
@@ -35,27 +34,6 @@ async function appOrigin() {
   const host = h.get("x-forwarded-host") ?? h.get("host");
   const proto = h.get("x-forwarded-proto") ?? (host?.startsWith("localhost") || host?.startsWith("127.") ? "http" : "https");
   return process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ?? `${proto}://${host}`;
-}
-
-const REGISTER_ERROR = "Non è stato possibile creare l'account. Se hai già un account, accedi oppure recupera la password.";
-
-/** Registrazione autonoma: crea l'utente e, a email confermata, il suo ambiente aziendale isolato. */
-export async function registerAction(_prev: ActionResult<{ confirm: boolean }> | null, formData: FormData): Promise<ActionResult<{ confirm: boolean }>> {
-  const parsed = registerSchema.safeParse(Object.fromEntries(formData));
-  if (!parsed.success) return fail("Controlla i campi", parsed.error.flatten().fieldErrors);
-  const { fullName, orgName, email, password } = parsed.data;
-  const ip = await clientIp();
-  if (!rateLimit(`register:${ip}`, 10, 60 * 60_000) || !rateLimit(`register:${email}`, 3, 60 * 60_000)) return fail("Troppi tentativi. Riprova più tardi.");
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({
-    email, password,
-    options: { data: { full_name: fullName, org_name: orgName }, emailRedirectTo: `${await appOrigin()}/auth/callback?next=/dashboard` },
-  });
-  if (error || !data.user) return fail(REGISTER_ERROR);
-  // con la conferma email attiva non c'è ancora una sessione: l'azienda viene creata al primo accesso confermato
-  if (!data.session) return ok({ confirm: true });
-  await bootstrapOrganization(data.user.id, data.user.user_metadata);
-  redirect("/dashboard");
 }
 
 /** Recupero password: risposta sempre identica, così non si scopre quali email sono registrate. */
@@ -98,7 +76,7 @@ export async function switchOrganizationAction(formData: FormData) {
 
 const GENERIC_ACTIVATION_ERROR = "Codice di attivazione non valido, scaduto o non associato a questa email.";
 
-/** Attivazione di una nuova azienda con codice. Nessuna registrazione pubblica. */
+/** Registrazione di una nuova azienda: richiede un codice di attivazione (licenza). Nessuna registrazione pubblica libera. */
 export async function activateAction(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
   const parsed = activationSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return fail("Controlla i campi", parsed.error.flatten().fieldErrors);
@@ -122,7 +100,7 @@ export async function activateAction(_prev: ActionResult | null, formData: FormD
   });
   if (createError || !created.user) return fail(GENERIC_ACTIVATION_ERROR);
 
-  const { error: redeemError } = await admin.rpc("rpc_redeem_activation_code", {
+  const { data: newOrg, error: redeemError } = await admin.rpc("rpc_redeem_activation_code", {
     p_code_hash: codeHash,
     p_email: email,
     p_org_name: orgName,
@@ -134,6 +112,8 @@ export async function activateAction(_prev: ActionResult | null, formData: FormD
     return fail(GENERIC_ACTIVATION_ERROR);
   }
 
+  // primo accesso: la schermata «Benvenuto in Nexora» propone di collegare la posta
+  if (newOrg) await admin.from("organizations").update({ email_onboarding_pending: true }).eq("id", newOrg as string);
   const supabase = await createClient();
   const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
   if (signInError) redirect("/login");

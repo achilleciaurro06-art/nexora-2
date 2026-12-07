@@ -16,7 +16,7 @@ $PSQL -d "$DB_NAME" -f scripts/verify-stack/bootstrap.sql
 docker run -d --name nx-gotrue --network host \
   -e GOTRUE_API_HOST=127.0.0.1 -e GOTRUE_API_PORT=9999 -e API_EXTERNAL_URL="$API_URL" \
   -e GOTRUE_DB_DRIVER=postgres -e GOTRUE_DB_DATABASE_URL="postgres://supabase_auth_admin:$DB_PASSWORD@$DB_HOST:$DB_PORT/$DB_NAME" \
-  -e GOTRUE_SITE_URL=http://127.0.0.1:3100 -e GOTRUE_URI_ALLOW_LIST='*' -e GOTRUE_DISABLE_SIGNUP=false \
+  -e GOTRUE_SITE_URL=http://127.0.0.1:3100 -e GOTRUE_URI_ALLOW_LIST='*' -e GOTRUE_DISABLE_SIGNUP=true \
   -e GOTRUE_JWT_SECRET="$JWT_SECRET" -e GOTRUE_JWT_EXP=3600 -e GOTRUE_JWT_AUD=authenticated -e GOTRUE_JWT_DEFAULT_GROUP_NAME=authenticated -e GOTRUE_JWT_ADMIN_ROLES=service_role \
   -e GOTRUE_EXTERNAL_EMAIL_ENABLED=true -e GOTRUE_MAILER_AUTOCONFIRM=true -e GOTRUE_SMTP_HOST=127.0.0.1 -e GOTRUE_SMTP_PORT=2500 -e GOTRUE_SMTP_ADMIN_EMAIL=noreply@nexora.local \
   supabase/gotrue:v2.198.0 >/dev/null
