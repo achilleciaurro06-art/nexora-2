@@ -26,7 +26,7 @@ export default async function ComposePage({ searchParams }: { searchParams: Prom
     db.from("profiles").select("full_name").eq("id", ctx.userId).maybeSingle(),
   ]);
   const accounts = accountsAll.filter((a) => a.status === "connected" && !a.read_only);
-  if (accounts.length === 0 && accountsAll.some((a) => a.read_only)) return <Alert kind="info">Le caselle collegate sono in sola lettura: NEXORA le legge per analizzarle ma non invia email. Per rispondere usa il tuo programma di posta.</Alert>;
+  if (accounts.length === 0 && accountsAll.some((a) => a.read_only)) return <Alert kind="info">Le caselle collegate sono in sola lettura: NEXUM le legge per analizzarle ma non invia email. Per rispondere usa il tuo programma di posta.</Alert>;
   if (accounts.length === 0) return <Alert kind="info">Nessuna casella collegata e pronta all&apos;invio. Collega una casella dalla sezione «Caselle collegate».</Alert>;
   const userSig = (sig?.signature as string | undefined) || null;
   const defaultAccount = accounts.find((a) => a.is_default) ?? accounts[0]!;

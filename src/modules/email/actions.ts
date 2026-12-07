@@ -60,7 +60,7 @@ export async function connectManualReadOnlyAction(_prev: ActionResult | null, fo
   redirect("/collega-email?ok=1");
 }
 
-/** «Lo farò dopo»: l'utente entra in NEXORA senza collegare la posta (potrà farlo da Email → Caselle). */
+/** «Lo farò dopo»: l'utente entra in NEXUM senza collegare la posta (potrà farlo da Email → Caselle). */
 export async function skipEmailOnboardingAction() {
   const ctx = await requirePermission("data:write");
   await createAdminClient().from("organizations").update({ email_onboarding_pending: false }).eq("id", ctx.org.organizationId);

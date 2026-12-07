@@ -101,7 +101,7 @@ export function generateInsights(s: Snapshot): InsightDraft[] {
   if (P && P.n >= RULE_PARAMS.minPriorBillings && P.sum > 0) {
     const chg = Math.round(((( L?.sum ?? 0) - P.sum) / P.sum) * 100);
     if (chg <= -RULE_PARAMS.revenueDropPct) out.push({ dedupe_key: `revenue_drop:${lastFull}`, rule: "revenue_drop", category: "attention", priority: chg <= -50 ? "high" : "normal", title: `Fatturato registrato in calo a ${lastFull}`,
-      description: `${formatEur(L?.sum ?? 0)} contro ${formatEur(P.sum)} del mese precedente (${chg}%). È fatturato registrato in NEXORA, non un dato fiscale.`,
+      description: `${formatEur(L?.sum ?? 0)} contro ${formatEur(P.sum)} del mese precedente (${chg}%). È fatturato registrato in NEXUM, non un dato fiscale.`,
       reason: `Confronto tra mesi completi consecutivi (${before} → ${lastFull}); soglia di segnalazione: calo di almeno ${RULE_PARAMS.revenueDropPct}% con almeno ${RULE_PARAMS.minPriorBillings} registrazioni nel mese di partenza. È un fatto misurato, non una previsione.`,
       evidence: [{ label: "Andamento commerciale", href: "/dashboard" }], action_label: "Vedi l'andamento", action_href: "/dashboard", copilot_question: "Confronta il fatturato dell'ultimo mese con quello precedente e spiega cosa è cambiato.", ttl_hours: 24 * 14 });
   }
@@ -129,18 +129,18 @@ export function generateInsights(s: Snapshot): InsightDraft[] {
   if (toBill.length) {
     const residual = toBill.reduce((n, x) => n + (x.total_cents - (billedQ.get(x.id) ?? 0)), 0);
     out.push({ dedupe_key: "accepted_not_billed", rule: "accepted_not_billed", category: "attention", priority: "normal", title: `${toBill.length} preventivi accettati senza fatturato registrato`,
-      description: `Residuo da registrare: ${formatEur(residual)}. Verifica se sono stati fatturati e registra l'importo (NEXORA registra le fatture manualmente, non le emette).`,
+      description: `Residuo da registrare: ${formatEur(residual)}. Verifica se sono stati fatturati e registra l'importo (NEXUM registra le fatture manualmente, non le emette).`,
       reason: `Preventivi accettati da oltre ${RULE_PARAMS.billLateDays} giorni con fatturato registrato inferiore al totale.`, evidence: toBill.slice(0, 4).map((x: SnapQuote) => ({ label: `${x.number} · ${x.customer_name}`, href: `/preventivi/${x.id}` })),
       action_label: "Apri i preventivi accettati", action_href: "/preventivi?status=accepted", copilot_question: "Quali preventivi accettati non risultano ancora fatturati?", ttl_hours: 24 * 7 });
   }
 
-  // 8b. fatture registrate non incassate (stato indicato dall'utente: NEXORA non verifica i pagamenti in banca)
+  // 8b. fatture registrate non incassate (stato indicato dall'utente: NEXUM non verifica i pagamenti in banca)
   const unpaid = s.billings.filter((b) => b.payment_status === "unpaid" && days(b.billed_at, s.today) >= RULE_PARAMS.unpaidDays).sort((a, b) => a.billed_at.localeCompare(b.billed_at));
   if (unpaid.length) {
     const tot = unpaid.reduce((n, b) => n + b.amount_cents, 0), oldest = days(unpaid[0]!.billed_at, s.today);
     out.push({ dedupe_key: "invoices_unpaid", rule: "invoices_unpaid", category: "attention", priority: oldest >= 60 ? "high" : "normal", title: `${unpaid.length} fatture registrate non incassate da oltre ${RULE_PARAMS.unpaidDays} giorni`,
-      description: `Totale ${formatEur(tot)}; la più vecchia è del ${unpaid[0]!.billed_at} (${oldest} giorni). Lo stato «non incassata» è quello indicato in NEXORA: se hai già ricevuto il pagamento, aggiornalo.`,
-      reason: `Fatture registrate con stato «non incassata» e data di fatturazione di almeno ${RULE_PARAMS.unpaidDays} giorni fa. NEXORA non gestisce scadenze di pagamento né verifica gli incassi in banca.`,
+      description: `Totale ${formatEur(tot)}; la più vecchia è del ${unpaid[0]!.billed_at} (${oldest} giorni). Lo stato «non incassata» è quello indicato in NEXUM: se hai già ricevuto il pagamento, aggiornalo.`,
+      reason: `Fatture registrate con stato «non incassata» e data di fatturazione di almeno ${RULE_PARAMS.unpaidDays} giorni fa. NEXUM non gestisce scadenze di pagamento né verifica gli incassi in banca.`,
       evidence: unpaid.slice(0, 5).map((b) => ({ label: `${b.customer_name} · ${formatEur(b.amount_cents)} (${b.billed_at})`, href: `/clienti/${b.customer_id}` })),
       action_label: "Apri la fatturazione", action_href: "/preventivi?status=accepted", copilot_question: "Quali fatture risultano ancora non incassate?", ttl_hours: 24 * 3 });
   }

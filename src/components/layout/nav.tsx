@@ -68,7 +68,7 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
   return (
     <aside className={cn("no-print sticky top-0 hidden h-dvh shrink-0 flex-col bg-[radial-gradient(130%_55%_at_0%_0%,rgba(99,102,241,0.30),transparent_62%),radial-gradient(90%_40%_at_100%_100%,rgba(56,189,248,0.18),transparent_70%),linear-gradient(180deg,#14224f,#0f1a3d_45%,#0a1130)] text-slate-200 shadow-[inset_-1px_0_0_rgba(255,255,255,0.07)] md:flex nx-t", collapsed ? "w-[72px]" : "w-[248px]")}>
       <div className={cn("flex h-[clamp(48px,7dvh,64px)] items-center border-b border-white/[0.07] px-4", collapsed ? "justify-center" : "justify-between")}>
-        <Link href="/dashboard" aria-label="NEXORA home">{collapsed ? <LogoMark size={28} /> : <Logo />}</Link>
+        <Link href="/dashboard" aria-label="NEXUM home">{collapsed ? <LogoMark size={28} /> : <Logo />}</Link>
         {!collapsed && <button type="button" onClick={toggle} aria-label="Riduci la barra laterale" className="nx-t rounded-md p-1.5 text-slate-400 hover:bg-white/[0.06] hover:text-white"><ChevronsLeft className="size-4" /></button>}
       </div>
       {collapsed && <button type="button" onClick={toggle} aria-label="Espandi la barra laterale" className="nx-t mx-auto mt-2 rounded-md p-1.5 text-slate-400 hover:bg-white/[0.06] hover:text-white"><ChevronsRight className="size-4" /></button>}

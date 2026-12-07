@@ -3,7 +3,7 @@ import { z } from "zod";
 import { defineTool } from "./types";
 import { eur, isoDay, lastMonths, limitArg, one, pct } from "./util";
 
-const FISCAL_NOTE = "Si tratta di fatture REGISTRATE manualmente in NEXORA, con stato pagata/non pagata indicato dall'utente. NEXORA non emette fatture elettroniche, non gestisce SDI e non verifica i pagamenti in banca.";
+const FISCAL_NOTE = "Si tratta di fatture REGISTRATE manualmente in NEXUM, con stato pagata/non pagata indicato dall'utente. NEXUM non emette fatture elettroniche, non gestisce SDI e non verifica i pagamenti in banca.";
 
 export const getInvoiceSummary = defineTool({
   name: "get_invoice_summary",

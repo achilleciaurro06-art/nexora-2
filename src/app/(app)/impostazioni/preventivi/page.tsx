@@ -39,7 +39,7 @@ export default async function QuoteSettingsPage() {
             </Select></div>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="pdf_show_logo" defaultChecked={s.pdf_show_logo} disabled={!canEdit} /> Mostra il logo</label>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="pdf_show_payment" defaultChecked={s.pdf_show_payment} disabled={!canEdit} /> Mostra i dati di pagamento (IBAN)</label>
-          <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="pdf_show_brand" defaultChecked={s.pdf_show_brand} disabled={!canEdit} /> Mostra «Generato con NEXORA» a piè di pagina</label>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="pdf_show_brand" defaultChecked={s.pdf_show_brand} disabled={!canEdit} /> Mostra «Generato con NEXUM» a piè di pagina</label>
         </fieldset>
       </ActionForm>
     </Card>

@@ -28,8 +28,8 @@ export function DashboardChat({ canConfirm }: { canConfirm: boolean }) {
       <div className="nx-surface-ai relative overflow-hidden px-5 py-4">
         <DigitalTexture intensity="medium" />
         <div className="relative z-10">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-sky"><Sparkles className="size-3.5" />NEXORA Intelligence</p>
-          <h2 className="mt-1 text-lg font-semibold text-white">Chiedi a NEXORA</h2>
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-sky"><Sparkles className="size-3.5" />NEXUM Intelligence</p>
+          <h2 className="mt-1 text-lg font-semibold text-white">Chiedi a NEXUM</h2>
           <p className="text-xs text-slate-300">Conosce i dati della tua azienda e propone azioni che confermi tu.</p>
         </div>
       </div>

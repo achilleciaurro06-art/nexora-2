@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Firma visiva NEXORA: piccoli quadrati («pixel») che si dissolvono verso un lato. Decorativa (aria-hidden), deterministica
+ * Firma visiva NEXUM: piccoli quadrati («pixel») che si dissolvono verso un lato. Decorativa (aria-hidden), deterministica
  * (nessun layout shift) e leggera: un solo SVG statico. Da usare con parsimonia (header, card in evidenza, Copilot AI, stati vuoti).
  * `side`: da quale lato i pixel sono più fitti (poi sfumano). `tone`: colore dei pixel.
  */

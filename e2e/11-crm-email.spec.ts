@@ -134,6 +134,7 @@ test("impostazioni: giorni configurabili e calcolo in giorni di calendario", asy
   await page.goto("/controllo-clienti");
   await page.locator("#days").fill("7"); await page.getByRole("button", { name: "Salva" }).click();
   await expect.poll(() => sql(`select follow_up_days from public.crm_settings where organization_id = '${ORG()}'`)).toBe("7");
+  await page.goto("/controllo-clienti"); // ricarica: evita che il rinnovo della pagina dopo il primo salvataggio azzeri il campo
   await page.locator("#days").fill("3"); await page.getByRole("button", { name: "Salva" }).click();
   await expect.poll(() => sql(`select follow_up_days from public.crm_settings where organization_id = '${ORG()}'`)).toBe("3");
 });

@@ -14,7 +14,7 @@ export default async function AdminPage() {
   const { codes, orgs, audit } = await loadPlatformOverview();
   return (
     <>
-      <PageHeader title="Amministrazione piattaforma" description="Solo per amministratori NEXORA. Le azioni qui usano privilegi elevati." />
+      <PageHeader title="Amministrazione piattaforma" description="Solo per amministratori NEXUM. Le azioni qui usano privilegi elevati." />
       <h2 className="mb-2 font-medium">Nuovo codice di attivazione</h2>
       <Card><CodeForm /></Card>
 

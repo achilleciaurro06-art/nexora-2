@@ -57,7 +57,7 @@ export function InvoiceActions({ id, number, paid, canDelete, today }: { id: str
           <Button size="sm" variant="outline" disabled={pay.pending}>Segna incassata</Button>
         </form>
       )}
-      {canDelete && <RemoveButton action={deleteInvoiceAction.bind(null, id)} confirmMessage={`Rimuovere la registrazione della fattura ${number}?\n\nÈ solo un dato registrato in NEXORA; l'operazione viene tracciata.`} />}
+      {canDelete && <RemoveButton action={deleteInvoiceAction.bind(null, id)} confirmMessage={`Rimuovere la registrazione della fattura ${number}?\n\nÈ solo un dato registrato in NEXUM; l'operazione viene tracciata.`} />}
       {pay.state && !pay.state.ok && <span role="alert" className="text-xs text-danger">{pay.state.error}</span>}
     </div>
   );

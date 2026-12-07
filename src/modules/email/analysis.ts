@@ -40,7 +40,7 @@ CAMPI: summary (max 3 frasi), requests (richieste esplicite del cliente), quote_
 const clean = (s: string) => s.replace(/<\/?EMAIL_NON_ATTENDIBILE>/gi, "").replace(/\u0000/g, "");
 const noTags = (s: string) => s.replace(/<[^>]*>/g, "").trim();
 
-/** Analisi di un messaggio o dell'intera conversazione. Usa il modello già configurato in NEXORA e la quota AI dell'organizzazione. */
+/** Analisi di un messaggio o dell'intera conversazione. Usa il modello già configurato in NEXUM e la quota AI dell'organizzazione. */
 export async function analyzeEmail(db: SupabaseClient, ctx: { userId: string; orgId: string }, messageId: string, scope: "message" | "thread"): Promise<{ ok: true; analysis: EmailAnalysis } | { ok: false; error: string }> {
   const { data: m } = await db.from("email_messages").select("id, thread_id, direction, from_address, from_name, to_addrs, subject, body_text, message_at").eq("id", messageId).eq("organization_id", ctx.orgId).maybeSingle();
   if (!m) return { ok: false, error: "Messaggio non trovato o non autorizzato" };

@@ -46,7 +46,7 @@ test("attivazione di una nuova azienda con il codice e accesso alla dashboard", 
   await page.getByLabel("Conferma password").fill(OWNER.password);
   await page.getByRole("button", { name: "Crea account" }).click();
   // primo accesso senza casella: schermata di benvenuto; qui si prosegue senza collegare la posta
-  await expect(page.getByRole("heading", { name: "Benvenuto in Nexora" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Benvenuto in Nexum" })).toBeVisible();
   await page.getByRole("button", { name: "Lo farò dopo" }).click();
   await expect(page).toHaveURL(/\/dashboard/);
   await expect(page.getByText(`Panoramica di ${OWNER.org}`)).toBeVisible();

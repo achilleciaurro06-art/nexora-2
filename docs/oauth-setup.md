@@ -4,7 +4,7 @@ Il codice è già pronto: servono solo le chiavi in Vercel (Production + Preview
 Dominio di produzione: sostituisci `<dominio>` (es. `nexora-2-achillesweb.vercel.app` o il dominio definitivo).
 
 ## Sola lettura (sempre)
-Il collegamento chiede SOLO `gmail.readonly` (Google) e `Mail.Read` (Microsoft), più i permessi tecnici di accesso e rinnovo. NEXORA non può inviare, rispondere, cancellare, spostare né cambiare lo stato di lettura. Non esiste un'opzione per abilitare l'invio.
+Il collegamento chiede SOLO `gmail.readonly` (Google) e `Mail.Read` (Microsoft), più i permessi tecnici di accesso e rinnovo. NEXUM non può inviare, rispondere, cancellare, spostare né cambiare lo stato di lettura. Non esiste un'opzione per abilitare l'invio.
 
 ## Google (Gmail)
 1. https://console.cloud.google.com → nuovo progetto.
@@ -27,5 +27,5 @@ Il collegamento chiede SOLO `gmail.readonly` (Google) e `Mail.Read` (Microsoft),
 Redeploy → in «Collega una casella» compare il pulsante «Collega con Google/Microsoft».
 
 ## Registrazione con codice di attivazione
-La registrazione è riservata ai clienti con un codice di attivazione (licenza): su Supabase lascia **DISATTIVATA** l'opzione «Allow new users to sign up» (Authentication → Sign In / Providers), altrimenti si aggirerebbe il controllo delle licenze. Gli account li crea NEXORA dopo aver verificato il codice.
+La registrazione è riservata ai clienti con un codice di attivazione (licenza): su Supabase lascia **DISATTIVATA** l'opzione «Allow new users to sign up» (Authentication → Sign In / Providers), altrimenti si aggirerebbe il controllo delle licenze. Gli account li crea NEXUM dopo aver verificato il codice.
 Per il recupero password: Authentication → URL Configuration → Site URL = dominio di produzione e `https://<dominio>/auth/callback` tra i Redirect URLs; configura un SMTP tuo (Authentication → SMTP Settings) perché il mittente predefinito ha limiti molto bassi.

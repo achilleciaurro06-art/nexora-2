@@ -1,6 +1,6 @@
 # Ambiente di verifica locale
 
-Permette di provare NEXORA in un browser reale con login, database e storage veri, **senza toccare produzione**.
+Permette di provare NEXUM in un browser reale con login, database e storage veri, **senza toccare produzione**.
 Non usa Docker Compose di Supabase (immagini troppo pesanti): fa girare i servizi ufficiali (GoTrue, PostgREST, Storage API)
 contro un Postgres locale, con un mini gateway al posto di Kong.
 

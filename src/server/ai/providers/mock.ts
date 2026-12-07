@@ -3,7 +3,7 @@ import { AiProviderError, type AiProvider, type AiRequest, type AiResponse } fro
 
 /**
  * PROVIDER SIMULATO — esclusivamente per test automatici (E2E e integrazione). Non è un modello: segue regole deterministiche
- * per scegliere gli strumenti reali di NEXORA e riassumere ciò che gli strumenti restituiscono, così si verificano dati reali,
+ * per scegliere gli strumenti reali di NEXUM e riassumere ciò che gli strumenti restituiscono, così si verificano dati reali,
  * permessi, contabilizzazione dei crediti e protezioni, SENZA dichiarare verificato il comportamento di un modello vero.
  * Non viene mai attivato in produzione (getAiProvider lo esclude) e risponde solo alle richieste del Copilot.
  */

@@ -10,7 +10,7 @@ import { COPILOT_EVENT } from "./dock";
  */
 export function AskCopilotButton({ question, label = "Chiedi al Copilot", variant = "ai", size = "sm" }: { question: string; label?: string; variant?: "ai" | "outline" | "default" | "ghost"; size?: "sm" | "default" }) {
   return (
-    <Button type="button" variant={variant} size={size} title="Assistente AI di NEXORA" onClick={() => window.dispatchEvent(new CustomEvent(COPILOT_EVENT, { detail: { question } }))} data-testid="ask-copilot">
+    <Button type="button" variant={variant} size={size} title="Assistente AI di NEXUM" onClick={() => window.dispatchEvent(new CustomEvent(COPILOT_EVENT, { detail: { question } }))} data-testid="ask-copilot">
       <Sparkles className="nx-spark size-3.5 shrink-0" aria-hidden />{label}
     </Button>
   );

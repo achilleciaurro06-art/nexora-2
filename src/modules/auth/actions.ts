@@ -112,7 +112,7 @@ export async function activateAction(_prev: ActionResult | null, formData: FormD
     return fail(GENERIC_ACTIVATION_ERROR);
   }
 
-  // primo accesso: la schermata «Benvenuto in Nexora» propone di collegare la posta
+  // primo accesso: la schermata «Benvenuto in Nexum» propone di collegare la posta
   if (newOrg) await admin.from("organizations").update({ email_onboarding_pending: true }).eq("id", newOrg as string);
   const supabase = await createClient();
   const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });

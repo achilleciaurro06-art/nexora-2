@@ -1,4 +1,4 @@
-# NEXORA – modulo Email
+# NEXUM – modulo Email
 
 Stato: codice completo e verificato in locale; **collegamento reale verificato solo per IMAP/SMTP** (contro una casella di prova locale).
 Gmail e Microsoft 365 sono implementati ma **non provati con account reali** (servono credenziali OAuth: vedi sotto).
@@ -15,7 +15,7 @@ L'architettura è modulare: ogni provider implementa `send / sync / verify` (`sr
 ## Variabili d'ambiente (nessuna è impostata né modificata da questo lavoro)
 | Variabile | Obbligatoria per | Note |
 |---|---|---|
-| `EMAIL_ENCRYPTION_KEY` | **qualsiasi** casella | 32 byte in base64 (es. `openssl rand -base64 32`). Cifra token e password (AES-256-GCM). Senza di essa NEXORA rifiuta di salvare credenziali. **Non perderla né cambiarla**: le caselle collegate andrebbero ricollegate. |
+| `EMAIL_ENCRYPTION_KEY` | **qualsiasi** casella | 32 byte in base64 (es. `openssl rand -base64 32`). Cifra token e password (AES-256-GCM). Senza di essa NEXUM rifiuta di salvare credenziali. **Non perderla né cambiarla**: le caselle collegate andrebbero ricollegate. |
 | `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` | Gmail | Progetto Google Cloud, API Gmail abilitata, schermata di consenso, URI di reindirizzamento `https://<dominio>/api/email/oauth/gmail/callback`. Scope: `gmail.readonly`, `gmail.send`. |
 | `MS_OAUTH_CLIENT_ID`, `MS_OAUTH_CLIENT_SECRET`, `MS_OAUTH_TENANT` (facoltativa, default `common`) | Outlook | App in Microsoft Entra, permessi delegati `Mail.Read`, `Mail.Send`, `offline_access`, `User.Read`; URI `https://<dominio>/api/email/oauth/outlook/callback`. |
 | `CRON_SECRET` (≥ 16 caratteri) | sincronizzazione pianificata | Protegge `/api/email/sync`. |
@@ -44,7 +44,7 @@ Finché mancano, la pagina «Caselle collegate» elenca con precisione cosa manc
 - Il testo del messaggio si modifica con un editor semplice (grassetto, corsivo, sottolineato, elenchi, link): niente immagini incorporate né tabelle.
 - Lo stato letto/non letto è unico per la casella (non per singolo collaboratore). Segnare come letto non lo propaga al provider.
 - Ricerca per sottostringa (nessun indice full-text).
-- Notifiche push/email di NEXORA non incluse.
+- Notifiche push/email di NEXUM non incluse.
 
 ## Costi e servizi esterni
 - Nessun servizio a pagamento introdotto. Nuove dipendenze npm gratuite: `nodemailer` (MIT-0), `imapflow` (MIT), `mailparser` (MIT); solo test: `smtp-server`.

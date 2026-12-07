@@ -466,7 +466,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
         {canWrite && (
           <Card>
             <h2 className="mb-1 font-medium">Registra una fattura</h2>
-            <p className="mb-3 text-xs text-muted">Qui si <strong>registrano i dati</strong> di fatture emesse altrove (gestionale o fatturazione elettronica). NEXORA non genera né invia fatture fiscali.</p>
+            <p className="mb-3 text-xs text-muted">Qui si <strong>registrano i dati</strong> di fatture emesse altrove (gestionale o fatturazione elettronica). NEXUM non genera né invia fatture fiscali.</p>
             <InvoiceForm customerId={id} acceptedQuotes={(quotes ?? []).map((q) => ({ id: q.id as string, label: `${q.number as string}${q.title ? ` · ${q.title}` : ""} · ${formatEur(q.total_cents as number)}` }))} today={today} />
           </Card>
         )}

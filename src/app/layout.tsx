@@ -4,8 +4,8 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "NEXORA", template: "%s · NEXORA" },
-  description: "Gestionale intelligente per le PMI italiane",
+  title: { default: "NEXUM", template: "%s · NEXUM" },
+  description: "NEXUM: la piattaforma gestionale intelligente che connette processi aziendali, clienti, comunicazioni e automazioni con l'intelligenza artificiale.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

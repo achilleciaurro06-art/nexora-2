@@ -94,7 +94,7 @@ export const analyzeQuote = defineTool({
       informazioni_mancanti: mancanti,
       storico_cliente: { preventivi_precedenti: (prev ?? []).length, accettati: decided.filter((p) => p.status === "accepted").length, rifiutati: decided.filter((p) => p.status === "rejected").length,
         ultimi: (prev ?? []).slice(0, 4).map((p) => ({ numero: p.number, stato: p.status, importo_eur: eur(p.total_cents), data: p.issue_date })) },
-      margini: "Non disponibili: NEXORA non registra i costi, quindi non è possibile calcolare margini." },
+      margini: "Non disponibili: NEXUM non registra i costi, quindi non è possibile calcolare margini." },
       sources: [{ label: `Preventivo ${q.number}`, href: `/preventivi/${q.id}` }, { label: "Storico prezzi dell'azienda" }] };
   },
 });

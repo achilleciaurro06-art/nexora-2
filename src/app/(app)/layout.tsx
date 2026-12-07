@@ -53,7 +53,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <Sidebar isPlatformAdmin={admin} labels={labels} badges={{ "/email": emailUnread }} unread={unread} orgSlot={orgSlot} userSlot={userSlot} />
       <div className="min-w-0 flex-1">
         <header className="no-print sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/10 bg-carbon px-4 md:hidden">
-          <Link href="/dashboard" aria-label="NEXORA home"><Logo size={24} /></Link>
+          <Link href="/dashboard" aria-label="NEXUM home"><Logo size={24} /></Link>
           <Link href="/notifiche" aria-label={unread ? `Notifiche: ${unread} non lette` : "Notifiche"} className="relative rounded-md p-2 text-slate-300 hover:bg-white/10">
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
             {unread > 0 && <span className="absolute right-1 top-1 size-2 rounded-full bg-sky" />}

@@ -19,7 +19,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             <h2 className="text-4xl font-semibold leading-[1.1] tracking-tight text-white xl:text-5xl">Il gestionale che lavora con te.</h2>
             <p className="mt-5 text-base leading-relaxed text-slate-300">Clienti, preventivi e attività in un unico posto, con un assistente AI che conosce la tua azienda e prepara il lavoro: tu confermi.</p>
           </div>
-          <p className="text-xs text-slate-500">NEXORA · Gestionale per le PMI italiane</p>
+          <p className="text-xs text-slate-500">NEXUM · Gestionale per le PMI italiane</p>
         </div>
         {/* sfumatura verso l'area di accesso: nessun bordo netto */}
         <div className="absolute inset-y-0 right-0 w-40 bg-gradient-to-r from-transparent to-background" />

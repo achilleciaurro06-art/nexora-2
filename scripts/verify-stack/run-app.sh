@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Uso: run-app.sh [--no-build]  (--no-build riavvia soltanto, azzerando anche il limitatore di tentativi in memoria)
-# Compila e avvia l'app NEXORA contro lo stack di verifica locale, su http://127.0.0.1:3100.
+# Compila e avvia l'app NEXUM contro lo stack di verifica locale, su http://127.0.0.1:3100.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 set -a; source .env.verify; set +a

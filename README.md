@@ -1,4 +1,4 @@
-# NEXORA 2.0
+# NEXUM (repository: nexora-2)
 
 Gestionale per PMI italiane. Next.js (App Router) · TypeScript · Tailwind · Supabase · Gemini · Vercel.
 Progetto indipendente da NEXORA 1. Architettura: [docs/architettura.md](docs/architettura.md).

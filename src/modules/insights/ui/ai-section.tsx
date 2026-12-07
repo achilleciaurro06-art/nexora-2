@@ -20,7 +20,7 @@ function InsightItem({ i, fresh, canWrite }: { i: InsightRow; fresh: boolean; ca
         <summary className="cursor-pointer text-muted">Perché lo vedo?</summary>
         <p className="mt-1">{i.reason}</p>
         {i.evidence.length > 0 && <p className="mt-1">Dati: {i.evidence.map((e, k) => <span key={k}>{k > 0 && " · "}{e.href ? <Link className="underline" href={e.href}>{e.label}</Link> : e.label}</span>)}</p>}
-        <p className="mt-1 text-muted">Generato il {new Date(i.generated_at).toLocaleDateString("it-IT")} dalle regole di NEXORA sui dati registrati (non è una previsione).</p>
+        <p className="mt-1 text-muted">Generato il {new Date(i.generated_at).toLocaleDateString("it-IT")} dalle regole di NEXUM sui dati registrati (non è una previsione).</p>
       </details>
       {i.action_href && <p className="mt-2"><Link href={i.action_href} className="text-link underline">{i.action_label ?? "Apri"}</Link></p>}
       <InsightControls id={i.id} question={i.copilot_question} canWrite={canWrite} />
@@ -66,7 +66,7 @@ export function AiSection({ summary, insights, seenBefore, canWrite, canUseAi }:
           {summary.lines.length === 0 ? <p className="text-sm text-muted">Non ci sono ancora dati sufficienti per una sintesi: appena registri preventivi, follow-up e fatturato compariranno qui.</p> : (
             <ul className="space-y-1.5 text-sm">{summary.lines.map((l, k) => <li key={k} className="flex gap-2"><span aria-hidden className={l.tone === "bad" ? "text-warning-ink" : l.tone === "good" ? "text-success-strong" : "text-muted"}>●</span><span>{l.href ? <Link href={l.href} className="hover:underline">{l.text}</Link> : l.text}</span></li>)}</ul>
           )}
-          <p className="mt-3 text-xs text-muted">Numeri calcolati sui dati registrati in NEXORA. Il fatturato è quello registrato dall&apos;utente, non un dato fiscale.</p>
+          <p className="mt-3 text-xs text-muted">Numeri calcolati sui dati registrati in NEXUM. Il fatturato è quello registrato dall&apos;utente, non un dato fiscale.</p>
         </Card>
         <Card data-testid="ai-opportunities">
           <h3 className="mb-2 text-sm font-medium">Opportunità</h3>

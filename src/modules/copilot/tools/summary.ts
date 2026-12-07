@@ -20,7 +20,7 @@ export const getBusinessSummary = defineTool({
       attivita_in_ritardo: snap.overdueTasks, clienti_di_valore_da_ricontattare: n.toRecontact, email_senza_risposta_caselle_condivise: n.unansweredEmails, appuntamenti_prossime_24h: n.appointments24h,
       fatture_non_incassate: n.unpaidInvoices, fatture_non_incassate_eur: eur(n.unpaidCents), fatturato_registrato_mese_corrente_eur: eur(n.billedThisMonthCents), fatturato_registrato_mese_precedente_eur: eur(n.billedLastMonthCents), variazione_pct_mese_su_mese_parziale: n.billedChangePct },
       rilevazioni: found.slice(0, 12).map((i) => ({ categoria: i.category, priorita: i.priority, titolo: i.title, descrizione: i.description, motivo: i.reason })),
-      avvertenze: ["Le fatture sono registrate manualmente in NEXORA (non fiscali), con stato incassata/non incassata indicato dall'utente.", "Le email considerate sono solo quelle delle caselle condivise.", "Il mese corrente è parziale."] },
+      avvertenze: ["Le fatture sono registrate manualmente in NEXUM (non fiscali), con stato incassata/non incassata indicato dall'utente.", "Le email considerate sono solo quelle delle caselle condivise.", "Il mese corrente è parziale."] },
       sources: [{ label: "Dashboard", href: "/dashboard" }] };
   },
 });

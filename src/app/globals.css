@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ============================================================ NEXORA design tokens — IDENTITÀ BLU/INDACO/VIOLA
+/* ============================================================ NEXUM design tokens — IDENTITÀ BLU/INDACO/VIOLA
    Electric Blue #2563EB · Sky Cyan #38BDF8 · Indigo #6366F1 · Electric Violet #8B5CF6 · Ocean Blue #0EA5E9 · Error Red #EF4444.
    Nessun arancione e nessun verde. Ogni colore ha una funzione precisa (vedi sotto); le varianti scure servono al contrasto del testo.
      blu elettrico → azioni principali, pulsanti, navigazione      azzurro (sky)  → informazioni, notifiche, stati informativi
@@ -169,7 +169,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .nx-ai-hover { overflow: hidden; } /* l'elemento deve essere già posizionato (relative/fixed) */
 .nx-ai-hover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.35) 50%, transparent 62%); transform: translateX(-120%); transition: transform 700ms var(--ease); }
 .nx-ai-hover:hover::after { transform: translateX(120%); }
-/* Simbolo NEXORA: ingresso morbido e un'unica scia di luce all'apertura (solo nel login) */
+/* Simbolo NEXUM: ingresso morbido e un'unica scia di luce all'apertura (solo nel login) */
 @keyframes nx-mark-in { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
 @keyframes nx-sheen { from { background-position: 140% 0; } to { background-position: -40% 0; } }
 .nx-mark-in { animation: nx-mark-in 700ms var(--ease) both; }

@@ -24,7 +24,7 @@ export default async function SectorSettingsPage() {
     <div className="space-y-4">
       <Card>
         <h2 className="mb-1 font-medium">Settore e terminologia</h2>
-        <p className="mb-4 text-sm text-muted">{canEdit ? "Adatta NEXORA al tuo mestiere: il settore orienta anche i suggerimenti del Copilot, i nomi cambiano nei menu e negli elenchi." : "Solo titolare e amministratori possono modificare queste impostazioni."}</p>
+        <p className="mb-4 text-sm text-muted">{canEdit ? "Adatta NEXUM al tuo mestiere: il settore orienta anche i suggerimenti del Copilot, i nomi cambiano nei menu e negli elenchi." : "Solo titolare e amministratori possono modificare queste impostazioni."}</p>
         <ActionForm action={updateSectorAction} readOnly={!canEdit} successMessage="Settore e terminologia salvati">
           <div className="sm:col-span-2">
             <Label htmlFor="sector">Settore</Label>

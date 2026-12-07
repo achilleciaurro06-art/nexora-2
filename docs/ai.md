@@ -1,4 +1,4 @@
-# NEXORA – AI Core, Copilot, insight proattivi
+# NEXUM – AI Core, Copilot, insight proattivi
 
 ## Architettura
 - **Provider** (`src/server/ai`): interfaccia `AiProvider`; unico adapter reale **Gemini** (modello principale + modello di riserva, tentativi limitati: al massimo 3 per modello). `AI_PROVIDER=mock` attiva un provider SIMULATO solo per i test; è ignorato su Vercel produzione.

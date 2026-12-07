@@ -26,7 +26,7 @@ function Option({ title, hint, href, onClick, disabled, testId }: { title: strin
     : <button type="button" data-testid={testId} disabled={disabled} onClick={onClick} className={cls}>{body}</button>;
 }
 
-/** «Benvenuto in Nexora»: tre scelte semplici. Nessuna terminologia tecnica per il cliente. */
+/** «Benvenuto in Nexum»: tre scelte semplici. Nessuna terminologia tecnica per il cliente. */
 export function WelcomeConnect({ error, googleReady, microsoftReady }: { error?: string; googleReady: boolean; microsoftReady: boolean }) {
   const [other, setOther] = useState(false);
   const [manual, setManual] = useState(false);
@@ -35,8 +35,8 @@ export function WelcomeConnect({ error, googleReady, microsoftReady }: { error?:
   const msg = error ? (ERRORS[error] ?? decodeURIComponent(error)) : null;
   return (
     <div data-testid="onboarding-email">
-      <h1 className="mb-1 text-2xl font-semibold tracking-tight">Benvenuto in Nexora</h1>
-      <p className="mb-5 text-sm text-muted">Collega la tua email aziendale per permettere a Nexora di analizzare automaticamente le comunicazioni con i tuoi clienti.</p>
+      <h1 className="mb-1 text-2xl font-semibold tracking-tight">Benvenuto in Nexum</h1>
+      <p className="mb-5 text-sm text-muted">Collega la tua email aziendale per permettere a Nexum di analizzare automaticamente le comunicazioni con i tuoi clienti.</p>
       {msg && <div className="mb-3"><Alert>{msg} Puoi riprovare.</Alert></div>}
 
       <div className="space-y-2">
@@ -62,7 +62,7 @@ export function WelcomeConnect({ error, googleReady, microsoftReady }: { error?:
 
       {other && manual && (
         <form onSubmit={man.onSubmit} className="mt-3 space-y-3 rounded-lg border border-border p-4" data-testid="onb-manual-form">
-          <p className="text-xs text-muted">Inserisci i dati forniti dal tuo provider per la <strong>posta in arrivo (IMAP)</strong>. Nexora legge soltanto: nessun dato per l&apos;invio.</p>
+          <p className="text-xs text-muted">Inserisci i dati forniti dal tuo provider per la <strong>posta in arrivo (IMAP)</strong>. Nexum legge soltanto: nessun dato per l&apos;invio.</p>
           <div><Label htmlFor="m-address">Indirizzo email</Label><Input id="m-address" name="address" type="email" required /></div>
           <div className="grid grid-cols-[1fr_90px] gap-2">
             <div><Label htmlFor="m-host">Server</Label><Input id="m-host" name="imapHost" required placeholder="imap.esempio.it" /></div>
@@ -77,7 +77,7 @@ export function WelcomeConnect({ error, googleReady, microsoftReady }: { error?:
       )}
 
       <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4 text-xs text-muted">
-        <span className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-primary" />Nexora legge soltanto: non invia, non cancella e non sposta le tue email.</span>
+        <span className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-primary" />Nexum legge soltanto: non invia, non cancella e non sposta le tue email.</span>
         <form action={skipEmailOnboardingAction}><button className="shrink-0 text-link underline">Lo farò dopo</button></form>
       </div>
     </div>
@@ -113,7 +113,7 @@ export function ConnectedSummary({ info }: { info: ConnectedInfo }) {
     <div data-testid="onboarding-done">
       <Alert kind="success">Email collegata correttamente!</Alert>
       <dl className="mt-4 divide-y divide-border rounded-lg border border-border text-sm">
-        {[["Indirizzo", info.address], ["Provider", info.providerLabel], ["Collegamento", statusLabel], ["Analisi AI", ai], ["Accesso", info.readOnly ? "Sola lettura: Nexora non può inviare, cancellare né modificare le tue email" : "Lettura e invio"]].map(([k, v]) => (
+        {[["Indirizzo", info.address], ["Provider", info.providerLabel], ["Collegamento", statusLabel], ["Analisi AI", ai], ["Accesso", info.readOnly ? "Sola lettura: Nexum non può inviare, cancellare né modificare le tue email" : "Lettura e invio"]].map(([k, v]) => (
           <div key={k} className="flex justify-between gap-3 px-3 py-2"><dt className="text-muted">{k}</dt><dd className="text-right font-medium text-head" data-testid={`done-${k}`}>{v}</dd></div>
         ))}
       </dl>

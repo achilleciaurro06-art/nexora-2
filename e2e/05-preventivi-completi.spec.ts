@@ -119,7 +119,7 @@ test("PDF con opzioni: logo/IBAN/marchio escludibili e modello essenziale", asyn
   await page.getByLabel("Modello").selectOption("minimal");
   await page.getByLabel("Colore principale").selectOption("green");
   await page.getByLabel("Mostra i dati di pagamento (IBAN)").uncheck();
-  await page.getByLabel(/Generato con NEXORA/).uncheck();
+  await page.getByLabel(/Generato con NEXUM/).uncheck();
   await page.getByRole("button", { name: "Salva", exact: true }).click();
   await expect(page.getByText("Impostazioni dei preventivi salvate")).toBeVisible();
   await page.reload();
@@ -133,7 +133,7 @@ test("PDF con opzioni: logo/IBAN/marchio escludibili e modello essenziale", asyn
   await page.getByLabel("Modello").selectOption("classic");
   await page.getByLabel("Colore principale").selectOption("indigo");
   await page.getByLabel("Mostra i dati di pagamento (IBAN)").check();
-  await page.getByLabel(/Generato con NEXORA/).check();
+  await page.getByLabel(/Generato con NEXUM/).check();
   await page.getByRole("button", { name: "Salva", exact: true }).click();
   await expect(page.getByText("Impostazioni dei preventivi salvate")).toBeVisible();
 });

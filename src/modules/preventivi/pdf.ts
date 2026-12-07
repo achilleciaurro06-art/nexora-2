@@ -69,7 +69,7 @@ export async function buildQuotePdf(data: QuotePdfData): Promise<Uint8Array> {
   const pdf = await PDFDocument.create();
   pdf.setTitle(`Preventivo ${data.quote.number}`);
   pdf.setAuthor(pdfSafe(data.organization.name));
-  pdf.setCreator("NEXORA");
+  pdf.setCreator("NEXUM");
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
 
@@ -213,7 +213,7 @@ export async function buildQuotePdf(data: QuotePdfData): Promise<Uint8Array> {
     const label = `Preventivo ${data.quote.number} · Pagina ${i + 1} di ${pages.length}`;
     p.drawText(pdfSafe(label), { x: margin, y: 28, size: 8, font, color: MUTED });
     if (opt.showBrand) {
-      const brand = "Generato con NEXORA";
+      const brand = "Generato con NEXUM";
       p.drawText(brand, { x: right - font.widthOfTextAtSize(brand, 8), y: 28, size: 8, font, color: MUTED });
     }
   });

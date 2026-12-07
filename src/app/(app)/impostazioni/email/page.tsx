@@ -16,7 +16,7 @@ export default async function EmailSettingsPage() {
   const e = parseOrgSettings(org?.settings).email;
   return (
     <Card>
-      <p className="mb-4 text-sm text-muted">Preferenze di invio per le email inviate da NEXORA (ad esempio i preventivi). {canEdit ? "" : "Solo titolare e amministratori possono modificarle."}</p>
+      <p className="mb-4 text-sm text-muted">Preferenze di invio per le email inviate da NEXUM (ad esempio i preventivi). {canEdit ? "" : "Solo titolare e amministratori possono modificarle."}</p>
       <ActionForm action={updateEmailSettingsAction} readOnly={!canEdit} successMessage="Preferenze email salvate">
         <div><Label htmlFor="sender_name">Nome del mittente</Label><Input id="sender_name" name="sender_name" defaultValue={e.sender_name} disabled={!canEdit} placeholder="Es. Azienda Prova — Ufficio commerciale" /></div>
         <div><Label htmlFor="reply_to">Indirizzo per le risposte</Label><Input id="reply_to" name="reply_to" type="email" defaultValue={e.reply_to || ((org?.email as string) ?? "")} disabled={!canEdit} /></div>

@@ -8,7 +8,7 @@ import { oauthConfigured } from "@/modules/email/providers/oauth";
 import { analysisProgress } from "@/modules/crm/status";
 import { ConnectedSummary, WelcomeConnect } from "@/modules/email/ui/onboarding";
 
-export const metadata = { title: "Benvenuto in Nexora" };
+export const metadata = { title: "Benvenuto in Nexum" };
 
 export default async function ConnectEmailPage({ searchParams }: { searchParams: Promise<{ ok?: string; errore?: string }> }) {
   const sp = await searchParams;

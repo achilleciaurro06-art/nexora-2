@@ -78,7 +78,7 @@ test("dashboard: sintesi con numeri reali, opportunità e criticità con motivaz
   // ogni insight spiega perché lo si vede e da quali dati nasce
   const why = opp.locator('[data-rule="quote_waiting"]').first().locator("summary");
   await why.click();
-  await expect(opp.locator('[data-rule="quote_waiting"]').first()).toContainText("regole di NEXORA sui dati registrati (non è una previsione)");
+  await expect(opp.locator('[data-rule="quote_waiting"]').first()).toContainText("regole di NEXUM sui dati registrati (non è una previsione)");
   await expect(page.getByTestId("ai-actions")).toContainText("Azioni consigliate");
   // database: stesso insieme di chiavi, nessun duplicato, tutti con motivazione e scadenza futura
   expect(sql(`select (count(*) = count(distinct dedupe_key))::text from public.ai_insights where organization_id = '${ORG()}'`)).toBe("true");
@@ -143,7 +143,7 @@ test("Copilot: domande su fatture, preventivi, attività con dati REALI, fonti, 
   await expect(msg).toContainText(`"incassato_nel_periodo_eur":${paid}`);
   await expect(msg).toContainText("FT-AI-1"); // la fattura non incassata inserita nel database
   await expect(msg).toContainText("fatture_non_incassate");
-  await expect(msg).toContainText("NEXORA non emette fatture elettroniche");
+  await expect(msg).toContainText("NEXUM non emette fatture elettroniche");
   await expect(page.getByTestId("sources").last()).toContainText("Preventivi e fatturato registrato");
   await ask("Quali preventivi sono ancora senza risposta?");
   await expect(page.getByTestId("assistant-message").last()).toContainText("Impianto fotovoltaico", { timeout: 30_000 });
@@ -196,7 +196,7 @@ test("Copilot contestuale: dal pannello su ogni pagina conosce cliente, preventi
   const m2 = page.getByTestId("copilot-dock").getByTestId("assistant-message").last();
   await expect(m2).toContainText("analyze_quote", { timeout: 30_000 });
   await expect(m2).toContainText("informazioni_mancanti");
-  await expect(m2).toContainText("Non disponibili: NEXORA non registra i costi"); // nessun margine inventato
+  await expect(m2).toContainText("Non disponibili: NEXUM non registra i costi"); // nessun margine inventato
   await expect(m2).toContainText("insufficient_data"); // storico insufficiente: nessuna valutazione di prezzo inventata
   // appuntamento: briefing
   await page.goto("/appuntamenti/e3000000-0000-4000-8000-000000000001");
@@ -516,8 +516,8 @@ test("dashboard: la chat del Copilot è in pagina (riquadro in alto), senza pann
   const box = page.getByTestId("dashboard-chat");
   await expect(box).toBeVisible();
   await expect(page.getByTestId("copilot-open")).toHaveCount(0); // niente doppione flottante
-  // la chat sta nel pannello «NEXORA Intelligence», nell'area centrale, sotto l'intestazione e gli indicatori
-  await expect(page.getByRole("complementary", { name: "NEXORA Intelligence" }).getByTestId("dashboard-chat")).toBeVisible();
+  // la chat sta nel pannello «NEXUM Intelligence», nell'area centrale, sotto l'intestazione e gli indicatori
+  await expect(page.getByRole("complementary", { name: "NEXUM Intelligence" }).getByTestId("dashboard-chat")).toBeVisible();
   expect((await page.getByTestId("dash-header").boundingBox())!.y).toBeLessThan((await box.boundingBox())!.y);
   await box.getByLabel("Domanda").fill("Cosa devo fare oggi?");
   await box.getByRole("button", { name: "Invia" }).click();

@@ -61,11 +61,11 @@ test("senza codice valido non si crea nessun account; password diverse rifiutate
   expect(res.ok).toBe(false);
 });
 
-test("registrazione con codice: ambiente aziendale creato e schermata «Benvenuto in Nexora» con tre opzioni", async ({ page }) => {
+test("registrazione con codice: ambiente aziendale creato e schermata «Benvenuto in Nexum» con tre opzioni", async ({ page }) => {
   await register(page, A, mkCode("A2", A.email));
   await expect(page).toHaveURL(/\/collega-email/);
-  await expect(page.getByRole("heading", { name: "Benvenuto in Nexora" })).toBeVisible();
-  await expect(page.getByText("Collega la tua email aziendale per permettere a Nexora di analizzare automaticamente le comunicazioni con i tuoi clienti.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Benvenuto in Nexum" })).toBeVisible();
+  await expect(page.getByText("Collega la tua email aziendale per permettere a Nexum di analizzare automaticamente le comunicazioni con i tuoi clienti.")).toBeVisible();
   for (const id of ["onb-google", "onb-microsoft", "onb-other"]) await expect(page.getByTestId(id)).toBeVisible();
   expect(sql(`select count(*) from public.memberships m join public.organizations o on o.id = m.organization_id where o.name = '${A.org}' and m.role = 'owner'`)).toBe("1");
   expect(sql(`select email_onboarding_pending from public.organizations where name = '${A.org}'`)).toBe("t");

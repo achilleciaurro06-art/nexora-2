@@ -59,7 +59,7 @@ export default async function EmailPage({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      {accounts.length === 0 && <div className="mb-4"><Alert kind="info">Nessuna casella collegata. <Link className="underline" href="/email/caselle">Collega una casella</Link> per inviare e ricevere email da NEXORA.</Alert></div>}
+      {accounts.length === 0 && <div className="mb-4"><Alert kind="info">Nessuna casella collegata. <Link className="underline" href="/email/caselle">Collega una casella</Link> per inviare e ricevere email da NEXUM.</Alert></div>}
       {accounts.some((a) => a.status === "needs_reauth") && <div className="mb-4"><Alert kind="warning">Una casella richiede di essere ricollegata. <Link className="underline" href="/email/caselle">Apri le caselle</Link></Alert></div>}
       <MobileCollapse><form className="mb-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-6" role="search" aria-label="Filtri email">
         <input type="hidden" name="cartella" value={folder} />

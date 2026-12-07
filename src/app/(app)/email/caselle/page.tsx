@@ -46,8 +46,8 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
       {canWrite && (
         <Card>
           <h2 className="mb-1 font-medium">Collega una casella</h2>
-          <p className="mb-4 text-sm text-muted">Gmail e Outlook si collegano con il login del provider (nessuna password salvata in NEXORA). Le altre caselle usano IMAP e SMTP: le password sono cifrate e non tornano mai al browser.</p>
-          <p className="mb-4 rounded-md border border-border bg-surface p-3 text-xs text-muted" data-testid="privacy-notice">Collegando la casella autorizzi NEXORA a leggere i messaggi per classificarli e aggiornare i clienti. NEXORA non cancella né sposta email e non ne invia ai clienti senza una tua azione esplicita. Assicurati di essere autorizzato a collegare questa casella e che mittenti e destinatari siano informati (informativa privacy).</p>
+          <p className="mb-4 text-sm text-muted">Gmail e Outlook si collegano con il login del provider (nessuna password salvata in NEXUM). Le altre caselle usano IMAP e SMTP: le password sono cifrate e non tornano mai al browser.</p>
+          <p className="mb-4 rounded-md border border-border bg-surface p-3 text-xs text-muted" data-testid="privacy-notice">Collegando la casella autorizzi NEXUM a leggere i messaggi per classificarli e aggiornare i clienti. NEXUM non cancella né sposta email e non ne invia ai clienti senza una tua azione esplicita. Assicurati di essere autorizzato a collegare questa casella e che mittenti e destinatari siano informati (informativa privacy).</p>
           <div className="mb-4 grid gap-3 sm:grid-cols-2">
             {([["gmail", g], ["outlook", o]] as const).map(([k, miss]) => (
               <div key={k} className="rounded-md border border-border p-3 text-sm">
@@ -65,7 +65,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
               <div><Label htmlFor="qpassword">Password della casella *</Label><Input id="qpassword" name="password" type="password" required autoComplete="new-password" /></div>
               <div><Label htmlFor="qname">Nome visualizzato (facoltativo)</Label><Input id="qname" name="displayName" maxLength={120} placeholder="Es. Ufficio vendite" /></div>
             </ActionForm>
-            <p className="mt-2 text-xs text-muted">NEXORA riconosce da sola il server di posta e verifica la connessione prima di salvare. La password è cifrata e non torna mai al browser.</p>
+            <p className="mt-2 text-xs text-muted">NEXUM riconosce da sola il server di posta e verifica la connessione prima di salvare. La password è cifrata e non torna mai al browser.</p>
           </div>
           <details className="rounded-md border border-border p-3" open={!!sp.errore && accounts.length === 0}>
             <summary className="cursor-pointer text-sm font-medium">Altra casella (IMAP/SMTP): impostazioni manuali</summary>

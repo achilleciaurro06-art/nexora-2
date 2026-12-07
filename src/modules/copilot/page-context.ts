@@ -28,7 +28,7 @@ export function parsePageContext(pathname: unknown): PageContext {
 
 export const PAGE_LABEL: Record<PageKind, string> = {
   dashboard: "la dashboard", clienti: "l'elenco clienti", cliente: "la scheda di un cliente", preventivi: "l'elenco preventivi", preventivo: "un preventivo", email: "la posta", thread: "una conversazione email",
-  attivita: "le attività", appuntamenti: "gli appuntamenti", appuntamento: "un appuntamento", followup: "i follow-up", promemoria: "i promemoria", catalogo: "il catalogo", copilot: "il Copilot", generic: "NEXORA",
+  attivita: "le attività", appuntamenti: "gli appuntamenti", appuntamento: "un appuntamento", followup: "i follow-up", promemoria: "i promemoria", catalogo: "il catalogo", copilot: "il Copilot", generic: "NEXUM",
 };
 
 /** Domande iniziali suggerite, adatte alla pagina in cui ci si trova. */

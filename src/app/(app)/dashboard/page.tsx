@@ -269,7 +269,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         ))}
       </div>
 
-      {/* area centrale: performance commerciale + NEXORA Intelligence */}
+      {/* area centrale: performance commerciale + NEXUM Intelligence */}
       <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <section aria-label="Andamento nel periodo" className="space-y-4">
           <Card className="p-6">
@@ -283,9 +283,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </div>
           <Card><TrendChart rows={acquired} mode="count" caption="Nuovi clienti per mese" /></Card>
         </section>
-        <aside aria-label="NEXORA Intelligence" className="space-y-4">
+        <aside aria-label="NEXUM Intelligence" className="space-y-4">
           {can(ctx.org.role, "ai:use") ? <DashboardChat canConfirm={canWriteData} /> : (
-            <Card><h2 className="font-semibold">NEXORA Intelligence</h2><p className="mt-1 text-sm text-muted">Il tuo ruolo non prevede l&apos;uso del Copilot: le segnalazioni qui sotto restano consultabili.</p></Card>
+            <Card><h2 className="font-semibold">NEXUM Intelligence</h2><p className="mt-1 text-sm text-muted">Il tuo ruolo non prevede l&apos;uso del Copilot: le segnalazioni qui sotto restano consultabili.</p></Card>
           )}
         </aside>
       </div>

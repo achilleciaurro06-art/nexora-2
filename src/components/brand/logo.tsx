@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { SYMBOL_PATH, SYMBOL_VIEWBOX } from "./symbol-path";
 
 /**
- * Identità NEXORA (approvata): un unico nastro continuo, triangolare e arrotondato, in argento satinato con riflessi bianchi
+ * Identità NEXUM (approvata): un unico nastro continuo, triangolare e arrotondato, in argento satinato con riflessi bianchi
  * e faccia interna blu elettrico. I master PNG trasparenti stanno in `brand/`; per il web si usano le versioni WebP in
  * `public/brand/` (640 px per le dimensioni grandi, 192 px per le piccole). La sagoma vettoriale serve alle versioni
  * monocromatiche e alla favicon.
@@ -51,10 +51,10 @@ export function LogoMark({ size = 28, variant = "auto", surface = "dark", sheen 
   );
 }
 
-/** Wordmark NEXORA: maiuscolo geometrico a tratto, con i dettagli su N, X e A. Altezza del riquadro in px. */
+/** Wordmark NEXUM: maiuscolo geometrico a tratto (N, E, X, U, M). Altezza del riquadro in px. */
 export function Wordmark({ height = 22, className }: { height?: number; className?: string }) {
   return (
-    <svg viewBox="-6 -10 596 120" height={height} width={Math.round((height * 596) / 120)} fill="none" stroke="currentColor" strokeWidth={height < 26 ? 9.5 : 8} strokeMiterlimit={10} aria-hidden className={cn("shrink-0", className)}>
+    <svg viewBox="-6 -10 512 120" height={height} width={Math.round((height * 512) / 120)} fill="none" stroke="currentColor" strokeWidth={height < 26 ? 9.5 : 8} strokeMiterlimit={10} aria-hidden className={cn("shrink-0", className)}>
       <defs>
         <clipPath id="nxwm-n"><path d="M-2 0H62L76 9V100H-2Z" /></clipPath>
         <clipPath id="nxwm-b"><rect x="-6" y="0" width="200" height="100" /></clipPath>
@@ -62,9 +62,8 @@ export function Wordmark({ height = 22, className }: { height?: number; classNam
       <g clipPath="url(#nxwm-n)"><path d="M4 -2V102M4 -5L70 105M70 102V-2" /></g>
       <g transform="translate(100 0)" clipPath="url(#nxwm-b)"><path d="M4 -2V102M0 4H54M0 50H44M0 96H54" /></g>
       <g transform="translate(182 0)" clipPath="url(#nxwm-b)"><path d="M0 -4L76 104" /><path d="M76 -4L47.1 37" /><path d="M28.9 63L0 104" /></g>
-      <g transform="translate(284 0)"><circle cx="50" cy="50" r="46" /></g>
-      <g transform="translate(410 0)" clipPath="url(#nxwm-b)"><path d="M4 -2V102M0 4H36A22.5 22.5 0 0 1 36 49H4M30 49L60 104" /></g>
-      <g transform="translate(500 0)" clipPath="url(#nxwm-b)"><path d="M0 104L41 -5L82 104" /><path d="M18 70H54" /></g>
+      <g transform="translate(284 0)" clipPath="url(#nxwm-b)"><path d="M4 -2V56A40 40 0 0 0 84 56V-2" /></g>
+      <g transform="translate(404 0)" clipPath="url(#nxwm-b)"><path d="M4 104V-4L50 68L96 -4V104" /></g>
     </svg>
   );
 }
@@ -77,7 +76,7 @@ export function Logo({ size = 30, tone = "light", className, collapsed = false, 
       {!collapsed && (
         <>
           <Wordmark height={Math.round(size * 0.74)} className={tone === "light" ? "text-white" : "text-foreground"} />
-          <span className="sr-only">NEXORA</span>
+          <span className="sr-only">NEXUM</span>
         </>
       )}
     </span>
