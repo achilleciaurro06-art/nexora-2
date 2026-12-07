@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { listBoard, listReviews, type BoardRow } from "@/modules/crm/queries";
 import { followUpDays } from "@/modules/crm/pipeline";
 import { calendarDaysBetween, delayDays } from "@/modules/crm/engine";
-import { PRIORITIES, PRIORITY_LABEL, STATUSES, STATUS_LABEL, type CrmPriority, type CrmStatus } from "@/modules/crm/types";
+import { NON_CUSTOMER, PRIORITIES, PRIORITY_LABEL, STATUSES, STATUS_LABEL, type CrmCategory, type CrmPriority, type CrmStatus } from "@/modules/crm/types";
 import { refreshCrmAction, resolveReviewAction, setFollowUpDaysAction } from "@/modules/crm/actions";
 import { StatusSelect } from "@/modules/crm/ui/status-select";
 import { AutoRefresh } from "@/modules/crm/ui/auto-refresh";
@@ -69,10 +69,15 @@ export default async function ControlloClientiPage({ searchParams }: { searchPar
   const priority = PRIORITIES.find((p) => p === sp.priorita);
   const f = { q: (sp.q ?? "").slice(0, 80), status, priority, from: isoDay(sp.da), to: isoDay(sp.a) };
   const [rows, reviews, days] = await Promise.all([listBoard(db, orgId, f), listReviews(db, orgId), followUpDays(orgId)]);
-  const [{ data: accs }, { data: lastMsg }] = await Promise.all([
+  const [{ data: accs }, { data: lastMsg }, { count: totalMsgs }, { data: cats }] = await Promise.all([
     db.from("email_accounts").select("last_sync_at, status").eq("organization_id", orgId).is("disconnected_at", null),
     db.from("email_messages").select("message_at").eq("organization_id", orgId).eq("direction", "inbound").order("message_at", { ascending: false }).limit(1),
+    db.from("email_messages").select("id", { count: "exact", head: true }).eq("organization_id", orgId),
+    db.from("crm_message_analysis").select("category").eq("organization_id", orgId).limit(2000),
   ]);
+  const analyzed = (cats ?? []).length;
+  const ignored = (cats ?? []).filter((c) => NON_CUSTOMER.has(c.category as CrmCategory)).length;
+  const connected = (accs ?? []).length > 0;
   const lastSync = (accs ?? []).map((a) => a.last_sync_at as string | null).filter(Boolean).sort().pop() ?? null;
   const lastMail = (lastMsg?.[0]?.message_at as string | undefined) ?? null;
   const stale = (accs ?? []).length > 0 && isStale(lastSync);
@@ -125,7 +130,12 @@ export default async function ControlloClientiPage({ searchParams }: { searchPar
       )}
 
       {rows.length === 0 && !f.q && !status && !priority && !f.from && !f.to ? (
-        <EmptyState icon={<Mail className="size-6" />} title="Ancora nessuna scheda" description="Collega una casella e premi «Aggiorna dalla posta»: i clienti che scrivono compariranno qui da soli, organizzati per cosa serve fare." action={<Link href="/email/caselle" className={buttonVariants()}>Collega la posta</Link>} />
+        connected ? (
+          <EmptyState icon={<Mail className="size-6" />} title="Nessun cliente da mostrare, per ora"
+            description={`La casella è collegata. Email importate: ${totalMsgs ?? 0} · analizzate: ${analyzed}${analyzed < (totalMsgs ?? 0) ? " (le altre vengono analizzate a gruppi di 15: premi «Aggiorna dalla posta» per continuare)" : ""} · ignorate perché newsletter, pubblicità, spam, automatiche o fornitori: ${ignored}. Le email di clienti e richieste compariranno qui da sole.`} />
+        ) : (
+          <EmptyState icon={<Mail className="size-6" />} title="Ancora nessuna scheda" description="Collega una casella e premi «Aggiorna dalla posta»: i clienti che scrivono compariranno qui da soli, organizzati per cosa serve fare." action={<Link href="/email/caselle" className={buttonVariants()}>Collega la posta</Link>} />
+        )
       ) : rows.length === 0 ? (
         <Alert kind="info">Nessun cliente corrisponde ai filtri.</Alert>
       ) : list ? (
