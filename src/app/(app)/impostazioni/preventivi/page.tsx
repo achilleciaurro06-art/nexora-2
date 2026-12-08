@@ -1,4 +1,5 @@
 import { requireContext } from "@/server/auth/session";
+import { Hint } from "@/components/ui/hint";
 import { createClient } from "@/server/supabase/server";
 import { can } from "@/server/auth/permissions";
 import { setNextQuoteNumberAction, updateQuoteNumberingAction, updateQuoteSettingsAction } from "@/modules/impostazioni/actions";
@@ -19,7 +20,7 @@ export default async function QuoteSettingsPage() {
   return (
     <div className="space-y-4">
     <Card>
-      <p className="mb-4 text-sm text-muted">{canEdit ? "Valori predefiniti per i nuovi preventivi. Si possono sempre cambiare caso per caso." : "Solo titolare e amministratori possono modificare queste impostazioni."}</p>
+      <Hint>{canEdit ? "Valori predefiniti per i nuovi preventivi. Si possono sempre cambiare caso per caso." : "Solo titolare e amministratori possono modificare queste impostazioni."}</Hint>
       <ActionForm action={updateQuoteSettingsAction} readOnly={!canEdit} successMessage="Impostazioni dei preventivi salvate">
         <div><Label htmlFor="default_vat_rate">Aliquota IVA predefinita (%)</Label><Input id="default_vat_rate" name="default_vat_rate" type="number" step="0.01" min={0} max={100} defaultValue={s.default_vat_rate} disabled={!canEdit} required /></div>
         <div><Label htmlFor="default_validity_days">Validità predefinita (giorni)</Label><Input id="default_validity_days" name="default_validity_days" type="number" min={0} max={365} defaultValue={s.default_validity_days} disabled={!canEdit} required />
@@ -45,7 +46,7 @@ export default async function QuoteSettingsPage() {
     </Card>
     <Card>
       <h2 className="mb-1 font-medium">Numerazione dei preventivi</h2>
-      <p className="mb-4 text-sm text-muted">Vale per i preventivi creati da ora in poi: quelli già emessi mantengono il loro numero. Esempio attuale: <strong data-testid="numbering-example">{example}</strong></p>
+      <Hint>Vale per i preventivi creati da ora in poi: quelli già emessi mantengono il loro numero. Esempio attuale: <strong data-testid="numbering-example">{example}</strong></Hint>
       <ActionForm action={updateQuoteNumberingAction} readOnly={!canEdit} submitLabel="Salva numerazione" successMessage="Numerazione salvata">
         <div><Label htmlFor="prefix">Prefisso</Label><Input id="prefix" name="prefix" maxLength={10} defaultValue={num.prefix} disabled={!canEdit} placeholder="Es. PRV-" /></div>
         <div><Label htmlFor="digits">Cifre del progressivo</Label><Input id="digits" name="digits" type="number" min={3} max={8} defaultValue={num.digits} disabled={!canEdit} required /></div>

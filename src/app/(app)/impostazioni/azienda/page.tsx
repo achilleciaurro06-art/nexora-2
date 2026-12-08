@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- anteprima di un URL firmato temporaneo */
 import { requireContext } from "@/server/auth/session";
+import { Hint } from "@/components/ui/hint";
 import { createClient } from "@/server/supabase/server";
 import { can } from "@/server/auth/permissions";
 import { removeLogoAction, updateCompanyAction } from "@/modules/impostazioni/actions";
@@ -25,7 +26,7 @@ export default async function CompanySettingsPage() {
   return (
     <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
       <Card>
-        <p className="mb-4 text-sm text-muted">{canEdit ? "Questi dati compaiono automaticamente nei PDF dei preventivi." : "Solo titolare e amministratori possono modificare questi dati."}</p>
+        <Hint>{canEdit ? "Questi dati compaiono automaticamente nei PDF dei preventivi." : "Solo titolare e amministratori possono modificare questi dati."}</Hint>
         <ActionForm action={updateCompanyAction} readOnly={!canEdit} successMessage="Dati aziendali salvati">
           {field("name", "Ragione sociale *", { required: true }, true)}
           {field("vat_number", "Partita IVA")}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Hint } from "@/components/ui/hint";
 import { requireContext } from "@/server/auth/session";
 import { createClient } from "@/server/supabase/server";
 import { can } from "@/server/auth/permissions";
@@ -36,7 +37,7 @@ export default async function AiSettingsPage() {
       </Card>
       <Card>
         <h2 className="mb-1 font-medium">Preferenze del Copilot</h2>
-        <p className="mb-4 text-sm text-muted">Il contesto che scrivi qui viene fornito al Copilot a ogni richiesta (consuma token: sii sintetico). Non inserire dati riservati o password.</p>
+        <Hint>Il contesto che scrivi qui viene fornito al Copilot a ogni richiesta (consuma token: sii sintetico). Non inserire dati riservati o password.</Hint>
         <ActionForm action={updateAiSettingsAction} readOnly={!canEdit} successMessage="Preferenze AI salvate">
           <div className="sm:col-span-2">
             <Label htmlFor="tone">Stile delle risposte</Label>

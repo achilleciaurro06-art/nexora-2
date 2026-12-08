@@ -1,4 +1,5 @@
 import { requireContext } from "@/server/auth/session";
+import { Hint } from "@/components/ui/hint";
 import { createClient } from "@/server/supabase/server";
 import { updateNotificationPrefsAction } from "@/modules/impostazioni/actions";
 import { ActionForm } from "@/modules/impostazioni/ui/forms";
@@ -14,7 +15,7 @@ export default async function NotificationSettingsPage() {
   const n = parseUserPrefs(data?.preferences).notifications;
   return (
     <Card>
-      <p className="mb-4 text-sm text-muted">Scegli quali avvisi ricevere nell&apos;app. Sono preferenze personali: non cambiano quelle dei colleghi.</p>
+      <Hint>Scegli quali avvisi ricevere nell&apos;app. Sono preferenze personali: non cambiano quelle dei colleghi.</Hint>
       <ActionForm action={updateNotificationPrefsAction} successMessage="Preferenze di notifica salvate">
         <fieldset className="space-y-2 sm:col-span-2">
           <legend className="mb-1 text-sm font-medium">Tipi di avviso</legend>

@@ -1,4 +1,5 @@
 import { requireContext } from "@/server/auth/session";
+import { Hint } from "@/components/ui/hint";
 import { createClient } from "@/server/supabase/server";
 import { can } from "@/server/auth/permissions";
 import { applyPresetAction, createFieldAction, createTaskTypeAction, toggleFieldAction, toggleTaskTypeAction, updateSectorAction } from "@/modules/settore/actions";
@@ -24,7 +25,7 @@ export default async function SectorSettingsPage() {
     <div className="space-y-4">
       <Card>
         <h2 className="mb-1 font-medium">Settore e terminologia</h2>
-        <p className="mb-4 text-sm text-muted">{canEdit ? "Adatta NEXUM al tuo mestiere: il settore orienta anche i suggerimenti del Copilot, i nomi cambiano nei menu e negli elenchi." : "Solo titolare e amministratori possono modificare queste impostazioni."}</p>
+        <Hint>{canEdit ? "Adatta NEXUM al tuo mestiere: il settore orienta anche i suggerimenti del Copilot, i nomi cambiano nei menu e negli elenchi." : "Solo titolare e amministratori possono modificare queste impostazioni."}</Hint>
         <ActionForm action={updateSectorAction} readOnly={!canEdit} successMessage="Settore e terminologia salvati">
           <div className="sm:col-span-2">
             <Label htmlFor="sector">Settore</Label>
@@ -48,7 +49,7 @@ export default async function SectorSettingsPage() {
 
       <Card>
         <h2 className="mb-1 font-medium">Campi personalizzati</h2>
-        <p className="mb-4 text-sm text-muted">Dati in più su clienti e preventivi, specifici del tuo settore. Un campo disattivato sparisce dai moduli ma i valori già inseriti restano salvati.</p>
+        <Hint>Dati in più su clienti e preventivi, specifici del tuo settore. Un campo disattivato sparisce dai moduli ma i valori già inseriti restano salvati.</Hint>
         {(["customer", "quote"] as const).map((entity) => {
           const rows = defs.filter((d) => d.entity === entity);
           return (
@@ -83,7 +84,7 @@ export default async function SectorSettingsPage() {
 
       <Card>
         <h2 className="mb-1 font-medium">Tipologie di attività</h2>
-        <p className="mb-4 text-sm text-muted">Le tipologie classificano le attività (telefonata, invio materiale…). Puoi aggiungerne di tue; quelle di base non si eliminano ma si possono disattivare.</p>
+        <Hint>Le tipologie classificano le attività (telefonata, invio materiale…). Puoi aggiungerne di tue; quelle di base non si eliminano ma si possono disattivare.</Hint>
         <ul className="mb-4 divide-y divide-border text-sm" data-testid="task-types">
           {taskTypes.map((t) => (
             <li key={t.id} className="flex items-center justify-between gap-2 py-1.5">
