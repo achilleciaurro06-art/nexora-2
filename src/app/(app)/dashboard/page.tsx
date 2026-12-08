@@ -179,7 +179,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <PanelHead title="Pipeline dei preventivi" href="/preventivi" link="Apri i preventivi" />
           <div className="grid grid-cols-2 gap-px bg-line lg:grid-cols-5">
             {statuses.map((st) => (
-              <Link key={st} href={`/preventivi?status=${st}`} className="nx-t block bg-card px-5 py-4 hover:bg-subtle max-lg:last:col-span-2">
+              <Link key={st} href={`/preventivi?status=${st}`} className="nx-t block bg-background px-5 py-4 hover:bg-white/[0.03] max-lg:last:col-span-2">
                 <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{QUOTE_STATUS_LABEL[st]}</p>
                 <p className="nx-kpi mt-2 text-[1.375rem]">{count(st)}</p>
                 <p className="mt-1.5 text-xs text-muted">{formatEur(sum(st))}</p>
@@ -201,13 +201,13 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             <Stat href="/appuntamenti?vista=elenco" label="Appuntamenti (7 giorni)" value={nextApps.length} testid="dash-appointments" sub={nextApps[0] ? `Prossimo: ${fmtDay(nextApps[0].when_date!)} ${fmtTime(nextApps[0].when_at!)}` : "nessuno in programma"} valueClass="text-link" />
           </div>
           <div className="grid gap-px border-t border-line bg-line lg:grid-cols-2">
-            <div className="bg-card p-5">
+            <div className="bg-background p-5">
               <h3 className="mb-2 text-sm font-semibold">Prossimi appuntamenti</h3>
               {nextApps.length === 0 ? <p className="text-sm text-muted">Nessun appuntamento nei prossimi 7 giorni.</p> : (
                 <ul className="text-sm">{nextApps.map((a) => <li key={a.id} className="flex justify-between gap-3 border-t border-line py-2 first:border-t-0"><Link className="truncate text-link hover:underline" href={a.href}>{a.title}</Link><span className="shrink-0 text-xs font-semibold tabular-nums text-muted">{fmtDay(a.when_date!)} {fmtTime(a.when_at!)}</span></li>)}</ul>
               )}
             </div>
-            <div className="bg-card p-5" data-testid="workload">
+            <div className="bg-background p-5" data-testid="workload">
               <h3 className="mb-2 text-sm font-semibold">Carico di lavoro (elementi aperti per responsabile)</h3>
               {workloadRows.length === 0 ? <p className="text-sm text-muted">Nessun elemento aperto.</p> : (
                 <ul className="text-sm">{workloadRows.map((w) => <li key={w.name} className="flex justify-between gap-3 border-t border-line py-2 first:border-t-0"><span>{w.name}</span><span className="font-semibold tabular-nums text-muted">{w.n}</span></li>)}</ul>
@@ -224,7 +224,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         )}
       </aside>
       {companyProfile.status !== "confirmed" && can(ctx.org.role, "settings:manage") && (
-        <Link href="/benvenuto" data-testid="profile-cta" className="nx-t mb-8 flex items-center justify-between gap-4 rounded-lg bg-card px-5 py-4 shadow-card text-lg font-semibold hover:bg-subtle">
+        <Link href="/benvenuto" data-testid="profile-cta" className="nx-t -mx-5 mb-8 flex items-center justify-between gap-4 border-y border-line px-5 py-3.5 text-base hover:bg-white/[0.03]">
           <span>Racconta la tua azienda al Copilot: risponderà in modo più preciso</span><ChevronRight className="size-5 shrink-0" />
         </Link>
       )}
@@ -237,7 +237,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <section aria-label="Operatività" className="mb-8" data-testid="attention">
         <Panel>
           <div className="grid gap-px bg-line lg:grid-cols-3">
-            <div className="bg-card p-5">
+            <div className="bg-background p-5">
               <ColHead title="Preventivi" href="/preventivi" link="Tutti" />
               {(latestQuotes ?? []).length === 0 ? <p className="text-sm text-muted">Nessun preventivo ancora.</p> : (
                 <ul>
@@ -264,7 +264,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 </ul>
               )}
             </div>
-            <div className="bg-card p-5">
+            <div className="bg-background p-5">
               <ColHead title="Clienti recenti" href="/clienti" link="Tutti" />
               {(recentCustomers ?? []).length === 0 ? <p className="text-sm text-muted">Nessun cliente ancora.</p> : (
                 <ul>
@@ -288,7 +288,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 </ul>
               )}
             </div>
-            <div className="bg-card p-5">
+            <div className="bg-background p-5">
               <ColHead title="Da fare" href="/attivita" link="Tutte" />
               {tasks.length === 0 ? <p className="text-sm text-muted">Nessuna attività aperta.</p> : (
                 <ul className="text-sm">
@@ -329,17 +329,17 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             {secondary.map((k) => <Stat key={k.label} href={k.href} label={k.label} value={k.value} sub={k.sub} small />)}
           </div>
           <div className="grid gap-px border-t border-line bg-line lg:grid-cols-2">
-            <section aria-label="Andamento nel periodo" className="bg-card p-5">
+            <section aria-label="Andamento nel periodo" className="bg-background p-5">
               <h2 className="mb-4 text-lg font-semibold">Andamento commerciale</h2>
               <TrendChart rows={trend} mode="value" caption="Valore dei preventivi per mese" />
             </section>
-            <div className="bg-card p-5">
+            <div className="bg-background p-5">
               <h2 className="mb-4 text-lg font-semibold">Nuovi clienti</h2>
               <TrendChart rows={acquired} mode="count" caption="Nuovi clienti per mese" />
             </div>
           </div>
           <div className="border-t border-line bg-line">
-            <div className="bg-card p-5">
+            <div className="bg-background p-5">
               <h2 className="mb-3 text-lg font-semibold">Ultime operazioni</h2>
               {(events.data ?? []).length === 0 ? <p className="text-sm text-muted">Nessuna operazione registrata.</p> : (
                 <ul className="text-sm">
@@ -364,9 +364,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 }
 
 /** Riga di elenco: nessun riquadro, solo divisore sottile e un leggero evidenziatore al passaggio. */
-const ROW = "nx-t -mx-5 flex items-center justify-between gap-3 border-t border-line px-5 py-2.5 text-sm first:border-t-0 hover:bg-subtle";
+const ROW = "nx-t -mx-5 flex items-center justify-between gap-3 border-t border-line px-5 py-2.5 text-sm first:border-t-0 hover:bg-white/[0.03]";
 function Panel({ children }: { children: React.ReactNode }) {
-  return <Card className="overflow-hidden rounded-xl p-0">{children}</Card>;
+  return <Card className="-mx-5 overflow-hidden p-0">{children}</Card>;
 }
 function PanelHead({ title, href, link }: { title: string; href: string; link: string }) {
   return <div className="flex items-center justify-between border-b border-line px-5 py-3.5"><h2 className="text-lg font-semibold">{title}</h2><Link className="text-sm font-medium text-link hover:underline" href={href}>{link}</Link></div>;
@@ -390,5 +390,5 @@ function Stat({ href, label, value, sub, testid, valueClass, small }: { href?: s
       {sub && <p className="mt-1.5 text-xs text-muted">{sub}</p>}
     </>
   );
-  return href ? <Link href={href} className="nx-t block bg-card px-5 py-4 hover:bg-subtle">{body}</Link> : <div className="bg-card px-5 py-4">{body}</div>;
+  return href ? <Link href={href} className="nx-t block bg-background px-5 py-4 hover:bg-white/[0.03]">{body}</Link> : <div className="bg-background px-5 py-4">{body}</div>;
 }

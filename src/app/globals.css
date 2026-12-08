@@ -248,12 +248,12 @@ main :is(.rounded-lg, .rounded-xl) :is(.nx-surface-dark, .nx-surface-ai) :is(h2,
 /* gradient mesh dello sfondo (i due bagliori laterali cambiano leggermente da sezione a sezione) */
 .nx-dl .nx-ambient {
   background:
-    radial-gradient(720px 420px at 8% -4%, rgba(167, 139, 250, 0.10), transparent 64%),
-    radial-gradient(760px 440px at 96% 2%, var(--glow-a, rgba(117, 207, 255, 0.07)), transparent 64%),
-    radial-gradient(800px 520px at 0% 100%, var(--glow-b, rgba(167, 139, 250, 0.05)), transparent 66%);
+    radial-gradient(720px 420px at 8% -4%, rgba(167, 139, 250, 0.035), transparent 64%),
+    radial-gradient(760px 440px at 96% 2%, var(--glow-a, rgba(117, 207, 255, 0.025)), transparent 64%),
+    radial-gradient(800px 520px at 0% 100%, var(--glow-b, rgba(167, 139, 250, 0.02)), transparent 66%);
 }
 /* card chiara con bagliore colorato in un angolo (--glow = r,g,b) */
-.nx-card.nx-glow { background: radial-gradient(90% 120% at 100% 0%, rgba(var(--glow), 0.2), transparent 62%), var(--card); border-color: var(--edge); box-shadow: var(--shadow-card); }
+
 /* etichette (dt) delle card statistiche: maiuscoletto sobrio, come negli indicatori della dashboard */
 .nx-card[data-tone="plain"]:not([class*="nx-grad"]) > dt { font-size: 0.78rem; font-weight: 400; color: var(--muted); }
 
@@ -290,7 +290,9 @@ body { overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }      /* ne
 
 /* ============================================================ DARK FUTURISTIC + PIXEL GLOW
    Profondità a livelli: sfondo → card → elementi rialzati. Luce dall'alto (inset), ombre morbide, nessun bordo decorativo permanente. */
-.nx-card[data-tone="plain"] { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 55%); }
+/* card semplici: nessun riquadro, il contenuto sta direttamente sulla superficie. Restano riquadri solo vetro (AI, menu, modali) e le card con un bordo semantico */
+.nx-card[data-tone="plain"]:not(.nx-glass):not([class*="border-danger"]) { background: none; border-color: transparent; box-shadow: none; border-radius: 0; }
+.nx-card[data-tone="plain"]:not(.nx-glass):not(.p-0):not([class*="border-danger"]) { padding-inline: 0; }
 .nx-dl .nx-ambient { background-color: transparent; }
 /* texture a pixel (come nel pulsante Copilot): solo sul lato destro dell'elemento e mai sotto al testo */
 .nx-px { position: relative; isolation: isolate; }

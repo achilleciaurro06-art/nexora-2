@@ -72,12 +72,12 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
         actions={canWrite && !archived ? <Link href="/clienti/nuovo" className={buttonVariants()}><Plus className="size-4" />Nuovo {terms.customer_singular.toLowerCase()}</Link> : null} />
       {sp.eliminato && <div className="mb-4"><Alert kind="success">Cliente eliminato definitivamente.</Alert></div>}
 
-      <dl className="nx-card mb-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-edge bg-line shadow-card lg:grid-cols-4" aria-label="Indicatori dell'elenco">
-        {kpis.map((k) => <div key={k.label} className="bg-card px-5 py-3.5"><dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{k.label}</dt><dd className="nx-kpi mt-1.5 text-[1.25rem]">{k.value}</dd></div>)}
+      <dl className="-mx-5 mb-5 grid grid-cols-2 gap-px bg-line lg:grid-cols-4" aria-label="Indicatori dell'elenco">
+        {kpis.map((k) => <div key={k.label} className="bg-background px-5 py-3.5"><dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{k.label}</dt><dd className="nx-kpi mt-1.5 text-[1.25rem]">{k.value}</dd></div>)}
       </dl>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <nav className="flex gap-1 rounded-md border border-border bg-card p-1 shadow-card" aria-label="Elenco clienti">
+        <nav className="flex gap-1" aria-label="Elenco clienti">
           <Link href={base("")} aria-current={!archived ? "page" : undefined} className={cn("nx-t rounded-sm px-3 py-1.5 text-sm", !archived ? "bg-primary text-white" : "text-muted hover:text-foreground")}>Attivi</Link>
           <Link href={base("archiviati")} aria-current={archived ? "page" : undefined} className={cn("nx-t rounded-sm px-3 py-1.5 text-sm", archived ? "bg-primary text-white" : "text-muted hover:text-foreground")}>Archiviati ({archivedCount})</Link>
         </nav>

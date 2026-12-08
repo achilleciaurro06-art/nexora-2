@@ -31,7 +31,7 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
       <PageHeader title={terms.quote_plural}
         subtitle={`${quotes.length} risultati · totale ${formatEur(quotes.reduce((n, q) => n + Number(q.total_cents), 0))}`}
         actions={can(ctx.org.role, "data:write") ? <Link href="/preventivi/nuovo" className={buttonVariants()}><Plus className="size-4" />Nuovo {terms.quote_singular.toLowerCase()}</Link> : null} />
-      <nav className="mb-4 inline-flex flex-wrap gap-1 rounded-md border border-border bg-card p-1 shadow-card" aria-label="Filtro stato">
+      <nav className="mb-4 inline-flex flex-wrap gap-1 " aria-label="Filtro stato">
         {FILTERS.map((f) => (
           <Link key={f || "all"} href={f ? `/preventivi?status=${f}` : "/preventivi"} aria-current={(status ?? "") === f ? "page" : undefined}
             className={cn("nx-t rounded-sm px-3 py-1.5 text-sm", (status ?? "") === f ? "bg-primary text-white" : "text-muted hover:text-foreground")}>

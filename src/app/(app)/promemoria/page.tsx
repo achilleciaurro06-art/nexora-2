@@ -62,12 +62,12 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
       <AgendaNav active="promemoria" />
       <PageHeader title="Promemoria" description={`Il lavoro di oggi in un solo posto: attività, follow-up, appuntamenti e telefonate da fare. Prossimi = entro ${UPCOMING_DAYS} giorni.`}
         actions={can(ctx.org.role, "ai:use") ? <div className="flex flex-wrap gap-2"><AskCopilotButton question="Cosa devo fare oggi?" label="Cosa devo fare oggi?" /><AskCopilotButton question="Quali follow-up sono in ritardo e quali attività hanno priorità?" label="Priorità" /></div> : undefined} />
-      <dl className="nx-card grid gap-px overflow-hidden rounded-xl border border-edge bg-line text-sm shadow-card mb-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" data-testid="reminder-counters">
+      <dl className="-mx-5 grid gap-px bg-line text-sm mb-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" data-testid="reminder-counters">
         {([["Oggi", counts.today, "today"], ["In ritardo", counts.overdue, "overdue"], ["Prossimi", counts.upcoming, "upcoming"], ["Completati", counts.done, "done"]] as const).map(([k, n, key]) => (
-          <div key={k} className="bg-card px-4 py-3"><dt className="text-muted">{k}</dt><dd className={cn("nx-kpi mt-1.5 text-[1.25rem]", key === "overdue" && n > 0 && "text-danger")} data-testid={`count-${key}`}>{n}</dd></div>
+          <div key={k} className="bg-background px-5 py-3"><dt className="text-muted">{k}</dt><dd className={cn("nx-kpi mt-1.5 text-[1.25rem]", key === "overdue" && n > 0 && "text-danger")} data-testid={`count-${key}`}>{n}</dd></div>
         ))}
-        <div className="bg-card px-4 py-3"><dt className="text-muted">Richiedono azione</dt><dd className="nx-kpi mt-1.5 text-[1.25rem]" data-testid="count-action">{counts.needsAction}</dd><dd className="text-xs text-muted">{counts.urgent} urgenti</dd></div>
-        <div className="bg-card px-4 py-3"><dt className="text-muted">Telefonate da fare</dt><dd className="nx-kpi mt-1.5 text-[1.25rem]" data-testid="count-calls">{callsToMake}</dd><dd className="text-xs text-muted">{mine} aperte assegnate a te</dd></div>
+        <div className="bg-background px-5 py-3"><dt className="text-muted">Richiedono azione</dt><dd className="nx-kpi mt-1.5 text-[1.25rem]" data-testid="count-action">{counts.needsAction}</dd><dd className="text-xs text-muted">{counts.urgent} urgenti</dd></div>
+        <div className="bg-background px-5 py-3"><dt className="text-muted">Telefonate da fare</dt><dd className="nx-kpi mt-1.5 text-[1.25rem]" data-testid="count-calls">{callsToMake}</dd><dd className="text-xs text-muted">{mine} aperte assegnate a te</dd></div>
       </dl>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -104,7 +104,7 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
               const overdue = active.key === "overdue";
               return (
                 <li key={`${i.kind}-${i.id}`} data-testid="reminder-item" data-kind={i.kind} data-action={action || undefined}
-                  className={cn("flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card p-3", overdue ? "border-danger" : "border-border", urgent && "ring-1 ring-danger")}>
+                  className={cn("flex flex-wrap items-center justify-between gap-3 border-t border-line py-3", overdue && "border-l-2 border-l-danger pl-3", urgent && "font-medium")}>
                   <div className="min-w-0 space-y-0.5">
                     <p className="flex flex-wrap items-center gap-2">
                       <Badge>{i.kind === "task" && i.type_key === "call" ? "Telefonata" : AGENDA_KIND_LABEL[i.kind]}</Badge>

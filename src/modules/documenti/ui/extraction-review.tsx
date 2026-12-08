@@ -43,7 +43,7 @@ export function ExtractionReview(p: ReviewProps) {
       <input type="hidden" name="items" value={JSON.stringify(payload)} />
 
       {(p.warnings.length > 0 || p.duplicates.length > 0 || p.missing.length > 0 || p.aiNotes) && (
-        <div className="space-y-3 rounded-lg border border-border bg-card p-4 text-sm">
+        <div className="space-y-3 text-sm">
           {p.duplicates.length > 0 && (
             <div role="alert" className="rounded-md border border-warning/40 p-3">
               <p className="font-medium text-warning-ink">Possibili duplicati</p>

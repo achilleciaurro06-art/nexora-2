@@ -143,7 +143,7 @@ export function QuoteForm({ action, customers, initial, defaultVat = "22", catal
         ))}
       </ol>
 
-      <div data-step="0" hidden={step !== 0} className="rounded-lg border border-border bg-card p-5 shadow-card">
+      <div data-step="0" hidden={step !== 0} className="py-1">
         <div className="grid max-w-4xl gap-4 sm:grid-cols-2">
           <div>
             <Label htmlFor="customerId">Cliente *</Label>
@@ -161,7 +161,7 @@ export function QuoteForm({ action, customers, initial, defaultVat = "22", catal
         </div>
       </div>
 
-      <div data-step="1" hidden={step !== 1} className="space-y-4 rounded-lg border border-border bg-card p-5 shadow-card">
+      <div data-step="1" hidden={step !== 1} className="space-y-4 py-1">
         {catalog && (catalog.products.length > 0 || catalog.templates.length > 0) && (
           <div className="grid max-w-4xl gap-4 rounded-md border border-line bg-subtle p-3 sm:grid-cols-2" data-testid="catalog-tools">
             {catalog.templates.length > 0 && (
@@ -183,14 +183,14 @@ export function QuoteForm({ action, customers, initial, defaultVat = "22", catal
         <QuoteLinesEditor lines={lines} onChange={setLines} defaultVat={defaultVat} />
       </div>
 
-      <div data-step="2" hidden={step !== 2} className="rounded-lg border border-border bg-card p-5 shadow-card">
+      <div data-step="2" hidden={step !== 2} className="py-1">
         <div className="grid max-w-4xl gap-4 sm:grid-cols-2">
           <div><Label htmlFor="notes">Note</Label><Textarea id="notes" name="notes" value={notes} onChange={(e) => setNotes(e.target.value)} /></div>
           <div><Label htmlFor="terms">Condizioni</Label><Textarea id="terms" name="terms" value={terms} onChange={(e) => setTerms(e.target.value)} /></div>
         </div>
       </div>
 
-      <div data-step="3" hidden={step !== 3} className="space-y-4 rounded-lg border border-border bg-card p-5 shadow-card" data-testid="quote-summary">
+      <div data-step="3" hidden={step !== 3} className="space-y-4 py-1" data-testid="quote-summary">
         <h2 className="font-semibold">Riepilogo</h2>
         <dl className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
           <div className="flex justify-between gap-3"><dt className="text-muted">Cliente</dt><dd className="font-medium">{customerName ?? "—"}</dd></div>

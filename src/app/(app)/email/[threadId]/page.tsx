@@ -64,7 +64,7 @@ export default async function ThreadPage({ params, searchParams }: { params: Pro
             const from = m.from_name ? `${m.from_name} <${m.from_address}>` : (m.from_address as string);
             const files = attByMsg.get(m.id as string) ?? [];
             return (
-              <details key={m.id as string} open={i === messages.length - 1} className="rounded-lg border border-border bg-card" data-testid="message" data-direction={m.direction as string}>
+              <details key={m.id as string} open={i === messages.length - 1} className="border-t border-line" data-testid="message" data-direction={m.direction as string}>
                 <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-2 p-3 text-sm">
                   <span className="min-w-0 truncate"><strong>{m.direction === "inbound" ? from : `Tu (${m.from_address})`}</strong><span className="text-muted"> · {m.snippet as string}</span></span>
                   <span className="flex shrink-0 items-center gap-2 text-xs text-muted">
