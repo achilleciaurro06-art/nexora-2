@@ -26,8 +26,7 @@ export function PageHeader({ title, description, subtitle, actions }: { title: s
       <div className="flex min-w-0 items-center gap-3.5">
         <ModuleChip />
         <div className="min-w-0">
-          <h1 className="text-[1.75rem] font-semibold leading-tight text-foreground md:text-[2.25rem]">{title}{description ? <span title={description} aria-label={description} role="img" className="ml-2 inline-flex size-5 translate-y-[-0.25rem] cursor-help items-center justify-center rounded-full border border-input align-middle text-xs font-semibold text-muted">i</span> : null}</h1>
-          <span aria-hidden className="mt-1 block h-[3px] w-14 rounded-full bg-gradient-to-r from-primary via-blue to-cyan" />
+          <h1 className="text-[1.375rem] font-medium leading-tight text-foreground md:text-[1.5rem]">{title}{description ? <span title={description} aria-label={description} role="img" className="ml-2 inline-flex size-5 translate-y-[-0.25rem] cursor-help items-center justify-center rounded-full border border-input align-middle text-xs font-semibold text-muted">i</span> : null}</h1>
           {subtitle ? <p className="mt-1.5 max-w-3xl text-base text-muted">{subtitle}</p> : null}
         </div>
       </div>
@@ -40,7 +39,7 @@ export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTab
     <div className="overflow-x-auto rounded-lg border border-border bg-card shadow-card [.nx-card_&]:rounded-none [.nx-card_&]:border-0 [.nx-card_&]:bg-transparent [.nx-card_&]:shadow-none">
       <table
         className={cn(
-          "w-full text-left text-sm [&_td]:px-2.5 [&_td]:py-3 [&_th]:px-2.5 [&_th]:py-2.5 md:[&_td]:px-4 md:[&_th]:px-4 [&_th]:text-xs [&_th]:font-bold [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-white [&_thead]:bg-head [&_tbody_tr]:nx-t [&_tbody_tr:nth-child(even)]:bg-subtle/70 [&_tbody_tr:hover]:bg-[#e6e2fa] [&_tr]:border-b [&_tr]:border-line last:[&_tr]:border-0",
+          "w-full text-left text-sm [&_td]:px-2.5 [&_td]:py-3 [&_th]:px-2.5 [&_th]:py-2.5 md:[&_td]:px-4 md:[&_th]:px-4 [&_th]:text-xs [&_th]:font-medium [&_th]:text-muted [&_thead]:bg-head [&_tbody_tr]:nx-t [&_tbody_tr:nth-child(even)]:bg-subtle/70 [&_tbody_tr:hover]:bg-[#e6e2fa] [&_tr]:border-b [&_tr]:border-line last:[&_tr]:border-0",
           className,
         )}
         {...props}

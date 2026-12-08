@@ -89,10 +89,10 @@ export default async function CustomerPage({ params, searchParams }: { params: P
 
       {/* indicatori sempre visibili */}
       <dl className="nx-card grid gap-px overflow-hidden rounded-xl border border-edge bg-line text-sm shadow-card mb-6 grid-cols-2 lg:grid-cols-4" data-testid="customer-kpis">
-        <div className="bg-card px-4 py-3"><dt className="text-muted">Preventivi accettati</dt><dd className="nx-kpi mt-1 text-[1.5rem]" data-testid="kpi-accepted">{formatEur(s?.accepted_cents)}</dd><dd className="text-xs text-muted">{s?.accepted_count ?? 0} preventivi · non è fatturato</dd></div>
-        <div className="bg-card px-4 py-3"><dt className="text-muted">In trattativa (inviati)</dt><dd className="nx-kpi mt-1 text-[1.5rem]" data-testid="kpi-open">{formatEur(s?.open_cents)}</dd><dd className="text-xs text-muted">{s?.open_count ?? 0} aperti · {s?.draft_count ?? 0} bozze</dd></div>
-        <div className="bg-card px-4 py-3"><dt className="text-muted">Fatturato registrato</dt><dd className="nx-kpi mt-1 text-[1.5rem]" data-testid="kpi-invoiced">{formatEur(s?.invoiced_cents)}</dd><dd className="text-xs text-muted">incassato {formatEur(s?.collected_cents)}</dd></div>
-        <div className="bg-card px-4 py-3"><dt className="text-muted">Ultima attività</dt><dd className="nx-kpi mt-1 text-[1.5rem]">{dt(s?.last_activity_at)}</dd><dd className="text-xs text-muted">ultimo contatto {dt(s?.last_contact_at)}</dd></div>
+        <div className="bg-card px-4 py-3"><dt className="text-muted">Preventivi accettati</dt><dd className="nx-kpi mt-1 text-[1.125rem]" data-testid="kpi-accepted">{formatEur(s?.accepted_cents)}</dd><dd className="text-xs text-muted">{s?.accepted_count ?? 0} preventivi · non è fatturato</dd></div>
+        <div className="bg-card px-4 py-3"><dt className="text-muted">In trattativa (inviati)</dt><dd className="nx-kpi mt-1 text-[1.125rem]" data-testid="kpi-open">{formatEur(s?.open_cents)}</dd><dd className="text-xs text-muted">{s?.open_count ?? 0} aperti · {s?.draft_count ?? 0} bozze</dd></div>
+        <div className="bg-card px-4 py-3"><dt className="text-muted">Fatturato registrato</dt><dd className="nx-kpi mt-1 text-[1.125rem]" data-testid="kpi-invoiced">{formatEur(s?.invoiced_cents)}</dd><dd className="text-xs text-muted">incassato {formatEur(s?.collected_cents)}</dd></div>
+        <div className="bg-card px-4 py-3"><dt className="text-muted">Ultima attività</dt><dd className="nx-kpi mt-1 text-[1.125rem]">{dt(s?.last_activity_at)}</dd><dd className="text-xs text-muted">ultimo contatto {dt(s?.last_contact_at)}</dd></div>
       </dl>
 
       <nav aria-label="Sezioni della scheda cliente" className="mb-6 flex gap-1 overflow-x-auto border-b border-border pb-2">

@@ -29,7 +29,7 @@ export function DashboardChat({ canConfirm }: { canConfirm: boolean }) {
         <DigitalTexture intensity="medium" />
         <div className="relative z-10">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-sky"><Sparkles className="size-3.5" />NEXUM Intelligence</p>
-          <h2 className="mt-1 !text-[1.75rem] font-bold text-white">Cosa vuoi fare oggi?</h2>
+          <h2 className="mt-1 !text-xl font-medium text-white">Cosa vuoi fare oggi?</h2>
         </div>
       </div>
       <div className="p-4">

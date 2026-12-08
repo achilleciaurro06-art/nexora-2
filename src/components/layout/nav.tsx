@@ -87,7 +87,7 @@ export function Sidebar({ emailCrm = false, isPlatformAdmin, labels = {}, badges
       <div className="space-y-1 border-t border-white/[0.07] p-3 pt-[clamp(6px,1.4dvh,12px)]">
         {!collapsed && <p className="hidden px-3 pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-violet-soft/80 [@media(min-height:960px)]:block">Intelligenza</p>}
         <Link href={COPILOT.href} aria-current={on(path, COPILOT.href) ? "page" : undefined} title={collapsed ? "Copilot AI" : undefined}
-          className={cn("nx-t nx-ai-hover relative flex h-[clamp(36px,5.1dvh,46px)] items-center gap-3 rounded-md px-3 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(139,92,246,0.45),0_0_20px_rgba(56,189,248,0.28)] hover:shadow-[0_6px_22px_rgba(139,92,246,0.55),0_0_26px_rgba(56,189,248,0.5)]", collapsed && "justify-center px-0",
+          className={cn("nx-t nx-ai-hover relative flex h-[clamp(36px,5.1dvh,46px)] items-center gap-3 rounded-md px-3 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(0,0,0,0.4),0_0_12px_rgba(139,92,246,0.2)] hover:shadow-[0_3px_14px_rgba(0,0,0,0.45),0_0_16px_rgba(139,92,246,0.28)]", collapsed && "justify-center px-0",
             on(path, COPILOT.href) ? "nx-grad-fusion" : "bg-gradient-to-r from-[#7c3aed] via-[#6256ee] to-[#3b78ee]")}>
           {!collapsed && <PixelFade side="right" tone="cyan" size={5} className="right-1 opacity-60 [mask-image:linear-gradient(to_left,black,transparent)]" />}
           <Sparkles className="nx-spark relative size-[18px] shrink-0 text-white" />

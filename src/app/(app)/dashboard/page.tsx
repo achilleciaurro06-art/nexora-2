@@ -21,11 +21,9 @@ import { buildSummary } from "@/modules/insights/rules";
 import { ensureInsights, listInsights, markSeen } from "@/modules/insights/service";
 import { AiSection } from "@/modules/insights/ui/ai-section";
 import { DashboardChat } from "@/modules/copilot/ui/dashboard-chat";
-import { DigitalTexture } from "@/components/brand/digital-texture";
 import { Avatar } from "@/components/ui/avatar";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Bell, ChevronRight, Plus, Upload, Users } from "lucide-react";
-import { PixelFade } from "@/components/brand/pixel-fade";
 import { quoteStatusBar } from "@/components/ui/status-badge";
 
 export const metadata = { title: "Dashboard" };
@@ -148,13 +146,11 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   return (
     <>
       {/* intestazione scura compatta con trama digitale discreta */}
-      <header className="nx-surface-dark nx-grid-lines relative -mx-4 -mt-4 mb-6 overflow-hidden rounded-b-xl px-5 py-6 md:-mx-8 md:-mt-8 md:px-8" data-testid="dash-header">
-        <DigitalTexture intensity="low" />
-        <PixelFade side="right" tone="cyan" size={10} className="right-3 opacity-70 [mask-image:linear-gradient(to_left,black,transparent)] max-md:hidden" />
+      <header className="nx-surface-dark relative -mx-4 -mt-4 mb-6 overflow-hidden rounded-b-xl px-5 py-6 md:-mx-8 md:-mt-8 md:px-8" data-testid="dash-header">
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-sky/90">{ctx.org.name}</p>
-            <h1 className="mt-1 text-2xl font-semibold text-white md:text-[1.85rem]">{greeting}{firstName ? `, ${firstName}` : ""}</h1>
+            <h1 className="mt-1 text-xl font-medium text-white">{greeting}{firstName ? `, ${firstName}` : ""}</h1>
             <p className="mt-0.5 text-sm text-slate-300">Panoramica di {ctx.org.name}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -185,7 +181,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             {statuses.map((st) => (
               <Link key={st} href={`/preventivi?status=${st}`} className="nx-t block bg-card px-5 py-4 hover:bg-subtle max-lg:last:col-span-2">
                 <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{QUOTE_STATUS_LABEL[st]}</p>
-                <p className="nx-kpi mt-2 text-[2rem] sm:text-[2.6rem]">{count(st)}</p>
+                <p className="nx-kpi mt-2 text-[1.375rem]">{count(st)}</p>
                 <p className="mt-1.5 text-xs text-muted">{formatEur(sum(st))}</p>
                 <span className="mt-3 block h-1.5 bg-line"><span className={`nx-grow-x block h-1.5 ${quoteStatusBar(st)}`} style={{ width: `${(count(st) / maxCount) * 100}%` }} /></span>
               </Link>
@@ -319,7 +315,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </section>
 
       <details className="group mt-2" data-testid="dash-stats">
-        <summary className="mb-4 flex cursor-pointer list-none items-center gap-2 text-xl font-bold marker:hidden"><ChevronRight className="size-5 transition-transform group-open:rotate-90" />Andamento e statistiche</summary>
+        <summary className="mb-4 flex cursor-pointer list-none items-center gap-2 text-base font-medium marker:hidden"><ChevronRight className="size-5 transition-transform group-open:rotate-90" />Andamento e statistiche</summary>
         <Panel>
           {/* fascia principale: le quattro cifre chiave in linea */}
           <div className="grid grid-cols-2 gap-px bg-line xl:grid-cols-4">
@@ -390,7 +386,7 @@ function Stat({ href, label, value, sub, testid, valueClass, small }: { href?: s
   const body = (
     <>
       <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{label}</p>
-      <p data-testid={testid} className={`nx-kpi mt-2 ${small ? "text-[1.4rem]" : "text-[2rem] sm:text-[2.6rem]"} ${valueClass ?? ""}`}>{value}</p>
+      <p data-testid={testid} className={`nx-kpi mt-2 ${small ? "text-[1.0625rem]" : "text-[1.375rem]"} ${valueClass ?? ""}`}>{value}</p>
       {sub && <p className="mt-1.5 text-xs text-muted">{sub}</p>}
     </>
   );
