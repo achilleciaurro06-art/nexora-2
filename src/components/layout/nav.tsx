@@ -87,7 +87,7 @@ export function Sidebar({ emailCrm = false, isPlatformAdmin, labels = {}, badges
 
       <div className="space-y-1 border-t border-white/[0.07] p-3 pt-[clamp(6px,1.4dvh,12px)]">
         <Link href={COPILOT.href} aria-current={on(path, COPILOT.href) ? "page" : undefined} title={collapsed ? "Copilot AI" : undefined}
-          className={cn("nx-t nx-ai-hover relative flex h-[clamp(36px,5.1dvh,46px)] items-center gap-3 rounded-md px-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(125,211,252,0.4),0_6px_18px_rgba(139,92,246,0.45),0_0_20px_rgba(56,189,248,0.28)] hover:shadow-[0_0_0_1px_rgba(125,211,252,0.8),0_6px_22px_rgba(139,92,246,0.55),0_0_26px_rgba(56,189,248,0.5)]", collapsed && "justify-center px-0",
+          className={cn("nx-t nx-ai-hover relative flex h-[clamp(36px,5.1dvh,46px)] items-center gap-3 rounded-md px-3 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(139,92,246,0.45),0_0_20px_rgba(56,189,248,0.28)] hover:shadow-[0_6px_22px_rgba(139,92,246,0.55),0_0_26px_rgba(56,189,248,0.5)]", collapsed && "justify-center px-0",
             on(path, COPILOT.href) ? "nx-grad-fusion" : "bg-gradient-to-r from-ai-strong via-indigo to-ocean")}>
           {!collapsed && <PixelFade side="right" tone="cyan" size={5} className="right-1 opacity-60 [mask-image:linear-gradient(to_left,black,transparent)]" />}
           <Sparkles className="nx-spark relative size-[18px] shrink-0 text-white" />
@@ -146,7 +146,7 @@ export function BottomNav({ emailCrm = false, isPlatformAdmin, labels = {}, unre
                 const Icon = i.icon;
                 return (
                   <li key={i.href}>
-                    <Link href={i.href} className={cn("nx-t flex h-20 flex-col items-center justify-center gap-1.5 rounded-lg border border-white/10 text-xs", i.href === "/copilot" ? "bg-gradient-to-br from-ai-strong to-indigo-strong text-white" : "bg-white/[0.04] hover:bg-white/10", on(path, i.href) && "border-sky/60")}>
+                    <Link href={i.href} className={cn("nx-t flex h-20 flex-col items-center justify-center gap-1.5 rounded-lg text-xs", i.href === "/copilot" ? "bg-gradient-to-br from-ai-strong to-indigo-strong text-white" : "bg-white/[0.04] hover:bg-white/10", on(path, i.href) && "border-sky/60")}>
                       <Icon className={cn("size-5", moduleStyle(moduleOf(i.href)).onDark)} />{labels[i.href] ?? i.label}
                     </Link>
                   </li>

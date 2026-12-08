@@ -170,7 +170,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 <Link href="/preventivi/nuovo" className={buttonVariants({ size: "default", variant: "light" })}><Plus className="size-4" />Nuovo preventivo</Link>
               </>
             )}
-            <Link href="/notifiche" aria-label="Apri le notifiche" className="nx-t relative rounded-md border border-white/15 p-2.5 text-slate-200 hover:bg-white/10"><Bell className="size-[18px]" />{(unreadCount ?? 0) > 0 && <span className="absolute -right-1 -top-1 min-w-4 rounded-sm bg-sky px-1 text-center text-xs font-bold text-carbon">{unreadCount}</span>}</Link>
+            <Link href="/notifiche" aria-label="Apri le notifiche" className="nx-t relative rounded-md bg-white/10 p-2.5 text-slate-200 hover:bg-white/10"><Bell className="size-[18px]" />{(unreadCount ?? 0) > 0 && <span className="absolute -right-1 -top-1 min-w-4 rounded-sm bg-sky px-1 text-center text-xs font-bold text-carbon">{unreadCount}</span>}</Link>
             <Link href="/impostazioni/profilo" aria-label="Apri il profilo" className="nx-t rounded-full ring-2 ring-white/20 hover:ring-sky/70"><Avatar name={ctx.fullName ?? ctx.email} size={36} /></Link>
           </div>
         </div>

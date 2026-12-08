@@ -34,7 +34,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <Select name="organizationId" defaultValue={ctx.org.organizationId} aria-label="Organizzazione" className="h-9 border-white/15 bg-white/[0.06] text-xs text-white">
         {ctx.orgs.map((o) => <option key={o.organizationId} value={o.organizationId} className="text-foreground">{o.name}</option>)}
       </Select>
-      <button className="nx-t w-full rounded-md border border-white/15 py-1 text-xs text-slate-300 hover:bg-white/10">Cambia</button>
+      <button className="nx-t w-full rounded-md bg-white/10 py-1 text-xs text-slate-300 hover:bg-white/10">Cambia</button>
     </form>
   ) : <p className="truncate rounded-md bg-white/[0.05] px-3 py-2 text-xs text-slate-300">{ctx.org.name}</p>;
 
@@ -44,7 +44,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <Avatar name={ctx.fullName ?? ctx.email} url={avatarUrl} size={30} />
         <span className="min-w-0"><span className="block truncate text-xs font-medium text-white">{ctx.fullName ?? ctx.email}</span><span className="block truncate text-xs text-slate-400">{ctx.org.name}</span></span>
       </Link>
-      <button className="nx-t flex h-9 w-full items-center justify-center gap-2 rounded-md border border-white/15 text-xs text-slate-300 hover:bg-white/10 hover:text-white"><LogOut className="size-3.5" />Esci</button>
+      <button className="nx-t flex h-9 w-full items-center justify-center gap-2 rounded-md bg-white/10 text-xs text-slate-300 hover:bg-white/10 hover:text-white"><LogOut className="size-3.5" />Esci</button>
     </form>
   );
 

@@ -3,19 +3,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "nx-t inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:translate-y-px",
+  "nx-t inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 active:translate-y-px",
   {
     variants: {
       variant: {
         default: "nx-grad-brand text-primary-foreground shadow-[0_4px_14px_rgba(37,99,235,0.38)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_8px_22px_rgba(37,99,235,0.5)]",
-        outline: "border border-input bg-card text-foreground shadow-card hover:-translate-y-px hover:border-primary hover:bg-subtle hover:shadow-md",
+        outline: "bg-chip text-head shadow-[0_1px_3px_rgba(27,42,110,0.12)] hover:-translate-y-px hover:bg-[#e2defa] hover:shadow-[0_4px_12px_rgba(27,42,110,0.16)]",
         ghost: "text-foreground hover:bg-foreground/[0.06]",
         danger: "bg-danger text-white shadow-card hover:opacity-90",
         dark: "bg-carbon text-white hover:bg-carbon-2",
         /** assistente AI: accento blu elettrico, riconoscibile ma non invadente */
-        ai: "nx-ai-hover nx-grad-fusion relative border border-primary text-white shadow-[0_4px_14px_rgba(139,92,246,0.35)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_6px_16px_rgba(139,92,246,0.4)]",
+        ai: "nx-ai-hover nx-grad-fusion relative text-white shadow-[0_4px_14px_rgba(139,92,246,0.35)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_6px_16px_rgba(139,92,246,0.4)]",
         /** su fondi scuri: vetro con bordo luminoso */
-        glass: "border border-white/35 bg-white/[0.08] text-white backdrop-blur-sm hover:-translate-y-px hover:border-aqua/80 hover:bg-white/[0.16]",
+        glass: "bg-white/[0.14] text-white backdrop-blur-sm hover:-translate-y-px hover:bg-white/[0.24]",
         /** azione principale su fondi scuri: bianco pieno */
         light: "bg-white font-semibold text-primary shadow-[0_2px_10px_rgba(0,0,0,0.25)] hover:-translate-y-px hover:bg-[#eef2ff] hover:shadow-[0_6px_18px_rgba(56,189,248,0.4)]",
       },
