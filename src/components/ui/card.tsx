@@ -26,7 +26,7 @@ export function PageHeader({ title, description, subtitle, actions }: { title: s
       <div className="flex min-w-0 items-center gap-3.5">
         <ModuleChip />
         <div className="min-w-0">
-          <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight text-foreground md:text-[2.25rem]">{title}{description ? <span title={description} aria-label={description} role="img" className="ml-2 inline-flex size-5 translate-y-[-0.25rem] cursor-help items-center justify-center rounded-full border border-input align-middle text-xs font-semibold text-muted">i</span> : null}</h1>
+          <h1 className="text-[1.75rem] font-semibold leading-tight text-foreground md:text-[2.25rem]">{title}{description ? <span title={description} aria-label={description} role="img" className="ml-2 inline-flex size-5 translate-y-[-0.25rem] cursor-help items-center justify-center rounded-full border border-input align-middle text-xs font-semibold text-muted">i</span> : null}</h1>
           <span aria-hidden className="mt-1 block h-[3px] w-14 rounded-full bg-gradient-to-r from-primary via-blue to-cyan" />
           {subtitle ? <p className="mt-1.5 max-w-3xl text-base text-muted">{subtitle}</p> : null}
         </div>

@@ -228,12 +228,20 @@ main .nx-surface-dark h2:not(.sr-only)::before, main .nx-surface-ai h2:not(.sr-o
 }
 .nx-grid-lines::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.6; background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1.3px); background-size: 16px 16px;
   -webkit-mask-image: linear-gradient(to left, black, transparent 72%); mask-image: linear-gradient(to left, black, transparent 72%); }
-/* sidebar navy con bagliori agli angoli */
+/* sidebar: vetro fumé scuro sopra lo sfondo ambientale */
 .nx-dl > aside {
   background:
-    radial-gradient(120% 40% at 0% 0%, rgba(167, 139, 250, 0.14), transparent 62%),
-    radial-gradient(90% 30% at 100% 100%, rgba(117, 207, 255, 0.08), transparent 70%),
-    linear-gradient(180deg, #0b0c10, #090a0d);
+    radial-gradient(120% 40% at 0% 0%, rgba(167, 139, 250, 0.10), transparent 62%),
+    linear-gradient(180deg, rgba(14, 16, 21, 0.9), rgba(9, 10, 13, 0.94));
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nx-dl > aside {
+    background:
+      radial-gradient(120% 40% at 0% 0%, rgba(167, 139, 250, 0.10), transparent 62%),
+      linear-gradient(180deg, rgba(14, 16, 21, 0.62), rgba(9, 10, 13, 0.72));
+    -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  }
 }
 /* gradient mesh dello sfondo (i due bagliori laterali cambiano leggermente da sezione a sezione) */
 .nx-dl .nx-ambient {
@@ -294,3 +302,20 @@ body { overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }      /* ne
 .nx-btn-soft { background-image: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 60%); background-color: #252936;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 4px 12px rgba(0,0,0,0.45); }
 .nx-btn-soft:hover { background-color: #343a49; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 6px 18px rgba(0,0,0,0.5), 0 0 14px rgba(167,139,250,0.16); }
+
+/* ---------- vetro fumé: superfici sovrapposte (menu, pannelli flottanti, barre). Fallback opaco senza backdrop-filter o con trasparenza ridotta */
+.nx-glass { background: rgba(17, 19, 25, 0.94); border: 1px solid rgba(255, 255, 255, 0.07); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 60px -18px rgba(0, 0, 0, 0.85), 0 4px 14px rgba(0, 0, 0, 0.45); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nx-glass { background: linear-gradient(180deg, rgba(27, 30, 39, 0.62), rgba(14, 16, 21, 0.7)); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); }
+}
+@media (prefers-reduced-transparency: reduce) { .nx-glass, .nx-dl > aside { background: #111319 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
+/* pannello AI: vetro con un velo viola molto leggero */
+.nx-glass-ai { box-shadow: inset 0 1px 0 rgba(197, 165, 255, 0.12), 0 24px 60px -22px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(167, 139, 250, 0.16); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nx-glass-ai { background: linear-gradient(160deg, rgba(167, 139, 250, 0.10), rgba(17, 19, 25, 0.66) 46%); }
+}
+
+/* ---------- numeri: Geist Sans, cifre tabulari, tracking stretto sulle misure grandi */
+.nx-kpi { font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "ss01"; line-height: 1; }
+.tabular-nums, td.text-right, th.text-right, dd { font-variant-numeric: tabular-nums; }
+h1 { letter-spacing: -0.03em; }

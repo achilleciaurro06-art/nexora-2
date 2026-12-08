@@ -121,7 +121,7 @@ export function BottomNav({ emailCrm = false, isPlatformAdmin, labels = {}, unre
   const moreOn = more.some((m) => on(path, m.href)) && !agendaOn;
   return (
     <>
-      <nav aria-label="Navigazione mobile" className="no-print fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-white/10 bg-carbon pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav aria-label="Navigazione mobile" className="no-print fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 nx-glass border-x-0 border-b-0 pb-[env(safe-area-inset-bottom)] md:hidden">
         {primary.map((i) => {
           const active = i.label === "Agenda" ? agendaOn : on(path, i.href);
           const Icon = i.icon;
@@ -139,7 +139,7 @@ export function BottomNav({ emailCrm = false, isPlatformAdmin, labels = {}, unre
       {open && (
         <div className="no-print fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Altre sezioni">
           <button type="button" aria-label="Chiudi" className="absolute inset-0 bg-deep/60" onClick={() => setOpen(false)} />
-          <div className="nx-rise absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-xl bg-carbon p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-slate-200">
+          <div className="nx-rise absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto nx-glass rounded-t-xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-slate-200">
             <div className="mb-3 flex items-center justify-between"><Logo size={24} /><button type="button" onClick={() => setOpen(false)} aria-label="Chiudi" className="rounded-md p-2 hover:bg-white/10"><X className="size-5" /></button></div>
             <ul className="grid grid-cols-3 gap-2">
               {more.map((i) => {

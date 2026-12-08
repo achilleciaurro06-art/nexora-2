@@ -57,30 +57,30 @@ export function AiSection({ summary, insights, seenBefore, canWrite, canUseAi }:
   const colTitle = "mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-violet-soft";
   return (
     <section aria-label="Assistente AI" className="my-8" data-testid="ai-section">
-      <Card className="overflow-hidden rounded-xl border-primary/30 p-0">
+      <Card className="nx-glass nx-glass-ai overflow-hidden rounded-xl p-0">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-[linear-gradient(110deg,rgba(124,92,240,0.22),rgba(117,207,255,0.06)_60%,transparent)] px-5 py-3.5">
           <h2 className="text-lg font-semibold">Assistente AI</h2>
           <div className="flex items-center gap-2"><RefreshInsights />{canUseAi && <AskCopilotButton question="Come sta andando la mia attività?" label="Chiedi al Copilot" variant="default" />}</div>
         </div>
-        <div className="grid gap-px bg-line lg:grid-cols-3">
-          <div className="bg-card p-5" data-testid="ai-summary">
+        <div className="grid divide-line max-lg:divide-y lg:grid-cols-3 lg:divide-x">
+          <div className="p-5" data-testid="ai-summary">
             <h3 className={colTitle}>Sintesi dell&apos;attività</h3>
             {summary.lines.length === 0 ? <p className="text-sm text-muted">Non ci sono ancora dati sufficienti per una sintesi: appena registri preventivi, follow-up e fatturato compariranno qui.</p> : (
               <ul className="space-y-1.5 text-sm">{summary.lines.map((l, k) => <li key={k} className="flex gap-2"><span aria-hidden className={l.tone === "bad" ? "text-warning-ink" : l.tone === "good" ? "text-success-strong" : "text-muted"}>●</span><span>{l.href ? <Link href={l.href} className="hover:underline">{l.text}</Link> : l.text}</span></li>)}</ul>
             )}
             <p className="mt-3 text-xs text-muted">Numeri calcolati sui dati registrati in NEXUM. Il fatturato è quello registrato dall&apos;utente, non un dato fiscale.</p>
           </div>
-          <div className="bg-card p-5" data-testid="ai-opportunities">
+          <div className="p-5" data-testid="ai-opportunities">
             <h3 className={colTitle}>Opportunità</h3>
             {opps.length + analysis.length === 0 ? <p className="text-sm text-muted">Nessuna opportunità rilevata al momento.</p> : <List items={[...opps, ...analysis]} seenBefore={seenBefore} canWrite={canWrite} />}
           </div>
-          <div className="bg-card p-5" data-testid="ai-attention">
+          <div className="p-5" data-testid="ai-attention">
             <h3 className={colTitle}>Attenzione</h3>
             {attn.length === 0 ? <p className="text-sm text-muted">Nessuna criticità rilevata al momento.</p> : <List items={attn} seenBefore={seenBefore} canWrite={canWrite} />}
           </div>
         </div>
         {actions.length > 0 && (
-          <div className="border-t border-line bg-card px-5 py-4" data-testid="ai-actions">
+          <div className="border-t border-line px-5 py-4" data-testid="ai-actions">
             <h3 className={colTitle}>Azioni consigliate</h3>
             <ul className="flex flex-wrap gap-2 text-sm">{actions.map((i) => <li key={i.id}><Link href={i.action_href!} className="inline-flex rounded-full border border-border px-3 py-1 hover:bg-subtle">{i.action_label ?? "Apri"} — <span className="ml-1 text-muted">{i.title.length > 48 ? `${i.title.slice(0, 48)}…` : i.title}</span></Link></li>)}</ul>
           </div>

@@ -154,7 +154,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-sky/90">{ctx.org.name}</p>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-white md:text-[1.85rem]">{greeting}{firstName ? `, ${firstName}` : ""}</h1>
+            <h1 className="mt-1 text-2xl font-semibold text-white md:text-[1.85rem]">{greeting}{firstName ? `, ${firstName}` : ""}</h1>
             <p className="mt-0.5 text-sm text-slate-300">Panoramica di {ctx.org.name}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -185,7 +185,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             {statuses.map((st) => (
               <Link key={st} href={`/preventivi?status=${st}`} className="nx-t block bg-card px-5 py-4 hover:bg-subtle max-lg:last:col-span-2">
                 <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{QUOTE_STATUS_LABEL[st]}</p>
-                <p className="mt-1.5 text-[1.75rem] font-bold leading-none tabular-nums sm:text-[2.25rem]">{count(st)}</p>
+                <p className="nx-kpi mt-2 text-[2rem] sm:text-[2.6rem]">{count(st)}</p>
                 <p className="mt-1.5 text-xs text-muted">{formatEur(sum(st))}</p>
                 <span className="mt-3 block h-1.5 bg-line"><span className={`nx-grow-x block h-1.5 ${quoteStatusBar(st)}`} style={{ width: `${(count(st) / maxCount) * 100}%` }} /></span>
               </Link>
@@ -323,7 +323,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         <Panel>
           {/* fascia principale: le quattro cifre chiave in linea */}
           <div className="grid grid-cols-2 gap-px bg-line xl:grid-cols-4">
-            {kpis.map((k) => <Stat key={k.label} href={k.href} label={k.label} value={k.value} sub={k.sub} valueClass={`${k.tone} sm:!text-[2rem]`} />)}
+            {kpis.map((k) => <Stat key={k.label} href={k.href} label={k.label} value={k.value} sub={k.sub} valueClass={`${k.tone} `} />)}
           </div>
           {/* periodo selezionato */}
           <div className="grid grid-cols-2 gap-px border-t border-line bg-line lg:grid-cols-4">
@@ -352,7 +352,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                     return (
                       <li key={e.id as number} className="flex justify-between gap-3 border-t border-line py-2 first:border-t-0">
                         {href ? <Link className="truncate hover:underline" href={href}>{e.summary as string}</Link> : <span className="truncate">{e.summary as string}</span>}
-                        <span className="shrink-0 text-xs text-muted">{new Date(e.created_at as string).toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" })}</span>
+                        <span className="shrink-0 font-mono text-xs text-muted">{new Date(e.created_at as string).toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" })}</span>
                       </li>
                     );
                   })}
@@ -390,7 +390,7 @@ function Stat({ href, label, value, sub, testid, valueClass, small }: { href?: s
   const body = (
     <>
       <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{label}</p>
-      <p data-testid={testid} className={`mt-1.5 font-bold leading-none tabular-nums ${small ? "text-xl" : "text-[1.75rem] sm:text-[2.25rem]"} ${valueClass ?? ""}`}>{value}</p>
+      <p data-testid={testid} className={`nx-kpi mt-2 ${small ? "text-[1.4rem]" : "text-[2rem] sm:text-[2.6rem]"} ${valueClass ?? ""}`}>{value}</p>
       {sub && <p className="mt-1.5 text-xs text-muted">{sub}</p>}
     </>
   );

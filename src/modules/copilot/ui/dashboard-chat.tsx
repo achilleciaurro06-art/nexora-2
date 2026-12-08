@@ -24,7 +24,7 @@ export function DashboardChat({ canConfirm }: { canConfirm: boolean }) {
     return () => window.removeEventListener(COPILOT_EVENT, h);
   }, []);
   return (
-    <section ref={ref} aria-label="Chat con il Copilot" data-testid="dashboard-chat" className="overflow-hidden rounded-lg border border-border bg-card shadow-card">
+    <section ref={ref} aria-label="Chat con il Copilot" data-testid="dashboard-chat" className="nx-glass nx-glass-ai overflow-hidden rounded-lg">
       <div className="nx-surface-ai relative overflow-hidden px-6 py-6">
         <DigitalTexture intensity="medium" />
         <div className="relative z-10">

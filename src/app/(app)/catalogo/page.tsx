@@ -34,7 +34,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <dl className="nx-card grid gap-px overflow-hidden rounded-xl border border-edge bg-line text-sm shadow-card mb-5 grid-cols-2 lg:grid-cols-4" aria-label="Indicatori del catalogo">
-        {kpis.map((k) => <div key={k.label} className="bg-card px-4 py-3"><dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{k.label}</dt><dd className="mt-0.5 text-xl font-semibold">{k.value}</dd></div>)}
+        {kpis.map((k) => <div key={k.label} className="bg-card px-4 py-3"><dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{k.label}</dt><dd className="nx-kpi mt-1 text-[1.5rem]">{k.value}</dd></div>)}
       </dl>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <form className="flex flex-wrap gap-2" role="search">

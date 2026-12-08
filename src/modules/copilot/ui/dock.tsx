@@ -51,7 +51,7 @@ export function CopilotDock({ canUse, canConfirm }: { canUse: boolean; canConfir
         </button>
       )}
       {open && (
-        <section role="dialog" aria-label="Copilot AI" aria-modal="false" className="no-print fixed inset-x-2 bottom-2 z-50 flex max-h-[88dvh] flex-col rounded-xl border border-border bg-card p-3 shadow-2xl sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-[440px]" data-testid="copilot-dock">
+        <section role="dialog" aria-label="Copilot AI" aria-modal="false" className="no-print fixed inset-x-2 bottom-2 z-50 flex max-h-[88dvh] flex-col nx-glass rounded-xl p-3 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-[440px]" data-testid="copilot-dock">
           <div className="mb-2 flex items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 text-sm font-semibold"><Sparkles className="size-4 text-violet-soft" aria-hidden />Copilot AI</p>
             <div className="flex items-center gap-1">
