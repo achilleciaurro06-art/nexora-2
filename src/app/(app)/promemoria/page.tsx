@@ -62,12 +62,12 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
       <AgendaNav active="promemoria" />
       <PageHeader title="Promemoria" description={`Il lavoro di oggi in un solo posto: attività, follow-up, appuntamenti e telefonate da fare. Prossimi = entro ${UPCOMING_DAYS} giorni.`}
         actions={can(ctx.org.role, "ai:use") ? <div className="flex flex-wrap gap-2"><AskCopilotButton question="Cosa devo fare oggi?" label="Cosa devo fare oggi?" /><AskCopilotButton question="Quali follow-up sono in ritardo e quali attività hanno priorità?" label="Priorità" /></div> : undefined} />
-      <dl className="-mx-5 grid gap-px bg-line text-sm mb-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" data-testid="reminder-counters">
+      <dl className="nx-soft nx-cells grid text-sm mb-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" data-testid="reminder-counters">
         {([["Oggi", counts.today, "today"], ["In ritardo", counts.overdue, "overdue"], ["Prossimi", counts.upcoming, "upcoming"], ["Completati", counts.done, "done"]] as const).map(([k, n, key]) => (
-          <div key={k} className="bg-background px-5 py-3"><dt className="text-muted">{k}</dt><dd className={cn("nx-kpi mt-1.5 text-[1.25rem]", key === "overdue" && n > 0 && "text-danger")} data-testid={`count-${key}`}>{n}</dd></div>
+          <div key={k} className="px-5 py-3"><dt className="text-muted">{k}</dt><dd className={cn("nx-kpi mt-1.5 text-[1.25rem]", key === "overdue" && n > 0 && "text-danger")} data-testid={`count-${key}`}>{n}</dd></div>
         ))}
-        <div className="bg-background px-5 py-3"><dt className="text-muted">Richiedono azione</dt><dd className="nx-kpi mt-1.5 text-[1.25rem]" data-testid="count-action">{counts.needsAction}</dd><dd className="text-xs text-muted">{counts.urgent} urgenti</dd></div>
-        <div className="bg-background px-5 py-3"><dt className="text-muted">Telefonate da fare</dt><dd className="nx-kpi mt-1.5 text-[1.25rem]" data-testid="count-calls">{callsToMake}</dd><dd className="text-xs text-muted">{mine} aperte assegnate a te</dd></div>
+        <div className="px-5 py-3"><dt className="text-muted">Richiedono azione</dt><dd className="nx-kpi mt-1.5 text-[1.25rem]" data-testid="count-action">{counts.needsAction}</dd><dd className="text-xs text-muted">{counts.urgent} urgenti</dd></div>
+        <div className="px-5 py-3"><dt className="text-muted">Telefonate da fare</dt><dd className="nx-kpi mt-1.5 text-[1.25rem]" data-testid="count-calls">{callsToMake}</dd><dd className="text-xs text-muted">{mine} aperte assegnate a te</dd></div>
       </dl>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">

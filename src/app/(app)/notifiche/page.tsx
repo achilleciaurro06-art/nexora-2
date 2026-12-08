@@ -50,7 +50,7 @@ export default async function NotificationsPage({ searchParams }: { searchParams
       {rows.length === 0 ? (
         <Card><p className="text-sm text-muted">{all.length ? "Nessuna notifica in questa vista." : "Nessuna notifica. Le troverai qui quando un'attività sta per scadere, un follow-up è dovuto o ti viene assegnato un compito."}</p></Card>
       ) : (
-        <Card className="-mx-5 overflow-hidden p-0"><ul className="divide-y divide-line">
+        <Card className="overflow-hidden p-0"><ul className="divide-y divide-line">
           {rows.map((n) => (
             <li key={n.id as string}>
               <div className={`flex flex-wrap items-start justify-between gap-3 px-5 py-4 ${n.read_at ? "opacity-70" : "border-l-[3px] border-l-primary bg-subtle/40"}`}>

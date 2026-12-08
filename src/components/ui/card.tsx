@@ -36,10 +36,10 @@ export function PageHeader({ title, description, subtitle, actions }: { title: s
 }
 export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="overflow-x-auto">
+    <div className="nx-soft overflow-x-auto">
       <table
         className={cn(
-          "w-full text-left text-sm [&_td]:px-2.5 [&_td]:py-3 [&_th]:px-2.5 [&_th]:py-2.5 md:[&_td]:px-4 md:[&_th]:px-4 [&_th:first-child]:pl-0 [&_td:first-child]:pl-0 [&_th]:text-xs [&_th]:font-medium [&_th]:text-muted [&_thead]:border-b [&_thead]:border-line [&_tbody_tr]:nx-t [&_tbody_tr:hover]:bg-white/[0.035] [&_tr]:border-b [&_tr]:border-line last:[&_tr]:border-0",
+          "w-full text-left text-sm [&_td]:px-2.5 [&_td]:py-3 [&_th]:px-2.5 [&_th]:py-2.5 md:[&_td]:px-4 md:[&_th]:px-4 [&_th]:text-xs [&_th]:font-medium [&_th]:text-muted [&_thead]:border-b [&_thead]:border-line [&_tbody_tr]:nx-t [&_tbody_tr:hover]:bg-white/[0.035] [&_tr]:border-b [&_tr]:border-line last:[&_tr]:border-0",
           className,
         )}
         {...props}

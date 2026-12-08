@@ -88,11 +88,11 @@ export default async function CustomerPage({ params, searchParams }: { params: P
       )}
 
       {/* indicatori sempre visibili */}
-      <dl className="-mx-5 grid gap-px bg-line text-sm mb-6 grid-cols-2 lg:grid-cols-4" data-testid="customer-kpis">
-        <div className="bg-background px-5 py-3"><dt className="text-muted">Preventivi accettati</dt><dd className="nx-kpi mt-1 text-[1.125rem]" data-testid="kpi-accepted">{formatEur(s?.accepted_cents)}</dd><dd className="text-xs text-muted">{s?.accepted_count ?? 0} preventivi · non è fatturato</dd></div>
-        <div className="bg-background px-5 py-3"><dt className="text-muted">In trattativa (inviati)</dt><dd className="nx-kpi mt-1 text-[1.125rem]" data-testid="kpi-open">{formatEur(s?.open_cents)}</dd><dd className="text-xs text-muted">{s?.open_count ?? 0} aperti · {s?.draft_count ?? 0} bozze</dd></div>
-        <div className="bg-background px-5 py-3"><dt className="text-muted">Fatturato registrato</dt><dd className="nx-kpi mt-1 text-[1.125rem]" data-testid="kpi-invoiced">{formatEur(s?.invoiced_cents)}</dd><dd className="text-xs text-muted">incassato {formatEur(s?.collected_cents)}</dd></div>
-        <div className="bg-background px-5 py-3"><dt className="text-muted">Ultima attività</dt><dd className="nx-kpi mt-1 text-[1.125rem]">{dt(s?.last_activity_at)}</dd><dd className="text-xs text-muted">ultimo contatto {dt(s?.last_contact_at)}</dd></div>
+      <dl className="nx-soft nx-cells grid text-sm mb-6 grid-cols-2 lg:grid-cols-4" data-testid="customer-kpis">
+        <div className="px-5 py-3"><dt className="text-muted">Preventivi accettati</dt><dd className="nx-kpi mt-1 text-[1.125rem]" data-testid="kpi-accepted">{formatEur(s?.accepted_cents)}</dd><dd className="text-xs text-muted">{s?.accepted_count ?? 0} preventivi · non è fatturato</dd></div>
+        <div className="px-5 py-3"><dt className="text-muted">In trattativa (inviati)</dt><dd className="nx-kpi mt-1 text-[1.125rem]" data-testid="kpi-open">{formatEur(s?.open_cents)}</dd><dd className="text-xs text-muted">{s?.open_count ?? 0} aperti · {s?.draft_count ?? 0} bozze</dd></div>
+        <div className="px-5 py-3"><dt className="text-muted">Fatturato registrato</dt><dd className="nx-kpi mt-1 text-[1.125rem]" data-testid="kpi-invoiced">{formatEur(s?.invoiced_cents)}</dd><dd className="text-xs text-muted">incassato {formatEur(s?.collected_cents)}</dd></div>
+        <div className="px-5 py-3"><dt className="text-muted">Ultima attività</dt><dd className="nx-kpi mt-1 text-[1.125rem]">{dt(s?.last_activity_at)}</dd><dd className="text-xs text-muted">ultimo contatto {dt(s?.last_contact_at)}</dd></div>
       </dl>
 
       <nav aria-label="Sezioni della scheda cliente" className="mb-6 flex gap-1 overflow-x-auto border-b border-border pb-2">
@@ -209,9 +209,9 @@ export default async function CustomerPage({ params, searchParams }: { params: P
     for (const e of events ?? []) (e.event === "status_sent" ? sent : accepted).set(e.entity_id as string, e.created_at as string);
     return (
       <div className="space-y-4">
-        <dl className="-mx-5 grid gap-px bg-line text-sm grid-cols-2 lg:grid-cols-4">
+        <dl className="nx-soft nx-cells grid text-sm grid-cols-2 lg:grid-cols-4">
           {[["Emessi", s?.issued_cents, s?.issued_count], ["Accettati", s?.accepted_cents, s?.accepted_count], ["Rifiutati", s?.rejected_cents, s?.rejected_count], ["Ancora aperti", s?.open_cents, s?.open_count]].map(([k, v, n]) => (
-            <div key={k as string} className="bg-background px-5 py-3"><dt className="text-muted">{k as string}</dt><dd className="mt-0.5 font-semibold">{formatEur(v as number)}</dd><dd className="text-xs text-muted">{n as number} preventivi</dd></div>
+            <div key={k as string} className="px-5 py-3"><dt className="text-muted">{k as string}</dt><dd className="mt-0.5 font-semibold">{formatEur(v as number)}</dd><dd className="text-xs text-muted">{n as number} preventivi</dd></div>
           ))}
         </dl>
         <Table>
@@ -276,9 +276,9 @@ export default async function CustomerPage({ params, searchParams }: { params: P
             <Link href={`/followup/nuovo?cliente=${id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>Nuovo follow-up</Link>
           </div>
         )}
-        <dl className="-mx-5 grid gap-px bg-line text-sm sm:grid-cols-2" data-testid="next-actions">
-          <div className="bg-background px-5 py-3"><dt className="text-sm text-muted">Prossimo appuntamento</dt><dd className="mt-0.5 font-medium" data-testid="next-appointment">{nextApp ? <Link className="text-link hover:underline" href={`/appuntamenti/${nextApp.id}`}>{fmtDateTime(nextApp.starts_at as string)} · {nextApp.title as string}</Link> : <span className="text-muted">Nessuno in programma</span>}</dd></div>
-          <div className="bg-background px-5 py-3"><dt className="text-sm text-muted">Prossimo follow-up</dt><dd className="mt-0.5 font-medium" data-testid="next-followup">{nextFu ? <><Link className="text-link hover:underline" href={`/followup/${nextFu.id}`}>{fmtDay(nextFu.due_on as string)} · {nextFu.title as string}</Link> <FollowUpBadge status={nextFu.status as FollowUpStatus} overdue={isOverdue(nextFu.status as FollowUpStatus, nextFu.due_on as string, today)} /></> : <span className="text-muted">Nessuno programmato</span>}</dd></div>
+        <dl className="nx-soft nx-cells grid text-sm sm:grid-cols-2" data-testid="next-actions">
+          <div className="px-5 py-3"><dt className="text-sm text-muted">Prossimo appuntamento</dt><dd className="mt-0.5 font-medium" data-testid="next-appointment">{nextApp ? <Link className="text-link hover:underline" href={`/appuntamenti/${nextApp.id}`}>{fmtDateTime(nextApp.starts_at as string)} · {nextApp.title as string}</Link> : <span className="text-muted">Nessuno in programma</span>}</dd></div>
+          <div className="px-5 py-3"><dt className="text-sm text-muted">Prossimo follow-up</dt><dd className="mt-0.5 font-medium" data-testid="next-followup">{nextFu ? <><Link className="text-link hover:underline" href={`/followup/${nextFu.id}`}>{fmtDay(nextFu.due_on as string)} · {nextFu.title as string}</Link> <FollowUpBadge status={nextFu.status as FollowUpStatus} overdue={isOverdue(nextFu.status as FollowUpStatus, nextFu.due_on as string, today)} /></> : <span className="text-muted">Nessuno programmato</span>}</dd></div>
         </dl>
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
