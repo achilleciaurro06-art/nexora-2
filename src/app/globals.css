@@ -6,33 +6,33 @@
      blu elettrico → azioni principali, pulsanti, navigazione      azzurro (sky)  → informazioni, notifiche, stati informativi
      viola         → funzionalità AI, Copilot, strumenti intelligenti   indaco       → in corso, stati intermedi, attenzione/verifica
      blu oceano    → completato, operazione riuscita                rosso         → solo errori reali, operazioni fallite, situazioni critiche
-   Tema chiaro unico. */
+   Tema scuro «Dark Futuristic»: nero-blu a più livelli di profondità (sfondo → card → rialzati), testi bianco ghiaccio, accenti blu elettrico e viola. */
 :root {
   /* superfici */
-  --background: #eef2fb;      /* base chiara fredda */
-  --card: #ffffff;            /* superficie: card, tabelle, input */
-  --subtle: #e6ecf8;          /* superficie secondaria: righe alternate, aree di supporto */
-  --head: #1b2a6e;            /* intestazioni di tabella */
-  --chip: #dfe7f7;            /* etichette neutre */
-  --foreground: #0f1636;
-  --muted: #445072;
-  --border: #c5d0e8;
-  --input: #a2b0d6;           /* bordo dei campi di input */
-  --line: #dce4f3;            /* separatori interni alle card */
+  --background: #070b1a;      /* base chiara fredda */
+  --card: #0e1530;            /* superficie: card, tabelle, input */
+  --subtle: #141f40;          /* superficie secondaria: righe alternate, aree di supporto */
+  --head: #1a2766;            /* intestazioni di tabella */
+  --chip: #1b2650;            /* etichette neutre */
+  --foreground: #e8eeff;
+  --muted: #9aa6c7;
+  --border: #222e5a;
+  --input: #34427a;           /* bordo dei campi di input */
+  --line: #1c2650;            /* separatori interni alle card */
   /* superfici scure (sidebar, header) */
-  --carbon: #0f1a3d;
+  --carbon: #050816;
   --carbon-2: #1b2a6e;
-  --deep: #0a1130;
+  --deep: #03050d;
   /* blu elettrico: azioni principali, pulsanti, navigazione */
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
+  --primary: #4f7bf7;
+  --primary-hover: #3f6af0;
   --primary-foreground: #ffffff;
-  --blue: #2563eb;
-  --link: #1d4ed8;            /* testo e link (contrasto AA su bianco) */
+  --blue: #4f7bf7;
+  --link: #8db3ff;            /* testo e link (contrasto AA su bianco) */
   /* azzurro: informazioni, notifiche */
   --sky: #38bdf8;             /* Sky Cyan */
   --info: #38bdf8;
-  --info-ink: #0369a1;        /* testo informativo su fondo chiaro */
+  --info-ink: #7dd3fc;        /* testo informativo su fondo chiaro */
   --aqua: #7dd3fc;            /* azzurro chiaro per luci e icone su fondo scuro */
   /* viola: AI */
   --violet: #8b5cf6;          /* Electric Violet */
@@ -43,7 +43,7 @@
   --indigo-strong: #4f46e5;
   --indigo-chip: #5558e8;     /* indaco per chip con testo bianco (contrasto AA) */
   --warning: #4f46e5;         /* «da gestire / in attesa / da verificare»: indaco, non arancione */
-  --warning-ink: #4338ca;     /* testo su fondo chiaro */
+  --warning-ink: #a5b4fc;     /* testo su fondo chiaro */
   /* blu oceano: completato, riuscito */
   --ocean: #0ea5e9;           /* Ocean Blue */
   --cyan: #0ea5e9;
@@ -51,9 +51,9 @@
   --success: #0ea5e9;
   --success-strong: #0279b4;  /* variante scura per chip con testo bianco */
   /* rosso: solo errori reali e situazioni critiche */
-  --danger: #dc2626;          /* variante scura di Error Red per il contrasto del testo bianco */
+  --danger: #e5484d;          /* variante scura di Error Red per il contrasto del testo bianco */
   --danger-bright: #ef4444;   /* Error Red */
-  --neutral: #5b6578;
+  --neutral: #64708c;
   /* gradienti identitari */
   --grad-brand: linear-gradient(120deg, #1d4ed8 0%, #2563eb 55%, #2f6df0 100%);                       /* blu: pulsanti, navigazione */
   --grad-fusion: linear-gradient(120deg, #7c3aed 0%, #6366f1 40%, #2563eb 72%, #0284c7 100%);        /* viola → indaco → blu → blu oceano: Copilot AI */
@@ -63,9 +63,9 @@
   --radius-md: 6px;
   --radius-lg: 8px;
   --radius-xl: 10px;
-  --shadow-card: 0 1px 2px rgba(15, 22, 54, 0.06), 0 6px 16px -8px rgba(27, 42, 110, 0.16);
-  --edge: #ccd6ee;                /* bordo sottile e definito delle card */
-  --shadow-pop: 0 8px 24px rgba(10, 17, 48, 0.2), 0 2px 6px rgba(10, 17, 48, 0.12);
+  --shadow-card: inset 0 1px 0 rgba(255,255,255,0.05), 0 12px 32px -14px rgba(0,0,0,0.7);
+  --edge: rgba(130,160,255,0.12);                /* bordo sottile e definito delle card */
+  --shadow-pop: 0 18px 48px rgba(0,0,0,0.65), 0 4px 12px rgba(0,0,0,0.4);
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -126,9 +126,9 @@
   --shadow-pop: var(--shadow-pop);
 }
 
-html { color-scheme: light; }
+html { color-scheme: dark; }
 body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
-::selection { background: color-mix(in srgb, var(--primary) 22%, transparent); }
+::selection { background: color-mix(in srgb, var(--primary) 45%, transparent); }
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 /* ------------------------------------------------------------ trama digitale (firma del brand) */
@@ -168,7 +168,7 @@ body { background: var(--background); color: var(--foreground); font-family: var
 .nx-stagger > *:nth-child(2) { animation-delay: 60ms; } .nx-stagger > *:nth-child(3) { animation-delay: 120ms; } .nx-stagger > *:nth-child(4) { animation-delay: 180ms; }
 .nx-lift { transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), border-color 180ms var(--ease); }
 @media (hover: hover) { .nx-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(20, 10, 56, 0.22); } }
-.nx-skeleton { background: linear-gradient(100deg, #dbe3f5 30%, #eef2fb 50%, #dbe3f5 70%); background-size: 200% 100%; animation: nx-shimmer 1.6s linear infinite; }
+.nx-skeleton { background: linear-gradient(100deg, #141f40 30%, #1e2b5a 50%, #141f40 70%); background-size: 200% 100%; animation: nx-shimmer 1.6s linear infinite; }
 /* scia luminosa del Copilot: solo al passaggio del mouse */
 .nx-ai-hover { overflow: hidden; } /* l'elemento deve essere già posizionato (relative/fixed) */
 .nx-ai-hover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.35) 50%, transparent 62%); transform: translateX(-120%); transition: transform 700ms var(--ease); }
@@ -230,18 +230,18 @@ main .nx-surface-dark h2:not(.sr-only)::before, main .nx-surface-ai h2:not(.sr-o
   background:
     radial-gradient(120% 45% at 0% 0%, rgba(99, 102, 241, 0.30), transparent 62%),
     radial-gradient(90% 35% at 100% 100%, rgba(56, 189, 248, 0.18), transparent 70%),
-    linear-gradient(180deg, #0f1a3d, #0a1130);
+    linear-gradient(180deg, #080d24, #04061a);
 }
 /* gradient mesh dello sfondo (i due bagliori laterali cambiano leggermente da sezione a sezione) */
 .nx-dl .nx-ambient {
   background:
-    radial-gradient(720px 420px at 8% -4%, rgba(37, 99, 235, 0.15), transparent 64%),
-    radial-gradient(760px 440px at 96% 2%, var(--glow-a, rgba(56, 189, 248, 0.13)), transparent 64%),
-    radial-gradient(900px 520px at 62% -8%, rgba(37, 99, 235, 0.11), transparent 66%),
+    radial-gradient(720px 420px at 8% -4%, rgba(79, 70, 229, 0.22), transparent 64%),
+    radial-gradient(760px 440px at 96% 2%, var(--glow-a, rgba(56, 189, 248, 0.12)), transparent 64%),
+    radial-gradient(900px 520px at 62% -8%, rgba(37, 99, 235, 0.16), transparent 66%),
     radial-gradient(800px 520px at 0% 100%, var(--glow-b, rgba(37, 99, 235, 0.09)), transparent 66%);
 }
 /* card chiara con bagliore colorato in un angolo (--glow = r,g,b) */
-.nx-card.nx-glow { background: radial-gradient(90% 120% at 100% 0%, rgba(var(--glow), 0.2), transparent 62%), #fff; border-color: var(--edge); box-shadow: var(--shadow-card); }
+.nx-card.nx-glow { background: radial-gradient(90% 120% at 100% 0%, rgba(var(--glow), 0.2), transparent 62%), var(--card); border-color: var(--edge); box-shadow: var(--shadow-card); }
 /* etichette (dt) delle card statistiche: maiuscoletto sobrio, come negli indicatori della dashboard */
 .nx-card[data-tone="plain"]:not([class*="nx-grad"]) > dt { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 
@@ -252,7 +252,11 @@ main .nx-surface-dark h2:not(.sr-only)::before, main .nx-surface-ai h2:not(.sr-o
 /* transizioni coerenti (150–200 ms) */
 .nx-t { transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease), opacity 160ms var(--ease), transform 160ms var(--ease); }
 
-@media print { .no-print { display: none !important; } body { background: white; color: black; } }
+@media print {
+  .no-print { display: none !important; }
+  :root { color-scheme: light; --background: #fff; --card: #fff; --foreground: #000; --muted: #444; }
+  body { background: white; color: black; }
+}
 
 
 /* ------------------------------------------------------------ BINARI (mobile)
@@ -270,3 +274,21 @@ body { overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }      /* ne
   .nx-page, .nx-stagger > * { animation-name: nx-fade-in; animation-duration: 260ms; animation-delay: 0ms; }
   .nx-stagger > *:nth-child(n) { animation-delay: 0ms; }
 }
+
+
+/* ============================================================ DARK FUTURISTIC + PIXEL GLOW
+   Profondità a livelli: sfondo → card → elementi rialzati. Luce dall'alto (inset), ombre morbide, nessun bordo decorativo permanente. */
+.nx-card[data-tone="plain"] { background-image: linear-gradient(180deg, rgba(120, 150, 255, 0.05), rgba(120, 150, 255, 0) 55%); }
+.nx-dl .nx-ambient { background-color: transparent; }
+/* texture a pixel (come nel pulsante Copilot): solo sul lato destro dell'elemento e mai sotto al testo */
+.nx-px { position: relative; isolation: isolate; }
+.nx-px::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit; opacity: 0.55;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 0.9px, transparent 1.2px); background-size: 5px 5px;
+  -webkit-mask-image: linear-gradient(to left, black, transparent 38%); mask-image: linear-gradient(to left, black, transparent 38%); }
+/* pulsanti: gradiente + riflesso in alto + ombra morbida + glow controllato */
+.nx-btn-primary { background-image: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 46%), linear-gradient(120deg, #6d3df0 0%, #4f5bf2 45%, #2f7cf6 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -10px 16px rgba(8,10,60,0.28), 0 6px 18px rgba(99,102,241,0.45), 0 0 22px rgba(56,189,248,0.16); }
+.nx-btn-primary:hover { filter: brightness(1.1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -10px 16px rgba(8,10,60,0.22), 0 9px 26px rgba(99,102,241,0.55), 0 0 30px rgba(56,189,248,0.3); }
+.nx-btn-soft { background-image: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0) 60%); background-color: #1a2557;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 12px rgba(0,0,0,0.35); }
+.nx-btn-soft:hover { background-color: #222f6d; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 18px rgba(0,0,0,0.4), 0 0 16px rgba(99,102,241,0.18); }

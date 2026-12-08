@@ -160,7 +160,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             <nav className="flex gap-1 rounded-md bg-white/[0.08] p-1" aria-label="Periodo">
               {RANGES.map((r) => (
                 <Link key={r.key} href={`/dashboard?range=${r.key}`} aria-current={r.key === range.key ? "true" : undefined}
-                  className={`nx-t rounded-sm px-2.5 py-1.5 text-xs font-medium ${r.key === range.key ? "bg-white text-carbon" : "text-slate-200 hover:bg-white/10"}`}>{r.label}</Link>
+                  className={`nx-t rounded-sm px-2.5 py-1.5 text-xs font-medium ${r.key === range.key ? "bg-[#eaf0ff] text-[#1b2a6e]" : "text-slate-200 hover:bg-white/10"}`}>{r.label}</Link>
               ))}
             </nav>
             {canWriteData && (
@@ -184,7 +184,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         )}
       </aside>
       {companyProfile.status !== "confirmed" && can(ctx.org.role, "settings:manage") && (
-        <Link href="/benvenuto" data-testid="profile-cta" className="nx-t mb-8 flex items-center justify-between gap-4 rounded-lg border border-primary/40 bg-white px-5 py-4 text-lg font-semibold hover:border-primary">
+        <Link href="/benvenuto" data-testid="profile-cta" className="nx-t mb-8 flex items-center justify-between gap-4 rounded-lg bg-card px-5 py-4 shadow-card text-lg font-semibold hover:bg-subtle">
           <span>Racconta la tua azienda al Copilot: risponderà in modo più preciso</span><ChevronRight className="size-5 shrink-0" />
         </Link>
       )}
@@ -194,8 +194,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <section aria-label="Il lavoro di oggi" className="mb-8" data-testid="today-work">
         <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-semibold">Cosa fare oggi</h2><Link className="text-sm font-medium text-link hover:underline" href="/promemoria">Apri i promemoria</Link></div>
         <div className="nx-stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Link href="/promemoria?vista=oggi" className="block"><Card className="nx-lift nx-grad-brand h-full border-transparent p-4 text-white shadow-[0_6px_18px_rgba(37,99,235,0.3)]"><div className="flex items-start justify-between gap-2"><p className="text-xs font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Da completare oggi</p><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-white text-primary shadow-md"><CheckSquare className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem]" data-testid="dash-today">{ac.today}</p><p className="mt-1.5 text-xs font-semibold text-[#ece8ff]">{mineToday} assegnati a te</p></Card></Link>
-          <Link href="/promemoria?vista=ritardo" className="block"><Card className={`nx-lift h-full p-4 ${ac.overdue > 0 ? "border-transparent bg-gradient-to-br from-danger-bright to-danger text-white shadow-[0_6px_18px_rgba(220,38,38,0.28)]" : "border-l-[5px] border-l-neutral"}`}><div className="flex items-start justify-between gap-2"><p className="text-xs font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Scaduti</p><span className={`inline-flex size-8 shrink-0 items-center justify-center rounded-md shadow-md ${ac.overdue > 0 ? "bg-white text-danger" : "bg-neutral text-white"}`}><AlertTriangle className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem]" data-testid="dash-overdue">{ac.overdue}</p><p className={`mt-1.5 text-xs font-semibold ${ac.overdue > 0 ? "text-[#ffe3e6]" : "text-muted"}`}>{ac.urgent} urgenti</p></Card></Link>
+          <Link href="/promemoria?vista=oggi" className="block"><Card className="nx-lift nx-grad-brand h-full border-transparent p-4 text-white shadow-[0_6px_18px_rgba(37,99,235,0.3)]"><div className="flex items-start justify-between gap-2"><p className="text-xs font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Da completare oggi</p><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-card text-primary shadow-md"><CheckSquare className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem]" data-testid="dash-today">{ac.today}</p><p className="mt-1.5 text-xs font-semibold text-[#ece8ff]">{mineToday} assegnati a te</p></Card></Link>
+          <Link href="/promemoria?vista=ritardo" className="block"><Card className={`nx-lift h-full p-4 ${ac.overdue > 0 ? "border-transparent bg-gradient-to-br from-danger-bright to-danger text-white shadow-[0_6px_18px_rgba(220,38,38,0.28)]" : "border-l-[5px] border-l-neutral"}`}><div className="flex items-start justify-between gap-2"><p className="text-xs font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Scaduti</p><span className={`inline-flex size-8 shrink-0 items-center justify-center rounded-md shadow-md ${ac.overdue > 0 ? "bg-card text-danger" : "bg-neutral text-white"}`}><AlertTriangle className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem]" data-testid="dash-overdue">{ac.overdue}</p><p className={`mt-1.5 text-xs font-semibold ${ac.overdue > 0 ? "text-[#ffe3e6]" : "text-muted"}`}>{ac.urgent} urgenti</p></Card></Link>
           <Link href="/followup" className="block"><Card className="nx-lift nx-glow h-full border-l-[3px] border-l-warning p-4 [--glow:99,102,241]"><div className="flex items-start justify-between gap-2"><p className="text-xs font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Follow-up da effettuare</p><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-indigo-strong to-indigo text-white shadow-md"><Repeat className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem] text-warning-ink" data-testid="dash-followups">{followUpsDue}</p><p className="mt-1.5 text-xs font-medium text-muted">con data di oggi o passata</p></Card></Link>
           <Link href="/appuntamenti?vista=elenco" className="block"><Card className="nx-lift nx-glow h-full border-l-[3px] border-l-blue p-4 [--glow:37,99,235]"><div className="flex items-start justify-between gap-2"><p className="text-xs font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Appuntamenti (7 giorni)</p><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-blue to-cyan text-white shadow-md"><CalendarClock className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem] text-link" data-testid="dash-appointments">{nextApps.length}</p><p className="mt-1.5 text-xs font-medium text-muted">{nextApps[0] ? `Prossimo: ${fmtDay(nextApps[0].when_date!)} ${fmtTime(nextApps[0].when_at!)}` : "nessuno in programma"}</p></Card></Link>
         </div>
@@ -203,7 +203,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <Card>
             <h3 className="mb-2 text-sm font-semibold">Prossimi appuntamenti</h3>
             {nextApps.length === 0 ? <p className="text-sm text-muted">Nessun appuntamento nei prossimi 7 giorni.</p> : (
-              <ul className="space-y-1.5 text-sm">{nextApps.map((a) => <li key={a.id} className="flex justify-between gap-3"><Link className="truncate text-link hover:underline" href={a.href}>{a.title}</Link><span className="shrink-0 rounded-sm bg-chip px-2 py-0.5 text-xs font-semibold tabular-nums text-head">{fmtDay(a.when_date!)} {fmtTime(a.when_at!)}</span></li>)}</ul>
+              <ul className="space-y-1.5 text-sm">{nextApps.map((a) => <li key={a.id} className="flex justify-between gap-3"><Link className="truncate text-link hover:underline" href={a.href}>{a.title}</Link><span className="shrink-0 rounded-sm bg-chip px-2 py-0.5 text-xs font-semibold tabular-nums text-foreground">{fmtDay(a.when_date!)} {fmtTime(a.when_at!)}</span></li>)}</ul>
             )}
           </Card>
           <Card data-testid="workload">
@@ -261,13 +261,13 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           const body = k.variant === "featured" ? (
             <Card className="nx-lift nx-grad-night relative h-full overflow-hidden border-transparent p-3.5 text-white shadow-[0_8px_24px_rgba(27,42,110,0.4)] sm:p-5">
               <PixelFade side="right" tone="cyan" size={6} className="bottom-2 right-2 top-auto translate-y-0 opacity-70 [mask-image:linear-gradient(to_left,black,transparent)]" />
-              <div className="relative flex items-start justify-between"><p className="text-xs font-semibold uppercase tracking-[0.06em] opacity-90 sm:text-xs sm:tracking-[0.12em]">{k.label}</p><span className="inline-flex size-8 items-center justify-center rounded-md sm:size-10 bg-white text-primary shadow-md"><Icon className="size-5" /></span></div>
+              <div className="relative flex items-start justify-between"><p className="text-xs font-semibold uppercase tracking-[0.06em] opacity-90 sm:text-xs sm:tracking-[0.12em]">{k.label}</p><span className="inline-flex size-8 items-center justify-center rounded-md sm:size-10 bg-card text-primary shadow-md"><Icon className="size-5" /></span></div>
               <p className="relative mt-3 text-[1.45rem] font-bold leading-none tracking-tight tabular-nums sm:text-[2.5rem]">{k.value}</p>
               {k.sub && <p className="relative mt-2 text-xs font-medium text-[#dbe7ff]">{k.sub}</p>}
             </Card>
           ) : k.variant === "solid" ? (
             <Card className="nx-lift h-full overflow-hidden border-transparent bg-gradient-to-br from-success-strong to-[#0369a1] p-3.5 text-white sm:p-5 shadow-[0_8px_22px_rgba(2,121,180,0.32)]">
-              <div className="flex items-start justify-between"><p className="text-xs font-semibold uppercase tracking-[0.06em] opacity-90 sm:text-xs sm:tracking-[0.12em]">{k.label}</p><span className="inline-flex size-8 items-center justify-center rounded-md sm:size-10 bg-white text-success-strong shadow-md"><Icon className="size-5" /></span></div>
+              <div className="flex items-start justify-between"><p className="text-xs font-semibold uppercase tracking-[0.06em] opacity-90 sm:text-xs sm:tracking-[0.12em]">{k.label}</p><span className="inline-flex size-8 items-center justify-center rounded-md sm:size-10 bg-card text-success-strong shadow-md"><Icon className="size-5" /></span></div>
               <p className="mt-3 text-[1.45rem] font-bold leading-none tracking-tight tabular-nums sm:text-[2.5rem]">{k.value}</p>
               {k.sub && <p className="mt-2 text-xs font-semibold text-white">{k.sub}</p>}
             </Card>
@@ -284,7 +284,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </div>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {secondary.map((k) => (
-          <Link key={k.label} href={k.href} className="nx-t flex items-baseline justify-between gap-3 rounded-lg border border-border/70 bg-white/50 px-4 py-3 hover:border-primary/40 hover:bg-white">
+          <Link key={k.label} href={k.href} className="nx-t flex items-baseline justify-between gap-3 rounded-lg border border-border/70 bg-white/50 px-4 py-3 hover:border-primary/40 hover:bg-card">
             <span className="text-sm text-muted">{k.label}</span>
             <span className="text-right"><span className="font-semibold">{k.value}</span>{k.sub && <span className="ml-2 text-xs text-muted">{k.sub}</span>}</span>
           </Link>
@@ -316,7 +316,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           {(latestQuotes ?? []).length === 0 ? <p className="p-5 text-sm text-muted">Nessun preventivo ancora.</p> : (
             <ul className="divide-y divide-line">
               {(latestQuotes ?? []).map((x) => (
-                <li key={x.id as string}><Link href={`/preventivi/${x.id}`} className="nx-t flex items-center justify-between gap-3 px-5 py-3 text-sm border-l-[3px] border-l-transparent hover:border-l-primary hover:bg-[#e6edfb]">
+                <li key={x.id as string}><Link href={`/preventivi/${x.id}`} className="nx-t flex items-center justify-between gap-3 px-5 py-3 text-sm border-l-[3px] border-l-transparent hover:border-l-primary hover:bg-primary/15">
                   <span className="min-w-0"><span className="block truncate font-medium">{x.number as string}{one(x.customers as { name: string } | { name: string }[])?.name ? ` · ${one(x.customers as { name: string } | { name: string }[])!.name}` : ""}</span><span className="block truncate text-xs text-muted">{(x.title as string | null) ?? "Senza oggetto"}</span></span>
                   <span className="shrink-0 text-right"><span className="block font-medium">{formatEur(x.total_cents as number)}</span><StatusBadge status={x.status as QuoteStatus} className="mt-0.5" /></span>
                 </Link></li>
@@ -329,7 +329,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           {(recentCustomers ?? []).length === 0 ? <p className="p-5 text-sm text-muted">Nessun cliente ancora.</p> : (
             <ul className="divide-y divide-line">
               {(recentCustomers ?? []).map((c) => (
-                <li key={c.id as string}><Link href={`/clienti/${c.id}`} className="nx-t flex items-center gap-3 px-5 py-3 text-sm border-l-[3px] border-l-transparent hover:border-l-primary hover:bg-[#e6edfb]">
+                <li key={c.id as string}><Link href={`/clienti/${c.id}`} className="nx-t flex items-center gap-3 px-5 py-3 text-sm border-l-[3px] border-l-transparent hover:border-l-primary hover:bg-primary/15">
                   <Avatar name={c.name as string} size={32} />
                   <span className="min-w-0"><span className="block truncate font-medium">{c.name as string}</span><span className="block truncate text-xs text-muted">{(c.email as string | null) ?? "—"}</span></span>
                 </Link></li>
@@ -342,7 +342,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           {tasks.length === 0 ? <p className="p-5 text-sm text-muted">Nessuna attività aperta.</p> : (
             <ul className="divide-y divide-line">
               {tasks.slice(0, 6).map((t) => (
-                <li key={t.id as string}><Link href={`/attivita/${t.id}`} className="nx-t flex items-center justify-between gap-3 px-5 py-3 text-sm border-l-[3px] border-l-transparent hover:border-l-primary hover:bg-[#e6edfb]"><span className="truncate">{t.title as string}</span>
+                <li key={t.id as string}><Link href={`/attivita/${t.id}`} className="nx-t flex items-center justify-between gap-3 px-5 py-3 text-sm border-l-[3px] border-l-transparent hover:border-l-primary hover:bg-primary/15"><span className="truncate">{t.title as string}</span>
                   <span className={`shrink-0 text-xs ${t.due_at && new Date(t.due_at as string) < now ? "font-medium text-danger" : "text-muted"}`}>{t.due_at ? new Date(t.due_at as string).toLocaleDateString("it-IT") : "—"}</span></Link></li>
               ))}
             </ul>

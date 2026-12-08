@@ -32,7 +32,7 @@ function Card1({ r, now, days, canWrite }: { r: BoardRow; now: string; days: num
   return (
     <li data-testid="crm-card" data-status={r.status} data-customer={r.customerId} className="nx-card rounded-lg border border-line bg-card p-3 text-sm shadow-card">
       <div className="flex items-start justify-between gap-2">
-        <Link href={`/clienti/${r.customerId}`} className="min-w-0 break-words text-base font-bold leading-snug text-head hover:underline">{r.name}</Link>
+        <Link href={`/clienti/${r.customerId}`} className="min-w-0 break-words text-base font-bold leading-snug text-foreground hover:underline">{r.name}</Link>
         <StatusChip tone={PRIO_TONE[r.priority]} className="shrink-0">{PRIORITY_LABEL[r.priority]}</StatusChip>
       </div>
       {r.email && <p className="break-all text-xs text-muted">{r.email}</p>}
@@ -47,7 +47,7 @@ function Card1({ r, now, days, canWrite }: { r: BoardRow; now: string; days: num
           <StatusChip tone={late > 0 ? "danger" : "info"} icon={Clock} round data-testid="crm-delay">{late > 0 ? `In ritardo di ${late} g (${waiting} g senza risposta)` : `${waiting} g senza risposta`}</StatusChip>
         )}
       </div>
-      {r.nextAction && <p className="mt-2 text-xs"><span className="font-semibold text-head">Prossima azione:</span> {r.nextAction}</p>}
+      {r.nextAction && <p className="mt-2 text-xs"><span className="font-semibold text-foreground">Prossima azione:</span> {r.nextAction}</p>}
       <p className="mt-1 text-xs text-muted">Ultima email: {r.lastEmailAt ? fmtDate(r.lastEmailAt) : "—"}</p>
       <div className="mt-2.5 flex flex-wrap gap-1.5">
         {r.threadId && <Link href={`/email/${r.threadId}`} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-1")}><Mail className="size-3.5" />Conversazione</Link>}
@@ -106,15 +106,15 @@ export default async function ControlloClientiPage({ searchParams }: { searchPar
           <Button type="submit" size="sm">Filtra</Button>
           <Link href="/controllo-clienti" className={buttonVariants({ variant: "outline", size: "sm" })}>Azzera</Link>
           <span className="ml-auto inline-flex overflow-hidden rounded-md border border-line text-sm" role="group" aria-label="Vista">
-            <Link href={{ pathname: "/controllo-clienti", query: { ...sp, vista: "bacheca" } }} aria-current={!list ? "true" : undefined} className={cn("px-3 py-1.5", !list ? "nx-grad-brand text-white" : "text-head")}>Bacheca</Link>
-            <Link href={{ pathname: "/controllo-clienti", query: { ...sp, vista: "elenco" } }} aria-current={list ? "true" : undefined} className={cn("px-3 py-1.5", list ? "nx-grad-brand text-white" : "text-head")}>Elenco</Link>
+            <Link href={{ pathname: "/controllo-clienti", query: { ...sp, vista: "bacheca" } }} aria-current={!list ? "true" : undefined} className={cn("px-3 py-1.5", !list ? "nx-grad-brand text-white" : "text-foreground")}>Bacheca</Link>
+            <Link href={{ pathname: "/controllo-clienti", query: { ...sp, vista: "elenco" } }} aria-current={list ? "true" : undefined} className={cn("px-3 py-1.5", list ? "nx-grad-brand text-white" : "text-foreground")}>Elenco</Link>
           </span>
         </div>
       </form>
 
       {reviews.length > 0 && (
         <Card className="mb-4" data-testid="crm-reviews">
-          <h2 className="mb-2 flex items-center gap-2 text-sm font-bold text-head"><AlertTriangle className="size-4 text-warning" />Da verificare ({reviews.length})</h2>
+          <h2 className="mb-2 flex items-center gap-2 text-sm font-bold text-foreground"><AlertTriangle className="size-4 text-warning" />Da verificare ({reviews.length})</h2>
           <ul className="divide-y divide-line text-sm">
             {reviews.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
@@ -145,7 +145,7 @@ export default async function ControlloClientiPage({ searchParams }: { searchPar
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id} data-testid="crm-row" data-status={r.status}>
-                  <td><Link href={`/clienti/${r.customerId}`} className="font-semibold text-head hover:underline">{r.name}</Link><div className="text-xs text-muted">{r.email}</div></td>
+                  <td><Link href={`/clienti/${r.customerId}`} className="font-semibold text-foreground hover:underline">{r.name}</Link><div className="text-xs text-muted">{r.email}</div></td>
                   <td className="max-w-[18rem]"><div className="truncate">{r.lastSubject}</div><div className="truncate text-xs text-muted">{r.summary}</div></td>
                   <td><StatusChip tone={STATUS_TONE[r.status]} round>{STATUS_LABEL[r.status]}</StatusChip></td>
                   <td><StatusChip tone={PRIO_TONE[r.priority]}>{PRIORITY_LABEL[r.priority]}</StatusChip></td>

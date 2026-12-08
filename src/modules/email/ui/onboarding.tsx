@@ -20,7 +20,7 @@ const ERRORS: Record<string, string> = {
 
 function Option({ title, hint, href, onClick, disabled, testId }: { title: string; hint: string; href?: string; onClick?: () => void; disabled?: boolean; testId: string }) {
   const cls = "flex w-full items-center gap-3 rounded-lg border border-border bg-card p-3 text-left transition hover:border-primary/60 hover:bg-surface disabled:cursor-not-allowed disabled:opacity-55";
-  const body = (<><span className="grid size-9 shrink-0 place-items-center rounded-md bg-primary/10 text-primary"><Mail className="size-5" /></span><span className="min-w-0"><span className="block text-sm font-semibold text-head">{title}</span><span className="block text-xs text-muted">{hint}</span></span></>);
+  const body = (<><span className="grid size-9 shrink-0 place-items-center rounded-md bg-primary/10 text-primary"><Mail className="size-5" /></span><span className="min-w-0"><span className="block text-sm font-semibold text-foreground">{title}</span><span className="block text-xs text-muted">{hint}</span></span></>);
   return href && !disabled
     ? <a data-testid={testId} href={href} className={cls}>{body}</a>
     : <button type="button" data-testid={testId} disabled={disabled} onClick={onClick} className={cls}>{body}</button>;
@@ -114,7 +114,7 @@ export function ConnectedSummary({ info }: { info: ConnectedInfo }) {
       <Alert kind="success">Email collegata correttamente!</Alert>
       <dl className="mt-4 divide-y divide-border rounded-lg border border-border text-sm">
         {[["Indirizzo", info.address], ["Provider", info.providerLabel], ["Collegamento", statusLabel], ["Analisi AI", ai], ["Accesso", info.readOnly ? "Sola lettura: Nexum non può inviare, cancellare né modificare le tue email" : "Lettura e invio"]].map(([k, v]) => (
-          <div key={k} className="flex justify-between gap-3 px-3 py-2"><dt className="text-muted">{k}</dt><dd className="text-right font-medium text-head" data-testid={`done-${k}`}>{v}</dd></div>
+          <div key={k} className="flex justify-between gap-3 px-3 py-2"><dt className="text-muted">{k}</dt><dd className="text-right font-medium text-foreground" data-testid={`done-${k}`}>{v}</dd></div>
         ))}
       </dl>
       <Link href="/dashboard" className={buttonVariants({ className: "mt-4 w-full" })}>Vai alla dashboard</Link>

@@ -3,21 +3,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "nx-t inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 active:translate-y-px",
+  "nx-t inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-px",
   {
     variants: {
       variant: {
-        default: "nx-grad-brand text-primary-foreground shadow-[0_4px_14px_rgba(37,99,235,0.38)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_8px_22px_rgba(37,99,235,0.5)]",
-        outline: "bg-chip text-head shadow-[0_1px_3px_rgba(27,42,110,0.12)] hover:-translate-y-px hover:bg-[#e2defa] hover:shadow-[0_4px_12px_rgba(27,42,110,0.16)]",
-        ghost: "text-foreground hover:bg-foreground/[0.06]",
-        danger: "bg-danger text-white shadow-card hover:opacity-90",
-        dark: "bg-carbon text-white hover:bg-carbon-2",
-        /** assistente AI: accento blu elettrico, riconoscibile ma non invadente */
-        ai: "nx-ai-hover nx-grad-fusion relative text-white shadow-[0_4px_14px_rgba(139,92,246,0.35)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_6px_16px_rgba(139,92,246,0.4)]",
-        /** su fondi scuri: vetro con bordo luminoso */
-        glass: "bg-white/[0.14] text-white backdrop-blur-sm hover:-translate-y-px hover:bg-white/[0.24]",
-        /** azione principale su fondi scuri: bianco pieno */
-        light: "bg-white font-semibold text-primary shadow-[0_2px_10px_rgba(0,0,0,0.25)] hover:-translate-y-px hover:bg-[#eef2ff] hover:shadow-[0_6px_18px_rgba(56,189,248,0.4)]",
+        /** azione principale: la più luminosa (gradiente viola→blu, riflesso, pixel a destra, glow) */
+        default: "nx-btn-primary nx-px nx-ai-hover relative text-white hover:-translate-y-px",
+        /** azione secondaria: superficie rialzata, discreta */
+        outline: "nx-btn-soft text-foreground hover:-translate-y-px",
+        ghost: "text-foreground hover:bg-white/[0.07]",
+        danger: "bg-gradient-to-b from-[#ef5a5f] to-[#c93a40] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_16px_rgba(229,72,77,0.35)] hover:-translate-y-px hover:brightness-110",
+        dark: "bg-carbon text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_4px_12px_rgba(0,0,0,0.4)] hover:bg-carbon-2",
+        /** assistente AI: come l'azione principale, con scia luminosa al passaggio */
+        ai: "nx-btn-primary nx-px nx-ai-hover relative text-white hover:-translate-y-px",
+        /** su fondi scuri: vetro luminoso */
+        glass: "bg-white/[0.12] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-sm hover:-translate-y-px hover:bg-white/[0.2]",
+        /** azione principale su fondi molto scuri: bianco ghiaccio pieno */
+        light: "bg-[#eaf0ff] font-semibold text-[#1b2a6e] shadow-[0_2px_10px_rgba(0,0,0,0.35),0_0_18px_rgba(125,160,255,0.25)] hover:-translate-y-px hover:bg-white",
       },
       size: { default: "h-11 px-4 md:h-10", sm: "h-9 px-3 text-xs md:h-8", lg: "h-12 px-6 text-[0.95rem] md:h-11" },
     },

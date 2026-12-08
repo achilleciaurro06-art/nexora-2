@@ -35,7 +35,7 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
         {FILTERS.map((f) => (
           <Link key={f || "all"} href={f ? `/preventivi?status=${f}` : "/preventivi"} aria-current={(status ?? "") === f ? "page" : undefined}
             className={cn("nx-t rounded-sm px-3 py-1.5 text-sm", (status ?? "") === f ? "bg-primary text-white" : "text-muted hover:text-foreground")}>
-            {f ? <span className="inline-flex items-center gap-1.5"><span aria-hidden className={cn("size-2 rounded-full", (status ?? "") === f ? "bg-white" : quoteStatusBar(f))} />{QUOTE_STATUS_LABEL[f]}</span> : "Tutti"}
+            {f ? <span className="inline-flex items-center gap-1.5"><span aria-hidden className={cn("size-2 rounded-full", (status ?? "") === f ? "bg-card" : quoteStatusBar(f))} />{QUOTE_STATUS_LABEL[f]}</span> : "Tutti"}
           </Link>
         ))}
       </nav>

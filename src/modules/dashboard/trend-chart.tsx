@@ -58,7 +58,7 @@ export function TrendChart({ rows, mode, caption }: { rows: Row[]; mode: "value"
             <linearGradient id={`${uid}-lb`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#0279b4" /><stop offset="1" stopColor="#38bdf8" /></linearGradient>
             <linearGradient id={`${uid}-fb`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#0ea5e9" stopOpacity="0.42" /><stop offset="1" stopColor="#0ea5e9" stopOpacity="0" /></linearGradient>
           </defs>
-          {[0, 1, 2, 3].map((i) => <line key={i} x1="0" x2={W} y1={PT + (i * (H - PT - PB)) / 3} y2={PT + (i * (H - PT - PB)) / 3} stroke="#dce4f3" vectorEffect="non-scaling-stroke" />)}
+          {[0, 1, 2, 3].map((i) => <line key={i} x1="0" x2={W} y1={PT + (i * (H - PT - PB)) / 3} y2={PT + (i * (H - PT - PB)) / 3} stroke="rgba(140,165,255,0.14)" vectorEffect="non-scaling-stroke" />)}
           <path d={area(a)} fill={`url(#${uid}-fa)`} className="nx-fade-in" />
           <path d={smooth(a)} fill="none" stroke={`url(#${uid}-la)`} strokeWidth="3.2" strokeLinecap="round" pathLength={1} className="nx-draw" style={{ filter: mode === "value" ? "drop-shadow(0 0 5px rgba(37,99,235,0.5))" : "drop-shadow(0 0 5px rgba(56,189,248,0.55))" }} vectorEffect="non-scaling-stroke" />
           {mode === "value" && <>

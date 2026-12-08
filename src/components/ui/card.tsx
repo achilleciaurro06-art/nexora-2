@@ -5,7 +5,7 @@ import { PixelFade } from "@/components/brand/pixel-fade";
 
 /** Superfici alternate: «plain» bianca; le altre sono tonalità leggere per distinguere le aree (non per decorare). */
 const CARD_TONE = {
-  plain: "border-edge bg-white shadow-card",
+  plain: "border-edge bg-card shadow-card",
   blue: "border-link bg-link text-white",
   violet: "border-primary bg-primary text-white",
   amber: "border-warning bg-warning text-white",
@@ -17,7 +17,7 @@ export function Card({ className, tone = "plain", ...props }: React.HTMLAttribut
   return <div data-tone={tone} className={cn("nx-card rounded-lg border p-5 shadow-card", CARD_TONE[tone], className)} {...props} />;
 }
 export function Badge({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
-  return <span className={cn("inline-flex items-center rounded-sm border border-input bg-chip px-2 py-0.5 text-xs font-semibold text-head", className)} {...props} />;
+  return <span className={cn("inline-flex items-center rounded-sm border border-input bg-chip px-2 py-0.5 text-xs font-semibold text-foreground", className)} {...props} />;
 }
 /** `description` = spiegazione secondaria (solo tooltip); `subtitle` = informazione del record, sempre visibile. */
 export function PageHeader({ title, description, subtitle, actions }: { title: string; description?: string; subtitle?: string; actions?: React.ReactNode }) {

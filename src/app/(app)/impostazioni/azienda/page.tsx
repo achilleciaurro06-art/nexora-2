@@ -43,7 +43,7 @@ export default async function CompanySettingsPage() {
       </Card>
       <Card className="h-fit">
         <h2 className="mb-3 font-medium">Logo</h2>
-        {logoUrl ? <img src={logoUrl} alt={`Logo di ${org.name as string}`} className="mb-3 max-h-24 max-w-full rounded border border-border bg-white p-2" /> : <p className="mb-3 text-sm text-muted">Nessun logo caricato.</p>}
+        {logoUrl ? <img src={logoUrl} alt={`Logo di ${org.name as string}`} className="mb-3 max-h-24 max-w-full rounded border border-border bg-card p-2" /> : <p className="mb-3 text-sm text-muted">Nessun logo caricato.</p>}
         {canEdit && (
           <div className="space-y-3">
             <LogoForm />
