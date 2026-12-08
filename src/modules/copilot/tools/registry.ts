@@ -9,6 +9,7 @@ import { getAppointmentBriefing, getMyDay, getPendingFollowups, getUpcomingAppoi
 import { getEmailThread, searchEmails } from "./emails";
 import { getCrmOverview } from "./crm";
 import { getCatalogProducts } from "./catalog";
+import { searchDocuments } from "./documents";
 import { getBusinessSummary, getInsightsTool } from "./summary";
 import { clampJson } from "../packs";
 import { emailCrmEnabled } from "@/lib/features";
@@ -17,7 +18,7 @@ export const TOOLS: AnyTool[] = [
   searchClients, getClientDetails, getClientHistory, getRecontactCandidates, topClients,
   searchQuotes, getQuoteDetails, analyzeQuote, getInvoiceSummary, getSalesStatistics,
   getMyDay, getPendingFollowups, getUpcomingAppointments, getAppointmentBriefing,
-  searchEmails, getEmailThread, getCatalogProducts, getBusinessSummary, getInsightsTool, getCrmOverview,
+  searchEmails, getEmailThread, getCatalogProducts, getBusinessSummary, getInsightsTool, getCrmOverview, searchDocuments,
 ];
 const EMAIL_CRM_TOOLS = new Set(["search_emails", "get_email_thread", "get_crm_overview"]);
 /** Strumenti disponibili: con email/CRM spenti il Copilot non vede né propone nulla di email o CRM. */

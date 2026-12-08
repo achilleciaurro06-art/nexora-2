@@ -29,7 +29,7 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
   return (
     <>
       <PageHeader title={terms.quote_plural}
-        description={`${quotes.length} risultati · totale ${formatEur(quotes.reduce((n, q) => n + Number(q.total_cents), 0))}`}
+        subtitle={`${quotes.length} risultati · totale ${formatEur(quotes.reduce((n, q) => n + Number(q.total_cents), 0))}`}
         actions={can(ctx.org.role, "data:write") ? <Link href="/preventivi/nuovo" className={buttonVariants()}><Plus className="size-4" />Nuovo {terms.quote_singular.toLowerCase()}</Link> : null} />
       <nav className="mb-4 inline-flex flex-wrap gap-1 rounded-md border border-border bg-card p-1 shadow-card" aria-label="Filtro stato">
         {FILTERS.map((f) => (
@@ -40,15 +40,15 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
         ))}
       </nav>
       <Table>
-        <thead><tr><th>Numero</th><th className="hidden md:table-cell">Cliente</th><th className="hidden lg:table-cell">Oggetto</th><th className="hidden lg:table-cell">Data</th><th>Stato</th><th className="text-right">Totale</th>{canDelete && <th />}</tr></thead>
+        <thead><tr><th>Numero</th><th className="hidden md:table-cell">Cliente</th><th className="hidden lg:table-cell">Data</th><th>Stato</th><th className="text-right">Totale</th>{canDelete && <th />}</tr></thead>
         <tbody>
-          {quotes.length === 0 && <tr><td colSpan={7}><EmptyState icon={<FileText className="size-5" />} title="Nessun preventivo." description={status ? "Nessun preventivo con questo stato." : "Crea il primo preventivo per iniziare."} /></td></tr>}
+          {quotes.length === 0 && <tr><td colSpan={6}><EmptyState icon={<FileText className="size-5" />} title="Nessun preventivo." description={status ? "Nessun preventivo con questo stato." : "Crea il primo preventivo per iniziare."} /></td></tr>}
           {quotes.map((q) => {
             const c = Array.isArray(q.customers) ? q.customers[0] : q.customers;
             return (
               <tr key={q.id}>
-                <td><Link className="font-medium text-link hover:underline" href={`/preventivi/${q.id}`}>{q.number}</Link>{c && <span className="mt-0.5 block max-w-40 truncate text-xs text-muted md:hidden">{c.name}</span>}</td>
-                <td className="hidden md:table-cell">{c ? (c.deleted_at ? <span className="text-muted">{c.name} (cliente rimosso)</span> : c.archived_at ? <span className="text-muted">{c.name} (cliente archiviato)</span> : c.name) : "—"}</td><td className="hidden lg:table-cell">{q.title ?? "—"}</td>
+                <td><Link className="font-medium text-link hover:underline" href={`/preventivi/${q.id}`}>{q.number}</Link>{q.title && <span className="mt-0.5 block max-w-64 truncate text-sm text-muted">{q.title}</span>}{c && <span className="mt-0.5 block max-w-40 truncate text-xs text-muted md:hidden">{c.name}</span>}</td>
+                <td className="hidden md:table-cell">{c ? (c.deleted_at ? <span className="text-muted">{c.name} (cliente rimosso)</span> : c.archived_at ? <span className="text-muted">{c.name} (cliente archiviato)</span> : c.name) : "—"}</td>
                 <td className="hidden lg:table-cell">{new Date(q.issue_date).toLocaleDateString("it-IT")}</td>
                 <td>{canWrite && q.status !== "accepted" ? <QuoteStatusMenu id={q.id} status={q.status} number={q.number} /> : <StatusBadge status={q.status} />}</td>
                 <td className="text-right">{formatEur(q.total_cents)}</td>

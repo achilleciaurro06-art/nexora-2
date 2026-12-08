@@ -125,6 +125,7 @@ test("attività collegata al preventivo, completamento e riapertura", async ({ p
 
 test("la dashboard riflette i dati reali inseriti", async ({ page }) => {
   await page.goto("/dashboard");
+  await page.getByTestId("dash-stats").locator("summary").click();
   await expect(page.getByText("Preventivi in attesa")).toBeVisible();
   await expect(page.getByText(/1\.098,00/).first()).toBeVisible();
   await expect(page.getByText("Clienti").first()).toBeVisible();

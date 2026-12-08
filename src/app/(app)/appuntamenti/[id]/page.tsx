@@ -41,7 +41,7 @@ export default async function AppointmentPage({ params }: { params: Promise<{ id
   );
   return (
     <>
-      <PageHeader title={a.title as string} description={`${fmtDateTime(a.starts_at as string)} – ${fmtTime(a.ends_at as string)}${a.location ? ` · ${a.location as string}` : ""}`}
+      <PageHeader title={a.title as string} subtitle={`${fmtDateTime(a.starts_at as string)} – ${fmtTime(a.ends_at as string)}${a.location ? ` · ${a.location as string}` : ""}`}
         actions={
           <div className="flex flex-wrap gap-2">
             {can(ctx.org.role, "ai:use") && <AskCopilotButton question="Prepara un briefing per questo appuntamento" label="Prepara il briefing" size="default" />}

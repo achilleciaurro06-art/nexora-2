@@ -72,7 +72,7 @@ export function ConversationList({ items, activeId }: { items: { id: string; tit
         <Link href="/copilot?c=" data-testid="new-conversation" className="nx-t flex h-9 items-center justify-center gap-2 rounded-md bg-primary text-sm font-medium text-white hover:bg-primary-hover"><Plus className="size-4" />Nuova conversazione</Link>
         <div className="relative"><Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted" /><input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Cerca nelle conversazioni" placeholder="Cerca…" className="nx-t h-9 w-full rounded-md border border-border bg-card pl-8 pr-2 text-sm placeholder:text-muted/80 focus-visible:border-primary" /></div>
       </div>
-      <p className="px-4 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wider text-muted">Recenti</p>
+      <p className="px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-muted">Recenti</p>
       <ul className="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2 pb-3 text-sm">
         {shown.length === 0 && <li className="px-2 py-3 text-xs text-muted">{items.length ? "Nessun risultato." : "Nessuna conversazione ancora."}</li>}
         {shown.map((v) => <li key={v.id}><Link href={`/copilot?c=${v.id}`} aria-current={v.id === activeId ? "page" : undefined} className={cn("nx-t block truncate rounded-md px-3 py-2", v.id === activeId ? "bg-primary font-semibold text-white" : "text-foreground/80 hover:bg-foreground/[0.05]")}>{v.title || "Senza titolo"}</Link></li>)}

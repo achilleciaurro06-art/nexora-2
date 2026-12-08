@@ -88,7 +88,7 @@ export function TrendChart({ rows, mode, caption }: { rows: Row[]; mode: "value"
         </div>
         {/* etichette dei mesi */}
         <div className="relative mt-1 h-5">
-          {rows.map((r, i) => <span key={r.key} className={`absolute -translate-x-1/2 text-[11px] font-medium text-muted ${n > 8 && i % 2 ? "hidden sm:block" : ""} ${active === i ? "font-bold text-foreground" : ""}`} style={{ left: pct(xAt(i)) }}>{r.label}</span>)}
+          {rows.map((r, i) => <span key={r.key} className={`absolute -translate-x-1/2 text-xs font-medium text-muted ${n > 8 && i % 2 ? "hidden sm:block" : ""} ${active === i ? "font-bold text-foreground" : ""}`} style={{ left: pct(xAt(i)) }}>{r.label}</span>)}
         </div>
       </div>
       {mode === "value" && (

@@ -28,6 +28,10 @@ test("nuova registrazione con codice: va diritta alla dashboard, senza schermata
   await page.getByLabel(/^Password/).fill(U.password);
   await page.getByLabel("Conferma password").fill(U.password);
   await page.getByRole("button", { name: "Crea account" }).click();
+  await expect(page).toHaveURL(/\/(dashboard|benvenuto)/);
+  await page.goto("/dashboard");
+  await expect(page).toHaveURL(/\/benvenuto/); // nuova azienda: prima il profilo AI, mai il collegamento email
+  await page.getByRole("button", { name: "Più tardi" }).click();
   await expect(page).toHaveURL(/\/dashboard/);
   await expect(page.getByText(`Panoramica di ${U.org}`)).toBeVisible();
 });

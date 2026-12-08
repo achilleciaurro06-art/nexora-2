@@ -255,6 +255,7 @@ test("registro delle operazioni: il titolare vede tutto, il collaboratore solo l
 
 test("dashboard: filtro per periodo e sezioni di andamento", async ({ page }) => {
   await page.goto("/dashboard?range=30");
+  await page.getByTestId("dash-stats").locator("summary").click();
   await expect(page.getByRole("heading", { name: "Andamento commerciale" })).toBeVisible();
   await expect(page.getByRole("link", { name: "30 giorni" })).toHaveAttribute("aria-current", "true");
   await expect(page.getByText("Clienti da ricontattare")).toBeVisible();

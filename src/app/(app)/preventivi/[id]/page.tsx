@@ -45,7 +45,7 @@ export default async function QuotePage({ params, searchParams }: { params: Prom
   const authors = nameMap(await listMembers(db, ctx.org.organizationId));
   return (
     <>
-      <PageHeader title={`Preventivo ${quote.number}`} description={quote.title ?? undefined}
+      <PageHeader title={`Preventivo ${quote.number}`} subtitle={quote.title ?? undefined}
         actions={
           <div className="no-print flex flex-wrap gap-2">
             <a href={`/preventivi/${id}/pdf`} download className={buttonVariants({ variant: "outline" })}>Scarica PDF</a>

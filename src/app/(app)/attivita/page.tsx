@@ -89,15 +89,14 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
   };
   const table = (tasks: Row[], tone: "danger" | "default", empty: string) => (
     <Table>
-      <thead><tr><th>Attività</th><th className="hidden md:table-cell">Tipologia</th><th className="hidden sm:table-cell">Cliente / Preventivo</th><th className="hidden md:table-cell">Assegnata a</th><th>Scadenza</th><th className="hidden sm:table-cell">Priorità</th><th /></tr></thead>
+      <thead><tr><th>Attività</th><th className="hidden sm:table-cell">Cliente / Preventivo</th><th className="hidden md:table-cell">Assegnata a</th><th>Scadenza</th><th className="hidden sm:table-cell">Priorità</th><th /></tr></thead>
       <tbody>
-        {tasks.length === 0 && <tr><td colSpan={7} className="text-muted">{empty}</td></tr>}
+        {tasks.length === 0 && <tr><td colSpan={6} className="text-muted">{empty}</td></tr>}
         {tasks.map((t) => {
           const done = t.status === "done" || t.status === "cancelled";
           return (
             <tr key={t.id}>
               <td className={done ? "text-muted" : "font-medium"}><Link className={done ? "line-through hover:underline" : "hover:underline"} href={`/attivita/${t.id}`}>{t.title}</Link> <StatusChip tone={TASK_TONE[t.status] ?? "neutral"} className="ml-1 align-middle">{STATUS_LABEL[t.status as keyof typeof STATUS_LABEL] ?? t.status}</StatusChip></td>
-              <td className="hidden text-sm md:table-cell">{one(t.task_types)?.label ?? "Attività generica"}</td>
               <Cell t={t} />
               <td className="hidden md:table-cell">{t.assignee_id ? (names.get(t.assignee_id) ?? "—") : "—"}</td>
               <td className={tone === "danger" ? "text-danger" : ""}>{t.due_at ? (t.due_has_time ? fmtDateTime(t.due_at) : fmtDate(t.due_at)) : "—"}</td>

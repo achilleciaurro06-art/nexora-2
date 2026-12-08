@@ -114,6 +114,12 @@ export async function activateAction(_prev: ActionResult | null, formData: FormD
   }
 
   // primo accesso: la schermata «Benvenuto in Nexum» propone di collegare la posta
+  // nuova azienda: al primo accesso la dashboard propone «conosciamo la tua azienda» (profilo AI)
+  if (newOrg) {
+    const { data: o } = await admin.from("organizations").select("settings").eq("id", newOrg as string).maybeSingle();
+    const base = (o?.settings && typeof o.settings === "object" ? o.settings : {}) as Record<string, unknown>;
+    await admin.from("organizations").update({ settings: { ...base, profile: { status: "pending" } } }).eq("id", newOrg as string);
+  }
   if (newOrg && emailCrmEnabled()) await admin.from("organizations").update({ email_onboarding_pending: true }).eq("id", newOrg as string);
   const supabase = await createClient();
   const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });

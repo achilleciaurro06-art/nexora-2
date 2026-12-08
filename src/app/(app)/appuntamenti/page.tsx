@@ -38,7 +38,7 @@ function TimeGrid({ days, byDay, today, label, cname, href }: { days: string[]; 
           {days.map((d) => <Link key={d} href={href(d)} className={cn("nx-t border-l border-line px-2 py-2 text-center text-xs font-medium hover:bg-primary/[0.04]", d === today && "text-primary")}>{label(d)}</Link>)}
         </div>
         <div className="grid" style={{ gridTemplateColumns: `3.25rem repeat(${days.length}, minmax(0, 1fr))` }}>
-          <div>{hours.map((h) => <div key={h} style={{ height: H }} className="pr-2 text-right text-[11px] text-muted"><span className="relative -top-2">{String(h).padStart(2, "0")}:00</span></div>)}</div>
+          <div>{hours.map((h) => <div key={h} style={{ height: H }} className="pr-2 text-right text-xs text-muted"><span className="relative -top-2">{String(h).padStart(2, "0")}:00</span></div>)}</div>
           {days.map((d) => {
             const items = [...(byDay.get(d) ?? [])].sort((a, b) => a.starts_at.localeCompare(b.starts_at));
             // corsie semplici per gli appuntamenti sovrapposti
@@ -51,7 +51,7 @@ function TimeGrid({ days, byDay, today, label, cname, href }: { days: string[]; 
                   const top = ((mins(a.starts_at) - startH * 60) / 60) * H, hgt = Math.max(24, ((mins(a.ends_at) - mins(a.starts_at)) / 60) * H - 2);
                   return (
                     <Link key={a.id} href={`/appuntamenti/${a.id}`} data-testid="appointment" data-status={a.status}
-                      className={cn("nx-t absolute overflow-hidden rounded-sm border-l-[3px] border-primary bg-primary/12 px-1.5 py-1 text-[11px] leading-tight hover:bg-primary/20", a.status === "completed" && "opacity-60 line-through")}
+                      className={cn("nx-t absolute overflow-hidden rounded-sm border-l-[3px] border-primary bg-primary/12 px-1.5 py-1 text-xs leading-tight hover:bg-primary/20", a.status === "completed" && "opacity-60 line-through")}
                       style={{ top, height: hgt, left: `calc(${(l / n) * 100}% + 2px)`, width: `calc(${100 / n}% - 4px)` }}>
                       <span className="font-semibold">{fmtTime(a.starts_at)}–{fmtTime(a.ends_at)}</span> {a.title}{cname(a) ? <span className="block truncate text-muted">{cname(a)}</span> : null}
                     </Link>

@@ -59,7 +59,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ id: str
     <>
       <PageHeader
         title="Revisione dati estratti"
-        description={doc ? `Dal documento «${doc.name as string}». Controlla e correggi i dati: nulla viene creato finché non confermi.` : "Controlla e correggi i dati prima di creare la bozza."}
+        subtitle={doc ? `Dal documento «${doc.name as string}». Controlla e correggi i dati: nulla viene creato finché non confermi.` : "Controlla e correggi i dati prima di creare la bozza."}
         actions={
           <div className="flex gap-2">
             {doc && <Link href={`/documenti/${doc.id}/download?inline=1`} prefetch={false} target="_blank" className={buttonVariants({ variant: "outline" })}>Apri l&apos;originale</Link>}

@@ -73,6 +73,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  /* scala tipografica leggibile: niente testi microscopici (xs 13px, sm 15px, base 17px) */
+  --text-xs: 0.8125rem; --text-xs--line-height: 1.2rem;
+  --text-sm: 0.9375rem; --text-sm--line-height: 1.45rem;
+  --text-base: 1.0625rem; --text-base--line-height: 1.65rem;
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --color-background: var(--background);
@@ -239,7 +243,7 @@ main .nx-surface-dark h2:not(.sr-only)::before, main .nx-surface-ai h2:not(.sr-o
 /* card chiara con bagliore colorato in un angolo (--glow = r,g,b) */
 .nx-card.nx-glow { background: radial-gradient(90% 120% at 100% 0%, rgba(var(--glow), 0.2), transparent 62%), #fff; border-color: var(--edge); box-shadow: var(--shadow-card); }
 /* etichette (dt) delle card statistiche: maiuscoletto sobrio, come negli indicatori della dashboard */
-.nx-card[data-tone="plain"]:not([class*="nx-grad"]) > dt { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.nx-card[data-tone="plain"]:not([class*="nx-grad"]) > dt { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 
 /* micro-animazione sulle scintille dell'AI (solo al passaggio) */
 .nx-spark { transition: transform 240ms var(--ease); }

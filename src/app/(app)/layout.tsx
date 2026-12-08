@@ -42,7 +42,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <form action={logoutAction} className="space-y-2">
       <Link href="/impostazioni/profilo" className="nx-t flex items-center gap-2.5 rounded-md p-1.5 hover:bg-white/[0.06]" aria-label="Il tuo profilo">
         <Avatar name={ctx.fullName ?? ctx.email} url={avatarUrl} size={30} />
-        <span className="min-w-0"><span className="block truncate text-xs font-medium text-white">{ctx.fullName ?? ctx.email}</span><span className="block truncate text-[11px] text-slate-400">{ctx.org.name}</span></span>
+        <span className="min-w-0"><span className="block truncate text-xs font-medium text-white">{ctx.fullName ?? ctx.email}</span><span className="block truncate text-xs text-slate-400">{ctx.org.name}</span></span>
       </Link>
       <button className="nx-t flex h-9 w-full items-center justify-center gap-2 rounded-md border border-white/15 text-xs text-slate-300 hover:bg-white/10 hover:text-white"><LogOut className="size-3.5" />Esci</button>
     </form>

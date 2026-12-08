@@ -83,6 +83,9 @@ export class MockProvider implements AiProvider {
   readonly name = "mock";
   async generate(req: AiRequest): Promise<AiResponse> {
     if (req.system.includes("assistente CRM")) return crmMock(req);
+    if (req.system.includes("profilo strutturato dell'azienda")) return profileMock(req);
+    if (req.system.includes("analisi di una comunicazione")) return emailMock(req);
+    if (req.system.includes("CONOSCENZA utile")) return knowledgeMock(req);
     if (!req.system.includes("PROTOCOLLO")) throw new AiProviderError("mock provider: funzione non simulata", "auth");
     const step = plan(req);
     // lo scenario "tool sconosciuto/proibito" si ottiene con @@calls dall'utente: l'orchestratore deve rifiutarlo
@@ -110,5 +113,43 @@ function crmMock(req: AiRequest): AiResponse {
   else if (has(/grazie|ricevuto/)) { category = "customer_reply"; needs = false; }
   else { confidence = 0.4; }
   const text = JSON.stringify({ category, confidence, reason: "classificazione di prova", summary: body.slice(0, 120), needs_reply: needs, urgency, is_quote_request: quote, is_confirmation: confirm, is_quote_sent: sent, next_action: needs ? "Rispondere al cliente" : "" });
+  return { text, model: "mock-1", inputTokens: Math.ceil((req.system.length + c.length) / 3), outputTokens: Math.ceil(text.length / 3) };
+}
+
+/** Profilo aziendale simulato (solo test): estrae poche parole chiave dalla descrizione, senza inventare nulla. */
+function profileMock(req: AiRequest): AiResponse {
+  const c = req.messages[req.messages.length - 1]?.content ?? "";
+  const d = /<DESCRIZIONE>\n([\s\S]*?)\n<\/DESCRIZIONE>/.exec(c)?.[1] ?? "";
+  const place = /provincia di ([A-Za-zÀ-ù ]+?)(?:[.,]|$)/i.exec(d)?.[1]?.trim() ?? "";
+  const serr = /serrament/i.test(d);
+  const text = JSON.stringify({
+    sector: serr ? "Serramenti e infissi" : "Altro", activity: d.slice(0, 120), offering: serr ? "Serramenti in PVC e alluminio, installazione" : "",
+    clients: /privat/i.test(d) ? "Clienti privati e imprese edili" : "", area: place ? `Provincia di ${place}` : "", goals: "", terminology: serr ? "posa, controtelaio, vetrocamera" : "", notes: "",
+  });
+  return { text, model: "mock-1", inputTokens: Math.ceil((req.system.length + c.length) / 3), outputTokens: Math.ceil(text.length / 3) };
+}
+
+/** Analisi email manuale simulata (solo test): legge mittente e richiesta dal testo, senza inventare. */
+function emailMock(req: AiRequest): AiResponse {
+  const c = req.messages[req.messages.length - 1]?.content ?? "";
+  const body = /<COMUNICAZIONE>\n([\s\S]*?)\n<\/COMUNICAZIONE>/.exec(c)?.[1] ?? "";
+  const email = /[\w.+-]+@[\w-]+\.[\w.-]+/.exec(body)?.[0] ?? "";
+  const name = /^(?:Da|From):\s*([^<\n]+?)\s*(?:<|\n|$)/im.exec(body)?.[1]?.trim() ?? "";
+  const quote = /preventiv|offerta|quotazione/i.test(body);
+  const text = JSON.stringify({
+    summary: body.replace(/\s+/g, " ").slice(0, 160), intent: quote ? "richiesta di preventivo" : "richiesta di informazioni", urgency: /urgent/i.test(body) ? "alta" : "normale",
+    sender_name: name, sender_email: email, company: "", reply_subject: "Re: la tua richiesta",
+    reply_body: `Buongiorno${name ? ` ${name}` : ""},\ngrazie per il messaggio. ${quote ? "Prepariamo il preventivo e le invieremo [prezzo] a breve." : "Le rispondiamo al più presto."}\nCordiali saluti`,
+    next_steps: quote ? ["Preparare il preventivo", "Fissare un follow-up"] : ["Rispondere al cliente"],
+  });
+  return { text, model: "mock-1", inputTokens: Math.ceil((req.system.length + c.length) / 3), outputTokens: Math.ceil(text.length / 3) };
+}
+
+/** Conoscenza da documento simulata (solo test): ripete le righe del testo. */
+function knowledgeMock(req: AiRequest): AiResponse {
+  const c = req.messages[req.messages.length - 1]?.content ?? "";
+  const doc = /<DOCUMENTO>\n([\s\S]*?)\n<\/DOCUMENTO>/.exec(c)?.[1] ?? "";
+  const facts = doc.split(/\n+/).map((l) => l.trim()).filter(Boolean).slice(0, 25);
+  const text = JSON.stringify({ kind: /listino/i.test(doc) ? "listino prezzi" : "documento", summary: facts.slice(0, 2).join(" ").slice(0, 300), facts });
   return { text, model: "mock-1", inputTokens: Math.ceil((req.system.length + c.length) / 3), outputTokens: Math.ceil(text.length / 3) };
 }

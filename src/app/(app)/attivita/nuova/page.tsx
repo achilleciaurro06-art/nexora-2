@@ -29,7 +29,7 @@ export default async function NewTaskPage({ searchParams }: { searchParams: Prom
   const customerId = quote ? (quote.customer_id as string) : isUuid(sp.cliente) ? sp.cliente : undefined;
   return (
     <>
-      <PageHeader title="Nuova attività" description={quote ? `Collegata al preventivo ${quote.number}` : undefined} />
+      <PageHeader title="Nuova attività" subtitle={quote ? `Collegata al preventivo ${quote.number}` : undefined} />
       <TaskEditor
         mode="create" action={createTaskAction}
         defaults={{ customerId, quoteId: quote?.id as string | undefined, assigneeId: ctx.userId, title: quote ? `Follow-up preventivo ${quote.number}` : undefined }}

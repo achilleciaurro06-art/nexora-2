@@ -27,7 +27,7 @@ export function moduleOf(path: string): ModuleKey {
   if (p === "/dashboard") return "dashboard";
   if (p === "/clienti" || p === "/controllo-clienti") return "clienti";
   if (p === "/preventivi" || p === "/catalogo") return "preventivi";
-  if (p === "/email") return "email";
+  if (p === "/email" || p === "/analizza-email") return "email";
   if (p === "/documenti") return "documenti";
   if (["/promemoria", "/attivita", "/appuntamenti", "/followup", "/chiamate"].includes(p)) return "agenda";
   if (p === "/copilot") return "copilot";

@@ -38,6 +38,11 @@ export const orgSettingsSchema = z.object({
     context: text(1500),
     tone: z.enum(["concise", "detailed"]).default("concise"),
   }).default({ context: "", tone: "concise" }),
+  profile: z.object({
+    status: z.enum(["none", "pending", "draft", "confirmed", "skipped"]).default("none"),
+    description: text(2000), sector: text(120), activity: text(600), offering: text(900), clients: text(600),
+    area: text(300), goals: text(600), terminology: text(600), notes: text(900),
+  }).default({ status: "none", description: "", sector: "", activity: "", offering: "", clients: "", area: "", goals: "", terminology: "", notes: "" }),
   email: z.object({
     sender_name: text(120),
     reply_to: z.union([z.literal(""), z.email()]).default(""),
@@ -53,10 +58,11 @@ export function parseOrgSettings(raw: unknown): OrgSettings {
   if (out.success) return out.data;
   // sezione per sezione: una sezione corrotta non azzera le altre
   const sh = orgSettingsSchema.shape;
-  const q = sh.quotes.safeParse(base.quotes), a = sh.ai.safeParse(base.ai), e = sh.email.safeParse(base.email);
+  const q = sh.quotes.safeParse(base.quotes), a = sh.ai.safeParse(base.ai), e = sh.email.safeParse(base.email), pr = sh.profile.safeParse(base.profile);
   return {
     quotes: q.success ? q.data : sh.quotes.parse(undefined),
     ai: a.success ? a.data : sh.ai.parse(undefined),
+    profile: pr.success ? pr.data : sh.profile.parse(undefined),
     email: e.success ? e.data : sh.email.parse(undefined),
   };
 }

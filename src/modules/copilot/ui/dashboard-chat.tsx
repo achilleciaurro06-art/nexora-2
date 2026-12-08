@@ -25,12 +25,11 @@ export function DashboardChat({ canConfirm }: { canConfirm: boolean }) {
   }, []);
   return (
     <section ref={ref} aria-label="Chat con il Copilot" data-testid="dashboard-chat" className="overflow-hidden rounded-lg border border-border bg-card shadow-card">
-      <div className="nx-surface-ai relative overflow-hidden px-5 py-4">
+      <div className="nx-surface-ai relative overflow-hidden px-6 py-6">
         <DigitalTexture intensity="medium" />
         <div className="relative z-10">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-sky"><Sparkles className="size-3.5" />NEXUM Intelligence</p>
-          <h2 className="mt-1 text-lg font-semibold text-white">Chiedi a NEXUM</h2>
-          <p className="text-xs text-slate-300">Conosce i dati della tua azienda e propone azioni che confermi tu.</p>
+          <h2 className="mt-1 !text-[1.75rem] font-bold text-white">Cosa vuoi fare oggi?</h2>
         </div>
       </div>
       <div className="p-4">

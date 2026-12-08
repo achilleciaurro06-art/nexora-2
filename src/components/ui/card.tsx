@@ -19,15 +19,16 @@ export function Card({ className, tone = "plain", ...props }: React.HTMLAttribut
 export function Badge({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
   return <span className={cn("inline-flex items-center rounded-sm border border-input bg-chip px-2 py-0.5 text-xs font-semibold text-head", className)} {...props} />;
 }
-export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: React.ReactNode }) {
+/** `description` = spiegazione secondaria (solo tooltip); `subtitle` = informazione del record, sempre visibile. */
+export function PageHeader({ title, description, subtitle, actions }: { title: string; description?: string; subtitle?: string; actions?: React.ReactNode }) {
   return (
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
       <div className="flex min-w-0 items-center gap-3.5">
         <ModuleChip />
         <div className="min-w-0">
-          <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight text-foreground">{title}</h1>
+          <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight text-foreground md:text-[2.25rem]">{title}{description ? <span title={description} aria-label={description} role="img" className="ml-2 inline-flex size-5 translate-y-[-0.25rem] cursor-help items-center justify-center rounded-full border border-input align-middle text-xs font-semibold text-muted">i</span> : null}</h1>
           <span aria-hidden className="mt-1 block h-[3px] w-14 rounded-full bg-gradient-to-r from-primary via-blue to-cyan" />
-          {description ? <p className="mt-0.5 max-w-3xl text-sm text-muted">{description}</p> : null}
+          {subtitle ? <p className="mt-1.5 max-w-3xl text-base text-muted">{subtitle}</p> : null}
         </div>
       </div>
       {actions}

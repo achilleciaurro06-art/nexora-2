@@ -43,7 +43,7 @@ export default async function FollowUpPage({ params }: { params: Promise<{ id: s
     : e.event === "rescheduled" ? `Riprogrammato: dal ${fmtDay(e.from_due!)} al ${fmtDay(e.to_due!)}` : "Dati modificati";
   return (
     <>
-      <PageHeader title={f.title as string} description={f.reason ? (f.reason as string) : undefined}
+      <PageHeader title={f.title as string} subtitle={f.reason ? (f.reason as string) : undefined}
         actions={
           <div className="flex flex-wrap gap-2">
             <Link href={`/clienti/${f.customer_id}`} className={buttonVariants({ variant: "outline" })}>Scheda cliente</Link>

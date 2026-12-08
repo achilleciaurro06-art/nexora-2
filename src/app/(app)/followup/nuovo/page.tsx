@@ -37,7 +37,7 @@ export default async function NewFollowUpPage({ searchParams }: { searchParams: 
   } else if (isUuid(sp.cliente)) d.customerId = sp.cliente;
   return (
     <>
-      <PageHeader title="Nuovo follow-up" description={from ? `Creato ${from}` : "Un ricontatto commerciale con data, responsabile e cronologia."} />
+      <PageHeader title="Nuovo follow-up" subtitle={from ? `Creato ${from}` : "Un ricontatto commerciale con data, responsabile e cronologia."} />
       <FollowUpForm mode="create" action={createFollowUpAction} defaults={d} customers={customers.map((c) => ({ id: c.id, name: c.name }))}
         quotes={(quotes ?? []) as { id: string; number: string; title: string | null; customer_id: string }[]} members={members} />
     </>

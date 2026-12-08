@@ -35,7 +35,7 @@ export default async function DocumentPage({ params }: { params: Promise<{ id: s
   const quote = Array.isArray(doc.quotes) ? doc.quotes[0] : doc.quotes;
   return (
     <>
-      <PageHeader title={doc.name as string} description={`${documentLabel(mime)} · ${((doc.size_bytes as number) / 1024).toFixed(0)} KB · caricato il ${new Date(doc.created_at as string).toLocaleDateString("it-IT")}`}
+      <PageHeader title={doc.name as string} subtitle={`${documentLabel(mime)} · ${((doc.size_bytes as number) / 1024).toFixed(0)} KB · caricato il ${new Date(doc.created_at as string).toLocaleDateString("it-IT")}`}
         actions={
           <div className="flex flex-wrap gap-2">
             {viewable && <Link href={`/documenti/${id}/download?inline=1`} prefetch={false} target="_blank" className={buttonVariants({ variant: "outline" })}>Visualizza</Link>}

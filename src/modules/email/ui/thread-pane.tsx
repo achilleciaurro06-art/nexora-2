@@ -23,7 +23,7 @@ export async function ThreadPane({ orgId, activeId }: { orgId: string; activeId?
                 className={cn("nx-t flex gap-3 border-l-[3px] px-3 py-3 text-sm hover:bg-primary/[0.04]", t.id === activeId ? "border-primary bg-primary/[0.06]" : "border-transparent")}>
                 <Avatar name={from} size={32} />
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-baseline justify-between gap-2"><span className={cn("truncate", unread ? "font-semibold" : "font-medium")}>{from}</span><span className="shrink-0 text-[11px] text-muted">{l ? when(l.message_at) : ""}</span></span>
+                  <span className="flex items-baseline justify-between gap-2"><span className={cn("truncate", unread ? "font-semibold" : "font-medium")}>{from}</span><span className="shrink-0 text-xs text-muted">{l ? when(l.message_at) : ""}</span></span>
                   <span className={cn("block truncate", unread && "font-medium")}>{t.subject || "(senza oggetto)"}</span>
                 </span>
                 {unread && <span aria-label={`${t.unread_count} non lette`} className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" />}

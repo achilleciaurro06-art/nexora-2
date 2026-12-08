@@ -68,14 +68,14 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <PageHeader title={archived ? `${terms.customer_plural} archiviati` : terms.customer_plural} description={`${customers.length} risultati`}
+      <PageHeader title={archived ? `${terms.customer_plural} archiviati` : terms.customer_plural} subtitle={`${customers.length} risultati`}
         actions={canWrite && !archived ? <Link href="/clienti/nuovo" className={buttonVariants()}><Plus className="size-4" />Nuovo {terms.customer_singular.toLowerCase()}</Link> : null} />
       {sp.eliminato && <div className="mb-4"><Alert kind="success">Cliente eliminato definitivamente.</Alert></div>}
 
       <dl className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Indicatori dell'elenco">
         {kpis.map((k) => k.featured
-          ? <Card key={k.label} className="nx-grad-brand border-transparent px-4 py-3 text-white shadow-[0_6px_18px_rgba(37,99,235,0.3)]"><dt className="text-[11px] font-semibold uppercase tracking-[0.12em]">{k.label}</dt><dd className="mt-1 text-[1.9rem] font-bold leading-none tabular-nums">{k.value}</dd></Card>
-          : <Card key={k.label} className={`nx-glow relative overflow-hidden px-4 py-3 pt-4 ${k.glow}`}><span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] ${k.bar}`} /><dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{k.label}</dt><dd className="mt-1 text-[1.9rem] font-bold leading-none tabular-nums">{k.value}</dd></Card>)}
+          ? <Card key={k.label} className="nx-grad-brand border-transparent px-4 py-3 text-white shadow-[0_6px_18px_rgba(37,99,235,0.3)]"><dt className="text-xs font-semibold uppercase tracking-[0.12em]">{k.label}</dt><dd className="mt-1 text-[1.9rem] font-bold leading-none tabular-nums">{k.value}</dd></Card>
+          : <Card key={k.label} className={`nx-glow relative overflow-hidden px-4 py-3 pt-4 ${k.glow}`}><span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] ${k.bar}`} /><dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{k.label}</dt><dd className="mt-1 text-[1.9rem] font-bold leading-none tabular-nums">{k.value}</dd></Card>)}
       </dl>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

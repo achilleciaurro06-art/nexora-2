@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { requireContext } from "@/server/auth/session";
 import { createClient } from "@/server/supabase/server";
 import { can } from "@/server/auth/permissions";
 import { updateAiSettingsAction } from "@/modules/impostazioni/actions";
 import { ActionForm } from "@/modules/impostazioni/ui/forms";
 import { parseOrgSettings } from "@/modules/impostazioni/settings";
+import { ProfileEditor } from "@/modules/profilo/ui/profile-ui";
 import { Card } from "@/components/ui/card";
 import { CreditsPanel, type UsageView } from "@/modules/copilot/ui/credits";
 import { Label, Select, Textarea } from "@/components/ui/input";
@@ -21,10 +23,17 @@ export default async function AiSettingsPage() {
     db.from("ai_quotas").select("monthly_token_limit, tokens_used, input_price_micro_per_mtok, output_price_micro_per_mtok").eq("organization_id", orgId).maybeSingle(),
     db.from("ai_usage").select("id, created_at, feature, model, input_tokens, output_tokens, cost_micro_eur, status, tokens_source, cost_source").eq("organization_id", orgId).gte("created_at", monthStart).order("created_at", { ascending: false }).limit(25),
   ]);
-  const ai = parseOrgSettings(org?.settings).ai;
+  const parsedSettings = parseOrgSettings(org?.settings);
+  const ai = parsedSettings.ai;
   const used = Number(quota?.tokens_used ?? 0), limit = Number(quota?.monthly_token_limit ?? 0);
   return (
     <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
+      <div className="space-y-6">
+      <Card data-testid="company-profile">
+        <h2 className="mb-4">Profilo dell&apos;azienda</h2>
+        <ProfileEditor profile={parsedSettings.profile} readOnly={!canEdit} />
+        {canEdit && <Link href="/benvenuto" className="mt-4 inline-block text-base font-medium text-link hover:underline">Rigenera il profilo da una nuova descrizione</Link>}
+      </Card>
       <Card>
         <h2 className="mb-1 font-medium">Preferenze del Copilot</h2>
         <p className="mb-4 text-sm text-muted">Il contesto che scrivi qui viene fornito al Copilot a ogni richiesta (consuma token: sii sintetico). Non inserire dati riservati o password.</p>
@@ -41,6 +50,7 @@ export default async function AiSettingsPage() {
           </div>
         </ActionForm>
       </Card>
+      </div>
       <CreditsPanel quota={quota ? { limit, used, inputPrice: quota.input_price_micro_per_mtok === null ? null : Number(quota.input_price_micro_per_mtok), outputPrice: quota.output_price_micro_per_mtok === null ? null : Number(quota.output_price_micro_per_mtok) } : null}
         usage={(usage ?? []) as UsageView[]} scope={can(ctx.org.role, "members:manage") ? "organization" : "mine"} />
     </div>

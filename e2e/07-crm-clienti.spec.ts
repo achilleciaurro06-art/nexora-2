@@ -11,7 +11,8 @@ const org = () => sql("select id from public.organizations where name = 'Azienda
 const eur = (n: number) => new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", useGrouping: "always" }).format(n).replace(/\s/g, " ");
 const dashboardCustomers = async (page: Page) => {
   await page.goto("/dashboard");
-  const t = await page.locator('a[href="/clienti"]').filter({ hasText: "Clienti" }).first().innerText();
+  await page.getByTestId("dash-stats").locator("summary").click();
+  const t = await page.getByTestId("dash-stats").locator('a[href="/clienti"]').filter({ hasText: "Clienti" }).first().innerText();
   return Number(/(\d+)/.exec(t.replace(/Clienti/, ""))?.[1]);
 };
 let activeBefore = 0;

@@ -13,7 +13,7 @@ import { addDays, fmtDay, fmtTime, todayIn } from "@/lib/datetime";
 import { listMembers, nameMap } from "@/modules/organizzazioni/queries";
 import { RANGES, countByMonth, monthBuckets, parseRange, periodSummary, quotesByMonth, rangeStart } from "@/modules/dashboard/metrics";
 import { TrendChart } from "@/modules/dashboard/trend-chart";
-import { parseUserPrefs } from "@/modules/impostazioni/settings";
+import { parseOrgSettings, parseUserPrefs } from "@/modules/impostazioni/settings";
 import { can } from "@/server/auth/permissions";
 import { emailCrmEnabled } from "@/lib/features";
 import { loadSnapshot } from "@/modules/insights/snapshot";
@@ -39,6 +39,11 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     const { data: onb } = await db.from("organizations").select("email_onboarding_pending").eq("id", ctx.org.organizationId).maybeSingle();
     if (onb?.email_onboarding_pending) redirect("/collega-email");
   }
+  // primo accesso di una nuova azienda: profilo intelligente (solo chi può modificare le impostazioni; «Più tardi» lo salta)
+  const { data: orgRow } = await db.from("organizations").select("settings").eq("id", ctx.org.organizationId).maybeSingle();
+  const companyProfile = parseOrgSettings(orgRow?.settings).profile;
+  // (con il collegamento email attivo, l'onboarding email viene prima e il profilo resta proposto dalla card in dashboard)
+  if (!emailCrmEnabled() && companyProfile.status === "pending" && can(ctx.org.role, "settings:manage")) redirect("/benvenuto");
   const { data: prof } = await db.from("profiles").select("preferences").eq("id", ctx.userId).maybeSingle();
   const range = parseRange(sp.range ?? parseUserPrefs(prof?.preferences).appearance.dashboard_range);
   const orgId = ctx.org.organizationId;
@@ -165,19 +170,34 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 <Link href="/preventivi/nuovo" className={buttonVariants({ size: "default", variant: "light" })}><Plus className="size-4" />Nuovo preventivo</Link>
               </>
             )}
-            <Link href="/notifiche" aria-label="Apri le notifiche" className="nx-t relative rounded-md border border-white/15 p-2.5 text-slate-200 hover:bg-white/10"><Bell className="size-[18px]" />{(unreadCount ?? 0) > 0 && <span className="absolute -right-1 -top-1 min-w-4 rounded-sm bg-sky px-1 text-center text-[10px] font-bold text-carbon">{unreadCount}</span>}</Link>
+            <Link href="/notifiche" aria-label="Apri le notifiche" className="nx-t relative rounded-md border border-white/15 p-2.5 text-slate-200 hover:bg-white/10"><Bell className="size-[18px]" />{(unreadCount ?? 0) > 0 && <span className="absolute -right-1 -top-1 min-w-4 rounded-sm bg-sky px-1 text-center text-xs font-bold text-carbon">{unreadCount}</span>}</Link>
             <Link href="/impostazioni/profilo" aria-label="Apri il profilo" className="nx-t rounded-full ring-2 ring-white/20 hover:ring-sky/70"><Avatar name={ctx.fullName ?? ctx.email} size={36} /></Link>
           </div>
         </div>
       </header>
 
+
+      {/* il Copilot è il protagonista: grande, in alto, subito dopo l'intestazione */}
+      <aside aria-label="NEXUM Intelligence" className="mb-8" data-testid="copilot-hero">
+        {can(ctx.org.role, "ai:use") ? <DashboardChat canConfirm={canWriteData} /> : (
+          <Card><h2>NEXUM Intelligence</h2><p className="mt-1 text-base text-muted">Il tuo ruolo non prevede l&apos;uso del Copilot.</p></Card>
+        )}
+      </aside>
+      {companyProfile.status !== "confirmed" && can(ctx.org.role, "settings:manage") && (
+        <Link href="/benvenuto" data-testid="profile-cta" className="nx-t mb-8 flex items-center justify-between gap-4 rounded-lg border border-primary/40 bg-white px-5 py-4 text-lg font-semibold hover:border-primary">
+          <span>Racconta la tua azienda al Copilot: risponderà in modo più preciso</span><ChevronRight className="size-5 shrink-0" />
+        </Link>
+      )}
+
+      {snapshot && <AiSection summary={buildSummary(snapshot)} insights={insights} seenBefore={seenBefore} canWrite={canWriteData} canUseAi={can(ctx.org.role, "ai:use")} />}
+
       <section aria-label="Il lavoro di oggi" className="mb-8" data-testid="today-work">
         <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-semibold">Cosa fare oggi</h2><Link className="text-sm font-medium text-link hover:underline" href="/promemoria">Apri i promemoria</Link></div>
         <div className="nx-stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Link href="/promemoria?vista=oggi" className="block"><Card className="nx-lift nx-grad-brand h-full border-transparent p-4 text-white shadow-[0_6px_18px_rgba(37,99,235,0.3)]"><div className="flex items-start justify-between gap-2"><p className="text-[10px] font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Da completare oggi</p><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-white text-primary shadow-md"><CheckSquare className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem]" data-testid="dash-today">{ac.today}</p><p className="mt-1.5 text-xs font-semibold text-[#ece8ff]">{mineToday} assegnati a te</p></Card></Link>
-          <Link href="/promemoria?vista=ritardo" className="block"><Card className={`nx-lift h-full p-4 ${ac.overdue > 0 ? "border-transparent bg-gradient-to-br from-danger-bright to-danger text-white shadow-[0_6px_18px_rgba(220,38,38,0.28)]" : "border-l-[5px] border-l-neutral"}`}><div className="flex items-start justify-between gap-2"><p className="text-[10px] font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Scaduti</p><span className={`inline-flex size-8 shrink-0 items-center justify-center rounded-md shadow-md ${ac.overdue > 0 ? "bg-white text-danger" : "bg-neutral text-white"}`}><AlertTriangle className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem]" data-testid="dash-overdue">{ac.overdue}</p><p className={`mt-1.5 text-xs font-semibold ${ac.overdue > 0 ? "text-[#ffe3e6]" : "text-muted"}`}>{ac.urgent} urgenti</p></Card></Link>
-          <Link href="/followup" className="block"><Card className="nx-lift nx-glow h-full border-l-[3px] border-l-warning p-4 [--glow:99,102,241]"><div className="flex items-start justify-between gap-2"><p className="text-[10px] font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Follow-up da effettuare</p><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-indigo-strong to-indigo text-white shadow-md"><Repeat className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem] text-warning-ink" data-testid="dash-followups">{followUpsDue}</p><p className="mt-1.5 text-xs font-medium text-muted">con data di oggi o passata</p></Card></Link>
-          <Link href="/appuntamenti?vista=elenco" className="block"><Card className="nx-lift nx-glow h-full border-l-[3px] border-l-blue p-4 [--glow:37,99,235]"><div className="flex items-start justify-between gap-2"><p className="text-[10px] font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Appuntamenti (7 giorni)</p><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-blue to-cyan text-white shadow-md"><CalendarClock className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem] text-link" data-testid="dash-appointments">{nextApps.length}</p><p className="mt-1.5 text-xs font-medium text-muted">{nextApps[0] ? `Prossimo: ${fmtDay(nextApps[0].when_date!)} ${fmtTime(nextApps[0].when_at!)}` : "nessuno in programma"}</p></Card></Link>
+          <Link href="/promemoria?vista=oggi" className="block"><Card className="nx-lift nx-grad-brand h-full border-transparent p-4 text-white shadow-[0_6px_18px_rgba(37,99,235,0.3)]"><div className="flex items-start justify-between gap-2"><p className="text-xs font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Da completare oggi</p><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-white text-primary shadow-md"><CheckSquare className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem]" data-testid="dash-today">{ac.today}</p><p className="mt-1.5 text-xs font-semibold text-[#ece8ff]">{mineToday} assegnati a te</p></Card></Link>
+          <Link href="/promemoria?vista=ritardo" className="block"><Card className={`nx-lift h-full p-4 ${ac.overdue > 0 ? "border-transparent bg-gradient-to-br from-danger-bright to-danger text-white shadow-[0_6px_18px_rgba(220,38,38,0.28)]" : "border-l-[5px] border-l-neutral"}`}><div className="flex items-start justify-between gap-2"><p className="text-xs font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Scaduti</p><span className={`inline-flex size-8 shrink-0 items-center justify-center rounded-md shadow-md ${ac.overdue > 0 ? "bg-white text-danger" : "bg-neutral text-white"}`}><AlertTriangle className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem]" data-testid="dash-overdue">{ac.overdue}</p><p className={`mt-1.5 text-xs font-semibold ${ac.overdue > 0 ? "text-[#ffe3e6]" : "text-muted"}`}>{ac.urgent} urgenti</p></Card></Link>
+          <Link href="/followup" className="block"><Card className="nx-lift nx-glow h-full border-l-[3px] border-l-warning p-4 [--glow:99,102,241]"><div className="flex items-start justify-between gap-2"><p className="text-xs font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Follow-up da effettuare</p><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-indigo-strong to-indigo text-white shadow-md"><Repeat className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem] text-warning-ink" data-testid="dash-followups">{followUpsDue}</p><p className="mt-1.5 text-xs font-medium text-muted">con data di oggi o passata</p></Card></Link>
+          <Link href="/appuntamenti?vista=elenco" className="block"><Card className="nx-lift nx-glow h-full border-l-[3px] border-l-blue p-4 [--glow:37,99,235]"><div className="flex items-start justify-between gap-2"><p className="text-xs font-semibold uppercase tracking-[0.05em] sm:text-xs sm:tracking-[0.1em]">Appuntamenti (7 giorni)</p><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-blue to-cyan text-white shadow-md"><CalendarClock className="size-4" /></span></div><p className="mt-2 text-[1.7rem] font-bold leading-none tabular-nums sm:text-[2.2rem] text-link" data-testid="dash-appointments">{nextApps.length}</p><p className="mt-1.5 text-xs font-medium text-muted">{nextApps[0] ? `Prossimo: ${fmtDay(nextApps[0].when_date!)} ${fmtTime(nextApps[0].when_at!)}` : "nessuno in programma"}</p></Card></Link>
         </div>
         <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
           <Card>
@@ -232,7 +252,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </div>
       </section>
 
-      <h2 className="mb-3 text-lg font-semibold">Andamento dell&apos;attività</h2>
+      <details className="group mt-2" data-testid="dash-stats">
+      <summary className="mb-4 flex cursor-pointer list-none items-center gap-2 text-xl font-bold marker:hidden"><ChevronRight className="size-5 transition-transform group-open:rotate-90" />Andamento e statistiche</summary>
       {/* indicatori principali */}
       <div className="nx-stagger grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {mainKpis.map((k) => {
@@ -240,20 +261,20 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           const body = k.variant === "featured" ? (
             <Card className="nx-lift nx-grad-night relative h-full overflow-hidden border-transparent p-3.5 text-white shadow-[0_8px_24px_rgba(27,42,110,0.4)] sm:p-5">
               <PixelFade side="right" tone="cyan" size={6} className="bottom-2 right-2 top-auto translate-y-0 opacity-70 [mask-image:linear-gradient(to_left,black,transparent)]" />
-              <div className="relative flex items-start justify-between"><p className="text-[10px] font-semibold uppercase tracking-[0.06em] opacity-90 sm:text-xs sm:tracking-[0.12em]">{k.label}</p><span className="inline-flex size-8 items-center justify-center rounded-md sm:size-10 bg-white text-primary shadow-md"><Icon className="size-5" /></span></div>
+              <div className="relative flex items-start justify-between"><p className="text-xs font-semibold uppercase tracking-[0.06em] opacity-90 sm:text-xs sm:tracking-[0.12em]">{k.label}</p><span className="inline-flex size-8 items-center justify-center rounded-md sm:size-10 bg-white text-primary shadow-md"><Icon className="size-5" /></span></div>
               <p className="relative mt-3 text-[1.45rem] font-bold leading-none tracking-tight tabular-nums sm:text-[2.5rem]">{k.value}</p>
               {k.sub && <p className="relative mt-2 text-xs font-medium text-[#dbe7ff]">{k.sub}</p>}
             </Card>
           ) : k.variant === "solid" ? (
             <Card className="nx-lift h-full overflow-hidden border-transparent bg-gradient-to-br from-success-strong to-[#0369a1] p-3.5 text-white sm:p-5 shadow-[0_8px_22px_rgba(2,121,180,0.32)]">
-              <div className="flex items-start justify-between"><p className="text-[10px] font-semibold uppercase tracking-[0.06em] opacity-90 sm:text-xs sm:tracking-[0.12em]">{k.label}</p><span className="inline-flex size-8 items-center justify-center rounded-md sm:size-10 bg-white text-success-strong shadow-md"><Icon className="size-5" /></span></div>
+              <div className="flex items-start justify-between"><p className="text-xs font-semibold uppercase tracking-[0.06em] opacity-90 sm:text-xs sm:tracking-[0.12em]">{k.label}</p><span className="inline-flex size-8 items-center justify-center rounded-md sm:size-10 bg-white text-success-strong shadow-md"><Icon className="size-5" /></span></div>
               <p className="mt-3 text-[1.45rem] font-bold leading-none tracking-tight tabular-nums sm:text-[2.5rem]">{k.value}</p>
               {k.sub && <p className="mt-2 text-xs font-semibold text-white">{k.sub}</p>}
             </Card>
           ) : (
             <Card className={`nx-lift nx-glow relative h-full overflow-hidden p-3.5 pt-5 sm:p-5 sm:pt-6 ${k.glow}`}>
               <span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] ${k.bar}`} />
-              <div className="flex items-start justify-between"><p className="text-[10px] font-semibold uppercase tracking-[0.06em] opacity-90 sm:text-xs sm:tracking-[0.12em]">{k.label}</p><span className={`inline-flex size-8 items-center justify-center rounded-md sm:size-10 shadow-md ${k.chip}`}><Icon className="size-5" /></span></div>
+              <div className="flex items-start justify-between"><p className="text-xs font-semibold uppercase tracking-[0.06em] opacity-90 sm:text-xs sm:tracking-[0.12em]">{k.label}</p><span className={`inline-flex size-8 items-center justify-center rounded-md sm:size-10 shadow-md ${k.chip}`}><Icon className="size-5" /></span></div>
               <p className="mt-3 text-[1.45rem] font-bold leading-none tracking-tight tabular-nums sm:text-[2.5rem]">{k.value}</p>
               {k.sub && <p className="mt-2 text-xs font-medium text-muted">{k.sub}</p>}
             </Card>
@@ -271,7 +292,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </div>
 
       {/* area centrale: performance commerciale + NEXUM Intelligence */}
-      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="mt-6 grid grid-cols-1 gap-4">
         <section aria-label="Andamento nel periodo" className="space-y-4">
           <Card className="p-6">
             <h2 className="mb-4 text-lg font-semibold">Andamento commerciale</h2>
@@ -284,14 +305,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </div>
           <Card><TrendChart rows={acquired} mode="count" caption="Nuovi clienti per mese" /></Card>
         </section>
-        <aside aria-label="NEXUM Intelligence" className="space-y-4">
-          {can(ctx.org.role, "ai:use") ? <DashboardChat canConfirm={canWriteData} /> : (
-            <Card><h2 className="font-semibold">NEXUM Intelligence</h2><p className="mt-1 text-sm text-muted">Il tuo ruolo non prevede l&apos;uso del Copilot: le segnalazioni qui sotto restano consultabili.</p></Card>
-          )}
-        </aside>
       </div>
 
-      {snapshot && <AiSection summary={buildSummary(snapshot)} insights={insights} seenBefore={seenBefore} canWrite={canWriteData} canUseAi={can(ctx.org.role, "ai:use")} />}
 
 
       {/* area inferiore: ultimi preventivi, clienti recenti, prossime attività */}
@@ -376,6 +391,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           )}
         </Card>
       </div>
+      </details>
     </>
   );
 }

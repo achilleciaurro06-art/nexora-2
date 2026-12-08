@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Bell, CalendarDays, ChevronsLeft, ChevronsRight, FileText, FolderOpen, LayoutDashboard, Mail, MoreHorizontal, Radar, Settings, ShieldCheck, Sparkles, Users, X, CheckSquare, Clock, Repeat, BellRing } from "lucide-react";
+import { Bell, CalendarDays, ChevronsLeft, ChevronsRight, FileText, FolderOpen, LayoutDashboard, Mail, MailSearch, MoreHorizontal, Radar, Settings, ShieldCheck, Sparkles, Users, X, CheckSquare, Clock, Repeat, BellRing } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { moduleOf, moduleStyle } from "./modules";
 import { PixelFade } from "@/components/brand/pixel-fade";
@@ -17,6 +17,7 @@ const MAIN: Item[] = [
   { href: "/preventivi", label: "Preventivi", icon: FileText },
   { href: "/email", label: "Email", icon: Mail },
   { href: "/documenti", label: "Documenti", icon: FolderOpen },
+  { href: "/analizza-email", label: "Analizza email", icon: MailSearch },
 ];
 /** Agenda: raggruppa le sezioni già esistenti (nessuna route nuova). */
 const AGENDA: Item[] = [
@@ -61,7 +62,7 @@ export function Sidebar({ emailCrm = false, isPlatformAdmin, labels = {}, badges
           <Icon strokeWidth={1.8} className={cn(opts.child ? "size-[15px]" : "size-[17px]", active ? "text-white" : moduleStyle(moduleOf(i.href)).onDark)} />
         </span>
         {!collapsed && <span className="truncate">{label(i)}</span>}
-        {badge > 0 && <span className={cn("rounded-sm bg-sky px-1.5 text-[11px] font-bold text-[#06283d]", collapsed ? "absolute right-1.5 top-1" : "ml-auto")} aria-label={`${badge} non lette`}>{badge}</span>}
+        {badge > 0 && <span className={cn("rounded-sm bg-sky px-1.5 text-xs font-bold text-[#06283d]", collapsed ? "absolute right-1.5 top-1" : "ml-auto")} aria-label={`${badge} non lette`}>{badge}</span>}
       </Link>
     );
   };
@@ -77,7 +78,7 @@ export function Sidebar({ emailCrm = false, isPlatformAdmin, labels = {}, badges
 
       <nav className="mt-[clamp(4px,1.2dvh,12px)] flex-1 space-y-0.5 overflow-y-auto px-3 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Principale">
         {MAIN.filter((i) => emailCrm || !EMAIL_CRM_HREFS.includes(i.href)).map((i) => link(i))}
-        <p className={cn("flex items-center gap-2 px-3 pb-1 pt-[clamp(6px,1.8dvh,16px)] text-[11px] font-bold uppercase tracking-wider text-slate-400", collapsed && "justify-center px-0")}>
+        <p className={cn("flex items-center gap-2 px-3 pb-1 pt-[clamp(6px,1.8dvh,16px)] text-xs font-bold uppercase tracking-wider text-slate-400", collapsed && "justify-center px-0")}>
           <CalendarDays className="size-3.5 text-sky" />{!collapsed && "Agenda"}
         </p>
         {AGENDA.map((i) => link(i, { child: true }))}
@@ -91,13 +92,13 @@ export function Sidebar({ emailCrm = false, isPlatformAdmin, labels = {}, badges
           {!collapsed && <PixelFade side="right" tone="cyan" size={5} className="right-1 opacity-60 [mask-image:linear-gradient(to_left,black,transparent)]" />}
           <Sparkles className="nx-spark relative size-[18px] shrink-0 text-white" />
           {!collapsed && <span className="relative">Copilot AI</span>}
-          {!collapsed && <span aria-hidden className="relative ml-auto rounded-sm bg-aqua px-1.5 py-px text-[10px] font-extrabold tracking-wide text-[#06222b]">AI</span>}
+          {!collapsed && <span aria-hidden className="relative ml-auto rounded-sm bg-aqua px-1.5 py-px text-xs font-extrabold tracking-wide text-[#06222b]">AI</span>}
         </Link>
         <Link href="/notifiche" aria-label={unread ? `Notifiche: ${unread} non lette` : "Notifiche"} title={collapsed ? "Notifiche" : undefined}
           className={cn("nx-t relative flex h-[clamp(30px,4.3dvh,40px)] items-center gap-3 rounded-md px-3 text-sm text-slate-300 hover:bg-white/[0.06] hover:text-white", collapsed && "justify-center px-0")}>
           <Bell className="size-[18px] shrink-0 text-slate-400" />
           {!collapsed && <span>Notifiche</span>}
-          {unread > 0 && <span className={cn("rounded-sm bg-sky px-1.5 text-[11px] font-bold text-[#06283d]", collapsed ? "absolute right-1.5 top-1" : "ml-auto")}>{unread > 99 ? "99+" : unread}</span>}
+          {unread > 0 && <span className={cn("rounded-sm bg-sky px-1.5 text-xs font-bold text-[#06283d]", collapsed ? "absolute right-1.5 top-1" : "ml-auto")}>{unread > 99 ? "99+" : unread}</span>}
         </Link>
         {link(SETTINGS)}
         <div className={cn("pt-2", collapsed && "hidden")}>{userSlot}</div>
@@ -116,7 +117,7 @@ export function BottomNav({ emailCrm = false, isPlatformAdmin, labels = {}, unre
   const m = (href: string) => MAIN.find((i) => i.href === href)!;
   const primary: Item[] = [m("/dashboard"), m("/clienti"), m("/preventivi"), { href: "/promemoria", label: "Agenda", icon: CalendarDays }];
   const agendaOn = AGENDA.some((a) => on(path, a.href));
-  const more: Item[] = [...(emailCrm ? [m("/controllo-clienti"), m("/email")] : []), m("/documenti"), ...AGENDA.slice(1), COPILOT, { href: "/notifiche", label: "Notifiche", icon: Bell }, SETTINGS, ...(isPlatformAdmin ? [ADMIN] : [])];
+  const more: Item[] = [...(emailCrm ? [m("/controllo-clienti"), m("/email")] : []), m("/documenti"), m("/analizza-email"), ...AGENDA.slice(1), COPILOT, { href: "/notifiche", label: "Notifiche", icon: Bell }, SETTINGS, ...(isPlatformAdmin ? [ADMIN] : [])];
   const moreOn = more.some((m) => on(path, m.href)) && !agendaOn;
   return (
     <>
@@ -125,12 +126,12 @@ export function BottomNav({ emailCrm = false, isPlatformAdmin, labels = {}, unre
           const active = i.label === "Agenda" ? agendaOn : on(path, i.href);
           const Icon = i.icon;
           return (
-            <Link key={i.href} href={i.href} aria-current={active ? "page" : undefined} className={cn("nx-t flex flex-col items-center gap-0.5 py-2 text-[11px]", active ? "font-semibold text-white" : "text-slate-300")}>
+            <Link key={i.href} href={i.href} aria-current={active ? "page" : undefined} className={cn("nx-t flex flex-col items-center gap-0.5 py-2 text-xs", active ? "font-semibold text-white" : "text-slate-300")}>
               <Icon className={cn("size-5", active ? "text-sky" : moduleStyle(moduleOf(i.href)).onDark)} />{labels[i.href] ?? i.label}
             </Link>
           );
         })}
-        <button type="button" onClick={() => setOpen(true)} aria-label="Altre sezioni" className={cn("nx-t relative flex flex-col items-center gap-0.5 py-2 text-[11px]", moreOn || open ? "text-white" : "text-slate-400")}>
+        <button type="button" onClick={() => setOpen(true)} aria-label="Altre sezioni" className={cn("nx-t relative flex flex-col items-center gap-0.5 py-2 text-xs", moreOn || open ? "text-white" : "text-slate-400")}>
           <MoreHorizontal className="size-5" />Altro
           {unread > 0 && <span className="absolute right-[28%] top-1.5 size-2 rounded-full bg-sky" />}
         </button>

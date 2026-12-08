@@ -68,7 +68,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
   return (
     <>
       <PageHeader title={customer.name}
-        description={[customer.customer_type ? CUSTOMER_TYPE_LABEL[customer.customer_type] : null, customer.industry, customer.city, customer.vat_number && `P.IVA ${customer.vat_number}`].filter(Boolean).join(" · ") || undefined}
+        subtitle={[customer.customer_type ? CUSTOMER_TYPE_LABEL[customer.customer_type] : null, customer.industry, customer.city, customer.vat_number && `P.IVA ${customer.vat_number}`].filter(Boolean).join(" · ") || undefined}
         actions={
           <div className="flex flex-wrap gap-2">
             {canWrite && <Link href={`/preventivi/nuovo?cliente=${id}`} className={buttonVariants()}>Nuovo preventivo</Link>}

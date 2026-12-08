@@ -107,6 +107,7 @@ test("fatturato registrato: solo su preventivi accettati, distinto dal valore, c
   await expect(card.getByTestId("billed-total")).toHaveText(/366,61/);
   await expect(card.getByText(/FT-2026-9/)).toBeVisible();
   await page.goto("/dashboard?range=all");
+  await page.getByTestId("dash-stats").locator("summary").click();
   await expect(page.getByText("Fatturato registrato", { exact: true })).toBeVisible();
   await page.goto(draftUrl);
   page.once("dialog", (d) => d.accept());

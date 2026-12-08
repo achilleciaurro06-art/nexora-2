@@ -6,10 +6,10 @@ import { isUuid } from "@/lib/ids";
 import { ANALYZABLE_MIMES, CATEGORY_FILTERS, documentLabel, mimesForCategory } from "@/lib/documents";
 import { listCustomers } from "@/modules/clienti/repository";
 import { deleteDocumentAction } from "@/modules/documenti/actions";
-import { AnalyzeForm } from "@/modules/documenti/ui/analyze-form";
+import { AnalyzeForm, LearnForm } from "@/modules/documenti/ui/analyze-form";
 import { UploadForm } from "@/modules/documenti/ui/upload-form";
 import { SuggestionList, type SuggestionRow } from "@/modules/copilot/ui/suggestion-list";
-import { Badge, Card, PageHeader, Table } from "@/components/ui/card";
+import { Card, PageHeader, Table } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { StatusChip, type Tone } from "@/components/ui/status-chip";
@@ -41,6 +41,9 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
     q, listCustomers(db, orgId),
     db.from("ai_suggestions").select("id, kind, payload").eq("organization_id", orgId).eq("status", "pending").eq("kind", "quote_draft").order("created_at", { ascending: false }).limit(10),
   ]);
+  // conoscenza aziendale già ricavata (colonna aggiunta dalla migrazione document_knowledge: se manca, la pagina funziona lo stesso)
+  const { data: learnedRows } = await db.from("documents").select("id").eq("organization_id", orgId).not("knowledge", "is", null).is("deleted_at", null);
+  const learned = new Set((learnedRows ?? []).map((r) => r.id as string));
   const canWrite = can(ctx.org.role, "data:write");
   const canAnalyze = can(ctx.org.role, "ai:use") && canWrite;
   const href = (over: Record<string, string | undefined>) => {
@@ -52,7 +55,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
 
   return (
     <>
-      <PageHeader title="Documenti" description="File archiviati in uno spazio privato, visibili solo alla tua organizzazione. L'originale resta sempre in archivio." />
+      <PageHeader title="Documenti" />
       {canWrite && <Card className="mb-4"><UploadForm customers={customers.map((c) => ({ id: c.id, name: c.name }))} defaultCustomerId={customerFilter} /></Card>}
 
       <MobileCollapse><form className="mb-3 grid gap-2 sm:grid-cols-[2fr_1fr_auto]" role="search">
@@ -72,30 +75,28 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
       </nav>
 
       <Table>
-        <thead><tr><th>Nome</th><th className="hidden md:table-cell">Tipo</th><th className="hidden md:table-cell">Cliente</th><th className="hidden lg:table-cell">Dimensione</th><th className="hidden lg:table-cell">Caricato il</th><th>Analisi AI</th><th className="hidden md:table-cell" /></tr></thead>
+        <thead><tr><th>Nome</th><th className="hidden md:table-cell">Cliente</th><th>Analisi AI</th><th className="hidden md:table-cell" /></tr></thead>
         <tbody>
-          {(docs ?? []).length === 0 && <tr><td colSpan={7} className="text-muted">Nessun documento{term || mimes || customerFilter ? " con questi filtri" : ""}.</td></tr>}
+          {(docs ?? []).length === 0 && <tr><td colSpan={5} className="text-muted">Nessun documento{term || mimes || customerFilter ? " con questi filtri" : ""}.</td></tr>}
           {(docs ?? []).map((d) => {
             const c = Array.isArray(d.customers) ? d.customers[0] : d.customers;
             const mime = d.mime_type as string;
             const viewable = mime === "application/pdf" || mime.startsWith("image/");
             return (
               <tr key={d.id as string}>
-                <td className="min-w-48"><Link className="font-medium text-link hover:underline" href={`/documenti/${d.id}`}>{d.name as string}</Link>{d.description ? <p className="text-xs text-muted">{d.description as string}</p> : null}<span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:hidden">
+                <td className="min-w-48"><Link className="font-medium text-link hover:underline" href={`/documenti/${d.id}`}>{d.name as string}</Link><p className="mt-0.5 text-sm text-muted">{documentLabel(mime)} · {(d.size_bytes as number) < 1_048_576 ? `${Math.max(1, Math.round((d.size_bytes as number) / 1024))} KB` : `${((d.size_bytes as number) / 1_048_576).toFixed(1)} MB`} · {new Date(d.created_at as string).toLocaleDateString("it-IT")}</p><span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:hidden">
                     {viewable && <Link className="text-link hover:underline" href={`/documenti/${d.id}/download?inline=1`} prefetch={false} target="_blank">Visualizza</Link>}
                     <Link className="text-link hover:underline" href={`/documenti/${d.id}/download`} prefetch={false}>Scarica</Link>
                     {can(ctx.org.role, "data:delete") && <form action={deleteDocumentAction.bind(null, d.id as string)} className="inline"><button className="text-danger hover:underline">Elimina</button></form>}
                   </span>
                 </td>
-                <td className="hidden md:table-cell"><Badge>{documentLabel(mime)}</Badge></td>
-                <td className="hidden md:table-cell">{c ? <Link className="hover:underline" href={`/clienti/${d.customer_id}`}>{(c as { name: string }).name}</Link> : "—"}</td>
-                <td className="hidden lg:table-cell">{(d.size_bytes as number) < 1_048_576 ? `${Math.max(1, Math.round((d.size_bytes as number) / 1024))} KB` : `${((d.size_bytes as number) / 1_048_576).toFixed(1)} MB`}</td>
-                <td className="hidden lg:table-cell">{new Date(d.created_at as string).toLocaleDateString("it-IT")}</td>
+                                <td className="hidden md:table-cell">{c ? <Link className="hover:underline" href={`/clienti/${d.customer_id}`}>{(c as { name: string }).name}</Link> : "—"}</td>
                 <td>
                   {ANALYSIS_TONE[d.analysis_status as string] && <StatusChip tone={ANALYSIS_TONE[d.analysis_status as string]!} className="mb-1">{ANALYSIS[d.analysis_status as keyof typeof ANALYSIS]}</StatusChip>}
                   {canAnalyze && ANALYZABLE_MIMES.has(mime)
                     ? <AnalyzeForm documentId={d.id as string} label={d.analysis_status === "done" ? "Rianalizza" : d.analysis_status === "failed" ? "Riprova" : "Analizza con AI"} />
                     : !ANALYSIS_TONE[d.analysis_status as string] && <span className="text-muted">—</span>}
+                  {canAnalyze && ANALYZABLE_MIMES.has(mime) && <div className="mt-2"><LearnForm documentId={d.id as string} learned={learned.has(d.id as string)} /></div>}
                 </td>
                 <td className="hidden whitespace-nowrap text-right md:table-cell">
                   {viewable && <Link className="mr-2 text-sm text-link hover:underline" href={`/documenti/${d.id}/download?inline=1`} prefetch={false} target="_blank">Visualizza</Link>}

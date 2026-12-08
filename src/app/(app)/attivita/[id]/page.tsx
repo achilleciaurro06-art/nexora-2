@@ -47,7 +47,7 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
     <>
       <PageHeader
         title={task.title as string}
-        description={`Creata il ${fmtDate(task.created_at as string)}${task.created_by ? ` da ${names.get(task.created_by as string) ?? "—"}` : ""}`}
+        subtitle={`Creata il ${fmtDate(task.created_at as string)}${task.created_by ? ` da ${names.get(task.created_by as string) ?? "—"}` : ""}`}
         actions={
           <div className="flex flex-wrap gap-2">
             {canWrite && (
