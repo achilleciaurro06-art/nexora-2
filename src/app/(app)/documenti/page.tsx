@@ -3,7 +3,7 @@ import { requireContext } from "@/server/auth/session";
 import { createClient } from "@/server/supabase/server";
 import { can } from "@/server/auth/permissions";
 import { isUuid } from "@/lib/ids";
-import { ANALYZABLE_MIMES, CATEGORY_FILTERS, documentLabel, mimesForCategory } from "@/lib/documents";
+import { ANALYZABLE_MIMES, CATEGORY_FILTERS, documentCategory, documentLabel, mimesForCategory } from "@/lib/documents";
 import { listCustomers } from "@/modules/clienti/repository";
 import { deleteDocumentAction } from "@/modules/documenti/actions";
 import { AnalyzeForm, LearnForm } from "@/modules/documenti/ui/analyze-form";
@@ -13,6 +13,7 @@ import { Card, PageHeader, Table } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { StatusChip, type Tone } from "@/components/ui/status-chip";
+import { FileText, FileSpreadsheet, FileImage, File as FileIcon, type LucideIcon } from "lucide-react";
 import { MobileCollapse } from "@/components/ui/mobile-collapse";
 
 export const metadata = { title: "Documenti" };
@@ -21,6 +22,13 @@ export const maxDuration = 60;
 /** Colore dello stato di analisi: in corso = indaco, analizzato = blu oceano, non riuscita = rosso; nessuna analisi = nessun chip. */
 const ANALYSIS_TONE: Record<string, Tone | undefined> = { pending: "progress", done: "success", failed: "danger" };
 const ANALYSIS = { none: "—", pending: "In corso", done: "Analizzato", failed: "Non riuscita" } as const;
+
+/** Colore guida per tipo di file (RGB per .nx-tile): PDF rosa, Word azzurro, Excel menta, immagini viola, altro grigio. */
+const FILE_LOOK: Record<string, { icon: LucideIcon; tint: string }> = {
+  pdf: { icon: FileText, tint: "240,120,134" }, word: { icon: FileText, tint: "114,201,245" }, excel: { icon: FileSpreadsheet, tint: "85,214,176" },
+  image: { icon: FileImage, tint: "167,139,250" }, other: { icon: FileIcon, tint: "160,165,180" },
+};
+const CAT_DOT: Record<string, string> = { all: "bg-foreground/60", pdf: "bg-danger", word: "bg-sky", excel: "bg-success", image: "bg-violet", other: "bg-muted" };
 
 export default async function DocumentsPage({ searchParams }: { searchParams: Promise<{ q?: string; tipo?: string; cliente?: string }> }) {
   const sp = await searchParams;
@@ -70,27 +78,27 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
       <nav className="mb-4 flex flex-wrap gap-2" aria-label="Tipologia">
         {CATEGORY_FILTERS.map((c) => (
           <Link key={c.key} href={href({ tipo: c.key })} aria-current={(sp.tipo ?? "all") === c.key ? "true" : undefined}
-            className={buttonVariants({ variant: (sp.tipo ?? "all") === c.key ? "default" : "outline", size: "sm" })}>{c.label}</Link>
+            className={buttonVariants({ variant: (sp.tipo ?? "all") === c.key ? "default" : "outline", size: "sm" })}><span className={`mr-1.5 inline-block size-1.5 rounded-full ${CAT_DOT[c.key] ?? "bg-muted"}`} aria-hidden />{c.label}</Link>
         ))}
       </nav>
 
       <Table>
-        <thead><tr><th>Nome</th><th className="hidden md:table-cell">Cliente</th><th>Analisi AI</th><th className="hidden md:table-cell" /></tr></thead>
+        <thead><tr><th>Documento</th><th>Analisi AI</th><th className="hidden md:table-cell" /></tr></thead>
         <tbody>
-          {(docs ?? []).length === 0 && <tr><td colSpan={5} className="text-muted">Nessun documento{term || mimes || customerFilter ? " con questi filtri" : ""}.</td></tr>}
+          {(docs ?? []).length === 0 && <tr><td colSpan={3} className="text-muted">Nessun documento{term || mimes || customerFilter ? " con questi filtri" : ""}.</td></tr>}
           {(docs ?? []).map((d) => {
             const c = Array.isArray(d.customers) ? d.customers[0] : d.customers;
             const mime = d.mime_type as string;
+            const look = FILE_LOOK[documentCategory(mime)] ?? FILE_LOOK.other!;
             const viewable = mime === "application/pdf" || mime.startsWith("image/");
             return (
               <tr key={d.id as string}>
-                <td className="min-w-48"><Link className="font-medium text-link hover:underline" href={`/documenti/${d.id}`}>{d.name as string}</Link><p className="mt-0.5 text-sm text-muted">{documentLabel(mime)} · {(d.size_bytes as number) < 1_048_576 ? `${Math.max(1, Math.round((d.size_bytes as number) / 1024))} KB` : `${((d.size_bytes as number) / 1_048_576).toFixed(1)} MB`} · {new Date(d.created_at as string).toLocaleDateString("it-IT")}</p><span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:hidden">
+                <td className="min-w-48"><div className="flex items-start gap-3"><span className="nx-tile mt-0.5 size-9" style={{ "--tint": look.tint } as React.CSSProperties}><look.icon className="size-4.5" aria-hidden /></span><div className="min-w-0"><Link className="font-medium text-link hover:underline" href={`/documenti/${d.id}`}>{d.name as string}</Link><p className="mt-0.5 text-sm text-muted">{documentLabel(mime)} · {(d.size_bytes as number) < 1_048_576 ? `${Math.max(1, Math.round((d.size_bytes as number) / 1024))} KB` : `${((d.size_bytes as number) / 1_048_576).toFixed(1)} MB`} · {new Date(d.created_at as string).toLocaleDateString("it-IT")}{c && <> · <Link className="hover:underline" href={`/clienti/${d.customer_id}`}>{(c as { name: string }).name}</Link></>}</p><span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:hidden">
                     {viewable && <Link className="text-link hover:underline" href={`/documenti/${d.id}/download?inline=1`} prefetch={false} target="_blank">Visualizza</Link>}
                     <Link className="text-link hover:underline" href={`/documenti/${d.id}/download`} prefetch={false}>Scarica</Link>
                     {can(ctx.org.role, "data:delete") && <form action={deleteDocumentAction.bind(null, d.id as string)} className="inline"><button className="text-danger hover:underline">Elimina</button></form>}
-                  </span>
+                  </span></div></div>
                 </td>
-                                <td className="hidden md:table-cell">{c ? <Link className="hover:underline" href={`/clienti/${d.customer_id}`}>{(c as { name: string }).name}</Link> : "—"}</td>
                 <td>
                   {ANALYSIS_TONE[d.analysis_status as string] && <StatusChip tone={ANALYSIS_TONE[d.analysis_status as string]!} className="mb-1">{ANALYSIS[d.analysis_status as keyof typeof ANALYSIS]}</StatusChip>}
                   {canAnalyze && ANALYZABLE_MIMES.has(mime)

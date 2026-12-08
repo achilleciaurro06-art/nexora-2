@@ -32,6 +32,12 @@ type Row = {
 const one = <T,>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? null) : v);
 const VIEWS = [{ key: "scadenza", label: "Per scadenza" }, { key: "elenco", label: "Elenco" }, { key: "date", label: "Per data" }] as const;
 const SORTS = [{ key: "scadenza", label: "Scadenza" }, { key: "priorita", label: "Priorità" }, { key: "titolo", label: "Titolo" }, { key: "creata", label: "Più recenti" }] as const;
+const PRIO_TONE: Record<string, Tone> = { urgent: "danger", high: "warning", normal: "info", low: "neutral" };
+/** Colore guida di ogni sezione per scadenza (RGB per le sfumature). */
+const SECTION_LOOK: Record<string, { dot: string; tint: string }> = {
+  Scadute: { dot: "bg-danger", tint: "rose" }, Imminenti: { dot: "bg-warning", tint: "amber" }, "Altre aperte": { dot: "bg-violet", tint: "violet" }, "Completate (ultime 30)": { dot: "bg-success", tint: "mint" },
+};
+const ENTITY_DOT: Record<string, string> = { quote: "bg-violet", task: "bg-warning", appointment: "bg-sky", follow_up: "bg-success" };
 const PRIO_RANK = { urgent: 0, high: 1, normal: 2, low: 3 } as const;
 
 type SP = { vista?: string; q?: string; stato?: string; tipo?: string; cliente?: string; resp?: string; prio?: string; ordine?: string; mine?: string };
@@ -77,30 +83,26 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
   };
   const hasFilters = !!(sp.q || sp.stato || sp.tipo || sp.cliente || resp || sp.prio);
 
-  const Cell = ({ t }: { t: Row }) => {
+  const sub = (t: Row) => {
     const c = one(t.customers), qt = one(t.quotes);
-    return (
-      <td className="hidden text-sm sm:table-cell">
-        {c ? (c.deleted_at ? <span className="text-muted">{c.name} (rimosso)</span> : <Link className="text-link hover:underline" href={`/clienti/${t.customer_id}`}>{c.name}</Link>) : "—"}
-        {c?.archived_at && <span className="text-muted"> (archiviato)</span>}
-        {qt && <> · {qt.deleted_at ? <span className="text-muted">{qt.number} (rimosso)</span> : <Link className="text-link hover:underline" href={`/preventivi/${t.quote_id}`}>{qt.number}</Link>}</>}
-      </td>
-    );
+    const parts: React.ReactNode[] = [];
+    if (c) parts.push(c.deleted_at ? <span key="c">{c.name} (rimosso)</span> : <Link key="c" className="hover:underline" href={`/clienti/${t.customer_id}`}>{c.name}</Link>);
+    if (qt) parts.push(qt.deleted_at ? <span key="q">{qt.number} (rimosso)</span> : <Link key="q" className="hover:underline" href={`/preventivi/${t.quote_id}`}>{qt.number}</Link>);
+    if (t.assignee_id && names.get(t.assignee_id)) parts.push(<span key="a">{names.get(t.assignee_id)}</span>);
+    return parts.length ? <p className="mt-0.5 text-sm text-muted">{parts.flatMap((p, i) => (i ? [" · ", p] : [p]))}</p> : null;
   };
   const table = (tasks: Row[], tone: "danger" | "default", empty: string) => (
     <Table>
-      <thead><tr><th>Attività</th><th className="hidden sm:table-cell">Cliente / Preventivo</th><th className="hidden md:table-cell">Assegnata a</th><th>Scadenza</th><th className="hidden sm:table-cell">Priorità</th><th /></tr></thead>
+      <thead><tr><th>Attività</th><th>Scadenza</th><th className="hidden sm:table-cell">Priorità</th><th /></tr></thead>
       <tbody>
-        {tasks.length === 0 && <tr><td colSpan={6} className="text-muted">{empty}</td></tr>}
+        {tasks.length === 0 && <tr><td colSpan={4} className="text-muted">{empty}</td></tr>}
         {tasks.map((t) => {
           const done = t.status === "done" || t.status === "cancelled";
           return (
             <tr key={t.id}>
-              <td className={done ? "text-muted" : "font-medium"}><Link className={done ? "line-through hover:underline" : "hover:underline"} href={`/attivita/${t.id}`}>{t.title}</Link> <StatusChip tone={TASK_TONE[t.status] ?? "neutral"} className="ml-1 align-middle">{STATUS_LABEL[t.status as keyof typeof STATUS_LABEL] ?? t.status}</StatusChip></td>
-              <Cell t={t} />
-              <td className="hidden md:table-cell">{t.assignee_id ? (names.get(t.assignee_id) ?? "—") : "—"}</td>
+              <td className={done ? "text-muted" : "font-medium"}><Link className={done ? "line-through hover:underline" : "hover:underline"} href={`/attivita/${t.id}`}>{t.title}</Link> <StatusChip tone={TASK_TONE[t.status] ?? "neutral"} className="ml-1 align-middle">{STATUS_LABEL[t.status as keyof typeof STATUS_LABEL] ?? t.status}</StatusChip>{sub(t)}</td>
               <td className={tone === "danger" ? "text-danger" : ""}>{t.due_at ? (t.due_has_time ? fmtDateTime(t.due_at) : fmtDate(t.due_at)) : "—"}</td>
-              <td className="hidden sm:table-cell"><Badge className={t.priority === "urgent" && !done ? "border-danger bg-danger text-on-accent" : ""}>{PRIORITY_LABEL[t.priority]}</Badge></td>
+              <td className="hidden sm:table-cell">{done ? <Badge>{PRIORITY_LABEL[t.priority]}</Badge> : <StatusChip tone={PRIO_TONE[t.priority] ?? "neutral"} round>{PRIORITY_LABEL[t.priority]}</StatusChip>}</td>
               <td className="text-right">
                 {canWrite && (
                   <form action={setTaskStatusAction.bind(null, t.id)}>
@@ -117,7 +119,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
   );
   const section = (title: string, tasks: Row[], tone: "danger" | "default", empty: string) => (
     <section aria-label={title} className="mt-6">
-      <h2 className={`mb-2 font-medium ${tone === "danger" && tasks.length ? "text-danger" : ""}`}>{title} <span className="text-sm font-normal text-muted">({tasks.length})</span></h2>
+      <h2 className={`mb-2 flex items-center gap-2 font-medium ${tone === "danger" && tasks.length ? "text-danger" : ""}`}><span className={`size-2 rounded-full ${SECTION_LOOK[title]?.dot ?? "bg-sky"}`} aria-hidden />{title} <span className="text-sm font-normal text-muted">({tasks.length})</span></h2>
       {table(tasks, tone, empty)}
     </section>
   );
@@ -172,8 +174,9 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
             {(feed ?? []).map((f) => {
               const href2 = f.entity === "quote" ? `/preventivi/${f.entity_id}` : f.entity === "task" ? `/attivita/${f.entity_id}` : f.entity === "appointment" ? `/appuntamenti/${f.entity_id}` : f.entity === "follow_up" ? `/followup/${f.entity_id}` : f.customer_id ? `/clienti/${f.customer_id}` : undefined;
               return (
-                <li key={f.id as number} className="flex justify-between gap-3">
-                  {href2 ? <Link className="truncate text-link hover:underline" href={href2}>{f.summary as string}</Link> : <span className="truncate">{f.summary as string}</span>}
+                <li key={f.id as number} className="flex items-center justify-between gap-3">
+                  <span className={`size-1.5 shrink-0 rounded-full ${ENTITY_DOT[f.entity as string] ?? "bg-muted"}`} aria-hidden />
+                  {href2 ? <Link className="mr-auto truncate text-link hover:underline" href={href2}>{f.summary as string}</Link> : <span className="mr-auto truncate">{f.summary as string}</span>}
                   <span className="shrink-0 text-muted">{fmtDateTime(f.created_at as string)}</span>
                 </li>
               );

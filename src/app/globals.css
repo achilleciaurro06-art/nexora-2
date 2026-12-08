@@ -334,3 +334,19 @@ h1 { letter-spacing: -0.015em; }
 /* niente effetti doppi: un riquadro dentro un riquadro non ripete sfumatura e pixel */
 .nx-card .nx-soft, .nx-soft .nx-soft { background: none; }
 .nx-card .nx-soft::after, .nx-soft .nx-soft::after { display: none; }
+
+/* Riquadri colorati: stessa grammatica di .nx-soft (sfumatura + angolo a pixel) con un colore guida per area. */
+.nx-soft.nx-tint-violet { --tint: 167,139,250; --tint2: 114,201,245; }
+.nx-soft.nx-tint-sky { --tint: 114,201,245; --tint2: 167,139,250; }
+.nx-soft.nx-tint-mint { --tint: 85,214,176; --tint2: 114,201,245; }
+.nx-soft.nx-tint-amber { --tint: 242,184,107; --tint2: 240,120,134; }
+.nx-soft.nx-tint-rose { --tint: 240,120,134; --tint2: 167,139,250; }
+.nx-soft[class*="nx-tint-"] {
+  background:
+    radial-gradient(120% 110% at 100% 0%, rgba(var(--tint), 0.32), transparent 62%),
+    radial-gradient(80% 90% at 0% 100%, rgba(var(--tint2), 0.18), transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01) 70%);
+}
+.nx-soft[class*="nx-tint-"]::after { background-image: radial-gradient(rgba(var(--tint), 0.75) 0.9px, transparent 1.3px); opacity: 0.55; }
+.nx-tile { display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: var(--radius-md);
+  color: rgb(var(--tint)); background: linear-gradient(135deg, rgba(var(--tint), 0.32), rgba(var(--tint), 0.1)); }
