@@ -37,7 +37,7 @@ export function PageHeader({ title, description, subtitle, actions }: { title: s
 }
 export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-border bg-card shadow-card">
+    <div className="overflow-x-auto rounded-lg border border-border bg-card shadow-card [.nx-card_&]:rounded-none [.nx-card_&]:border-0 [.nx-card_&]:bg-transparent [.nx-card_&]:shadow-none">
       <table
         className={cn(
           "w-full text-left text-sm [&_td]:px-2.5 [&_td]:py-3 [&_th]:px-2.5 [&_th]:py-2.5 md:[&_td]:px-4 md:[&_th]:px-4 [&_th]:text-xs [&_th]:font-bold [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-white [&_thead]:bg-head [&_tbody_tr]:nx-t [&_tbody_tr:nth-child(even)]:bg-subtle/70 [&_tbody_tr:hover]:bg-[#e6e2fa] [&_tr]:border-b [&_tr]:border-line last:[&_tr]:border-0",

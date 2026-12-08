@@ -6,7 +6,7 @@ import { countArchivedCustomers, listCustomers } from "@/modules/clienti/reposit
 import { ArrowDown, ArrowUp, ChevronsUpDown, Plus, Search, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui/avatar";
-import { Alert, Badge, EmptyState, PageHeader, Table, Card } from "@/components/ui/card";
+import { Alert, Badge, EmptyState, PageHeader, Table } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { RemoveButton } from "@/components/ui/remove-button";
@@ -60,10 +60,10 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   };
   const withOpen = customers.filter((c) => (qc.get(c.id)?.open ?? 0) > 0).length;
   const kpis = [
-    { label: archived ? "Archiviati" : "Clienti", value: customers.length, featured: !archived, glow: "[--glow:90,101,120]", bar: "bg-neutral" },
-    { label: "Con preventivi aperti", value: withOpen, featured: false, glow: "[--glow:99,102,241]", bar: "bg-gradient-to-r from-indigo-strong to-indigo" },
-    { label: "Potenziali", value: customers.filter((c) => c.status === "lead").length, featured: false, glow: "[--glow:37,99,235]", bar: "bg-gradient-to-r from-primary to-sky" },
-    { label: "Attivi", value: customers.filter((c) => c.status === "active").length, featured: false, glow: "[--glow:14,165,233]", bar: "bg-gradient-to-r from-success-strong to-ocean" },
+    { label: archived ? "Archiviati" : "Clienti", value: customers.length },
+    { label: "Con preventivi aperti", value: withOpen },
+    { label: "Potenziali", value: customers.filter((c) => c.status === "lead").length },
+    { label: "Attivi", value: customers.filter((c) => c.status === "active").length },
   ];
 
   return (
@@ -72,10 +72,8 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
         actions={canWrite && !archived ? <Link href="/clienti/nuovo" className={buttonVariants()}><Plus className="size-4" />Nuovo {terms.customer_singular.toLowerCase()}</Link> : null} />
       {sp.eliminato && <div className="mb-4"><Alert kind="success">Cliente eliminato definitivamente.</Alert></div>}
 
-      <dl className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Indicatori dell'elenco">
-        {kpis.map((k) => k.featured
-          ? <Card key={k.label} className="nx-grad-brand border-transparent px-4 py-3 text-white shadow-[0_6px_18px_rgba(37,99,235,0.3)]"><dt className="text-xs font-semibold uppercase tracking-[0.12em]">{k.label}</dt><dd className="mt-1 text-[1.9rem] font-bold leading-none tabular-nums">{k.value}</dd></Card>
-          : <Card key={k.label} className={`nx-glow relative overflow-hidden px-4 py-3 pt-4 ${k.glow}`}><span aria-hidden className={`absolute inset-x-0 top-0 h-[3px] ${k.bar}`} /><dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{k.label}</dt><dd className="mt-1 text-[1.9rem] font-bold leading-none tabular-nums">{k.value}</dd></Card>)}
+      <dl className="nx-card mb-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-edge bg-line shadow-card lg:grid-cols-4" aria-label="Indicatori dell'elenco">
+        {kpis.map((k) => <div key={k.label} className="bg-card px-5 py-3.5"><dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{k.label}</dt><dd className="mt-1 text-[1.75rem] font-bold leading-none tabular-nums">{k.value}</dd></div>)}
       </dl>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

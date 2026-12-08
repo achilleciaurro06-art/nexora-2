@@ -88,11 +88,11 @@ export default async function CustomerPage({ params, searchParams }: { params: P
       )}
 
       {/* indicatori sempre visibili */}
-      <dl className="mb-6 grid grid-cols-2 gap-3 text-sm lg:grid-cols-4" data-testid="customer-kpis">
-        <Card className="p-3"><dt className="text-muted">Preventivi accettati</dt><dd className="mt-0.5 text-lg font-semibold" data-testid="kpi-accepted">{formatEur(s?.accepted_cents)}</dd><dd className="text-xs text-muted">{s?.accepted_count ?? 0} preventivi · non è fatturato</dd></Card>
-        <Card className="p-3"><dt className="text-muted">In trattativa (inviati)</dt><dd className="mt-0.5 text-lg font-semibold" data-testid="kpi-open">{formatEur(s?.open_cents)}</dd><dd className="text-xs text-muted">{s?.open_count ?? 0} aperti · {s?.draft_count ?? 0} bozze</dd></Card>
-        <Card className="p-3"><dt className="text-muted">Fatturato registrato</dt><dd className="mt-0.5 text-lg font-semibold" data-testid="kpi-invoiced">{formatEur(s?.invoiced_cents)}</dd><dd className="text-xs text-muted">incassato {formatEur(s?.collected_cents)}</dd></Card>
-        <Card className="p-3"><dt className="text-muted">Ultima attività</dt><dd className="mt-0.5 text-lg font-semibold">{dt(s?.last_activity_at)}</dd><dd className="text-xs text-muted">ultimo contatto {dt(s?.last_contact_at)}</dd></Card>
+      <dl className="nx-card grid gap-px overflow-hidden rounded-xl border border-edge bg-line text-sm shadow-card mb-6 grid-cols-2 lg:grid-cols-4" data-testid="customer-kpis">
+        <div className="bg-card px-4 py-3"><dt className="text-muted">Preventivi accettati</dt><dd className="mt-0.5 text-lg font-semibold" data-testid="kpi-accepted">{formatEur(s?.accepted_cents)}</dd><dd className="text-xs text-muted">{s?.accepted_count ?? 0} preventivi · non è fatturato</dd></div>
+        <div className="bg-card px-4 py-3"><dt className="text-muted">In trattativa (inviati)</dt><dd className="mt-0.5 text-lg font-semibold" data-testid="kpi-open">{formatEur(s?.open_cents)}</dd><dd className="text-xs text-muted">{s?.open_count ?? 0} aperti · {s?.draft_count ?? 0} bozze</dd></div>
+        <div className="bg-card px-4 py-3"><dt className="text-muted">Fatturato registrato</dt><dd className="mt-0.5 text-lg font-semibold" data-testid="kpi-invoiced">{formatEur(s?.invoiced_cents)}</dd><dd className="text-xs text-muted">incassato {formatEur(s?.collected_cents)}</dd></div>
+        <div className="bg-card px-4 py-3"><dt className="text-muted">Ultima attività</dt><dd className="mt-0.5 text-lg font-semibold">{dt(s?.last_activity_at)}</dd><dd className="text-xs text-muted">ultimo contatto {dt(s?.last_contact_at)}</dd></div>
       </dl>
 
       <nav aria-label="Sezioni della scheda cliente" className="mb-6 flex gap-1 overflow-x-auto border-b border-border pb-2">
@@ -209,9 +209,9 @@ export default async function CustomerPage({ params, searchParams }: { params: P
     for (const e of events ?? []) (e.event === "status_sent" ? sent : accepted).set(e.entity_id as string, e.created_at as string);
     return (
       <div className="space-y-4">
-        <dl className="grid grid-cols-2 gap-3 text-sm lg:grid-cols-4">
+        <dl className="nx-card grid gap-px overflow-hidden rounded-xl border border-edge bg-line text-sm shadow-card grid-cols-2 lg:grid-cols-4">
           {[["Emessi", s?.issued_cents, s?.issued_count], ["Accettati", s?.accepted_cents, s?.accepted_count], ["Rifiutati", s?.rejected_cents, s?.rejected_count], ["Ancora aperti", s?.open_cents, s?.open_count]].map(([k, v, n]) => (
-            <Card key={k as string} className="p-3"><dt className="text-muted">{k as string}</dt><dd className="mt-0.5 font-semibold">{formatEur(v as number)}</dd><dd className="text-xs text-muted">{n as number} preventivi</dd></Card>
+            <div key={k as string} className="bg-card px-4 py-3"><dt className="text-muted">{k as string}</dt><dd className="mt-0.5 font-semibold">{formatEur(v as number)}</dd><dd className="text-xs text-muted">{n as number} preventivi</dd></div>
           ))}
         </dl>
         <Table>
@@ -276,9 +276,9 @@ export default async function CustomerPage({ params, searchParams }: { params: P
             <Link href={`/followup/nuovo?cliente=${id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>Nuovo follow-up</Link>
           </div>
         )}
-        <dl className="grid gap-3 sm:grid-cols-2" data-testid="next-actions">
-          <Card className="p-3"><dt className="text-sm text-muted">Prossimo appuntamento</dt><dd className="mt-0.5 font-medium" data-testid="next-appointment">{nextApp ? <Link className="text-link hover:underline" href={`/appuntamenti/${nextApp.id}`}>{fmtDateTime(nextApp.starts_at as string)} · {nextApp.title as string}</Link> : <span className="text-muted">Nessuno in programma</span>}</dd></Card>
-          <Card className="p-3"><dt className="text-sm text-muted">Prossimo follow-up</dt><dd className="mt-0.5 font-medium" data-testid="next-followup">{nextFu ? <><Link className="text-link hover:underline" href={`/followup/${nextFu.id}`}>{fmtDay(nextFu.due_on as string)} · {nextFu.title as string}</Link> <FollowUpBadge status={nextFu.status as FollowUpStatus} overdue={isOverdue(nextFu.status as FollowUpStatus, nextFu.due_on as string, today)} /></> : <span className="text-muted">Nessuno programmato</span>}</dd></Card>
+        <dl className="nx-card grid gap-px overflow-hidden rounded-xl border border-edge bg-line text-sm shadow-card sm:grid-cols-2" data-testid="next-actions">
+          <div className="bg-card px-4 py-3"><dt className="text-sm text-muted">Prossimo appuntamento</dt><dd className="mt-0.5 font-medium" data-testid="next-appointment">{nextApp ? <Link className="text-link hover:underline" href={`/appuntamenti/${nextApp.id}`}>{fmtDateTime(nextApp.starts_at as string)} · {nextApp.title as string}</Link> : <span className="text-muted">Nessuno in programma</span>}</dd></div>
+          <div className="bg-card px-4 py-3"><dt className="text-sm text-muted">Prossimo follow-up</dt><dd className="mt-0.5 font-medium" data-testid="next-followup">{nextFu ? <><Link className="text-link hover:underline" href={`/followup/${nextFu.id}`}>{fmtDay(nextFu.due_on as string)} · {nextFu.title as string}</Link> <FollowUpBadge status={nextFu.status as FollowUpStatus} overdue={isOverdue(nextFu.status as FollowUpStatus, nextFu.due_on as string, today)} /></> : <span className="text-muted">Nessuno programmato</span>}</dd></div>
         </dl>
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
