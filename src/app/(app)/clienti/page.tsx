@@ -107,8 +107,8 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                   </Link>
                 </td>
                 <td className="hidden md:table-cell"><span className="block">{c.email ?? "—"}</span><span className="block text-xs text-muted">{c.phone ?? "—"}</span></td>
-                <td className="hidden sm:table-cell">{n ? <span><span className="font-medium">{n.n}</span>{n.open > 0 && <span className="ml-1.5 rounded-sm bg-warning px-1.5 py-0.5 text-xs font-semibold text-white">{n.open} aperti</span>}</span> : <span className="text-muted">0</span>}</td>
-                <td>{archived ? (c.archived_at ? new Date(c.archived_at).toLocaleDateString("it-IT") : "—") : <Badge className={c.status === "active" ? "border-success-strong bg-success-strong text-white" : c.status === "lead" ? "border-sky bg-sky text-[#06283d]" : "border-neutral bg-neutral text-white"}>{STATUS[c.status]}</Badge>}</td>
+                <td className="hidden sm:table-cell">{n ? <span><span className="font-medium">{n.n}</span>{n.open > 0 && <span className="ml-1.5 rounded-sm bg-warning px-1.5 py-0.5 text-xs font-semibold text-on-accent">{n.open} aperti</span>}</span> : <span className="text-muted">0</span>}</td>
+                <td>{archived ? (c.archived_at ? new Date(c.archived_at).toLocaleDateString("it-IT") : "—") : <Badge className={c.status === "active" ? "border-success-strong bg-success-strong text-on-accent" : c.status === "lead" ? "border-sky bg-sky text-on-accent" : "border-neutral bg-neutral text-white"}>{STATUS[c.status]}</Badge>}</td>
                 {canWrite && (
                   <td className="text-right">
                     {archived

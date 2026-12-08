@@ -100,7 +100,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
               <Cell t={t} />
               <td className="hidden md:table-cell">{t.assignee_id ? (names.get(t.assignee_id) ?? "—") : "—"}</td>
               <td className={tone === "danger" ? "text-danger" : ""}>{t.due_at ? (t.due_has_time ? fmtDateTime(t.due_at) : fmtDate(t.due_at)) : "—"}</td>
-              <td className="hidden sm:table-cell"><Badge className={t.priority === "urgent" && !done ? "border-danger bg-danger text-white" : ""}>{PRIORITY_LABEL[t.priority]}</Badge></td>
+              <td className="hidden sm:table-cell"><Badge className={t.priority === "urgent" && !done ? "border-danger bg-danger text-on-accent" : ""}>{PRIORITY_LABEL[t.priority]}</Badge></td>
               <td className="text-right">
                 {canWrite && (
                   <form action={setTaskStatusAction.bind(null, t.id)}>

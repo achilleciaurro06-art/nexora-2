@@ -35,7 +35,7 @@ export function AnalysisPanel({ messageId, threadId, canCreateFollowUp, hasTask,
         <div className="space-y-2 rounded-md border border-border p-3 text-sm" data-testid="analysis-result">
           <p>{a.summary}</p>
           {a.requests.length > 0 && <div><p className="font-medium">Richieste del cliente</p><ul className="list-disc pl-5">{a.requests.map((r) => <li key={r}>{r}</li>)}</ul></div>}
-          {a.quote_request && <p className="font-medium text-primary">Richiesta di preventivo rilevata</p>}
+          {a.quote_request && <p className="font-medium text-violet-soft">Richiesta di preventivo rilevata</p>}
           {a.objections.length > 0 && <div><p className="font-medium">Obiezioni</p><ul className="list-disc pl-5">{a.objections.map((r) => <li key={r}>{r}</li>)}</ul></div>}
           <p className="text-muted">{a.needs_reply ? "Il messaggio attende una risposta." : "Nessuna risposta richiesta."} Urgenza: {a.urgency === "high" ? "alta" : a.urgency === "low" ? "bassa" : "normale"}.</p>
           <p className="text-xs text-muted">Proposte generate dall&apos;AI: non viene eseguita nessuna azione senza il tuo comando.</p>

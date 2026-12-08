@@ -70,7 +70,7 @@ export default async function FollowUpsPage({ searchParams }: { searchParams: Pr
                 <td className="hidden sm:table-cell">{c ? <Link className="hover:underline" href={`/clienti/${f.customer_id}`}>{(c as { name: string }).name}</Link> : "—"}{(c as { archived_at?: string | null } | null)?.archived_at ? <span className="text-muted"> (archiviato)</span> : null}</td>
                 <td className={late ? "font-medium text-danger" : ""}>{fmtDay(f.due_on as string)}{(f.due_on as string) === today && open ? " (oggi)" : ""}</td>
                 <td><FollowUpBadge status={st} overdue={late} /></td>
-                <td className="hidden md:table-cell"><Badge className={f.priority === "urgent" && open ? "border-danger bg-danger text-white" : ""}>{PRIORITY_LABEL[f.priority as keyof typeof PRIORITY_LABEL]}</Badge></td>
+                <td className="hidden md:table-cell"><Badge className={f.priority === "urgent" && open ? "border-danger bg-danger text-on-accent" : ""}>{PRIORITY_LABEL[f.priority as keyof typeof PRIORITY_LABEL]}</Badge></td>
                 <td className="hidden md:table-cell">{f.assignee_id ? (names.get(f.assignee_id as string) ?? "—") : "—"}</td>
                 {canWrite && <td className="text-right">{open && <form action={completeFollowUpQuickAction.bind(null, f.id as string)}><Button size="sm" variant="outline">Completa</Button></form>}</td>}
               </tr>

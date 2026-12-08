@@ -16,7 +16,7 @@ export function StatusSelect({ customerId, status, locked }: { customerId: strin
         {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
       </select>
       {locked && (
-        <button type="button" disabled={pending} data-testid="crm-unlock" className="text-xs font-medium text-primary underline-offset-2 hover:underline"
+        <button type="button" disabled={pending} data-testid="crm-unlock" className="text-xs font-medium text-violet-soft underline-offset-2 hover:underline"
           onClick={() => start(async () => { await unlockAction(customerId); router.refresh(); })}>Sblocca (torna automatico)</button>
       )}
       {err && <span role="alert" className="text-xs text-danger">{err}</span>}

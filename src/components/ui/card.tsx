@@ -8,9 +8,9 @@ const CARD_TONE = {
   plain: "border-edge bg-card shadow-card",
   blue: "border-link bg-link text-white",
   violet: "border-primary bg-primary text-white",
-  amber: "border-warning bg-warning text-white",
-  green: "border-success-strong bg-success-strong text-white",
-  red: "border-danger bg-danger text-white",
+  amber: "border-warning bg-warning text-on-accent",
+  green: "border-success-strong bg-success-strong text-on-accent",
+  red: "border-danger bg-danger text-on-accent",
   slate: "border-carbon-2 bg-carbon-2 text-white",
 } as const;
 export function Card({ className, tone = "plain", ...props }: React.HTMLAttributes<HTMLDivElement> & { tone?: keyof typeof CARD_TONE }) {
@@ -49,10 +49,10 @@ export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTab
   );
 }
 const ALERT = {
-  error: "border-danger bg-danger text-white",                               // errori reali
-  success: "border-success-strong bg-success-strong text-white",             // operazione riuscita
-  warning: "border-warning bg-warning text-white",                           // attenzione / verifica (indaco)
-  info: "border-sky bg-sky text-[#06283d]",                                   // informazione (azzurro)
+  error: "border-danger bg-danger text-on-accent",                               // errori reali
+  success: "border-success-strong bg-success-strong text-on-accent",             // operazione riuscita
+  warning: "border-warning bg-warning text-on-accent",                           // attenzione / verifica (indaco)
+  info: "border-sky bg-sky text-on-accent",                                   // informazione (azzurro)
 } as const;
 export function Alert({ kind = "error", children }: { kind?: "error" | "success" | "warning" | "info"; children: React.ReactNode }) {
   return (

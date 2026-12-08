@@ -16,8 +16,8 @@ import { RemoveButton } from "@/components/ui/remove-button";
 import { fmtDateTime } from "@/lib/datetime";
 
 const STATUS: Record<string, { label: string; cls: string }> = {
-  connected: { label: "Collegata", cls: "border-success-strong bg-success-strong text-white" }, error: { label: "Errore", cls: "border-danger bg-danger text-white" },
-  needs_reauth: { label: "Da ricollegare", cls: "border-warning bg-warning text-white" }, disconnected: { label: "Disconnessa", cls: "text-muted" },
+  connected: { label: "Collegata", cls: "border-success-strong bg-success-strong text-on-accent" }, error: { label: "Errore", cls: "border-danger bg-danger text-on-accent" },
+  needs_reauth: { label: "Da ricollegare", cls: "border-warning bg-warning text-on-accent" }, disconnected: { label: "Disconnessa", cls: "text-muted" },
 };
 const ERR: Record<string, string> = { "non-configurato": "Il collegamento non è ancora configurato su questo ambiente.", permessi: "Non hai i permessi per collegare caselle.", state: "Richiesta di collegamento scaduta o non valida: riprova.", negato: "Autorizzazione negata o annullata.", provider: "Provider non supportato." };
 
@@ -122,7 +122,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
               )}
               {manage && a.status !== "disconnected" && (
                 <details className="mt-3">
-                  <summary className="cursor-pointer text-sm text-primary">Impostazioni e collaboratori</summary>
+                  <summary className="cursor-pointer text-sm text-violet-soft">Impostazioni e collaboratori</summary>
                   <div className="mt-3 space-y-5">
                     <ActionForm action={updateAccountAction.bind(null, a.id)} successMessage="Impostazioni salvate">
                       <div><Label htmlFor={`dn-${a.id}`}>Nome del mittente</Label><Input id={`dn-${a.id}`} name="displayName" defaultValue={a.display_name ?? ""} maxLength={120} /></div>

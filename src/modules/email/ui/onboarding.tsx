@@ -20,7 +20,7 @@ const ERRORS: Record<string, string> = {
 
 function Option({ title, hint, href, onClick, disabled, testId }: { title: string; hint: string; href?: string; onClick?: () => void; disabled?: boolean; testId: string }) {
   const cls = "flex w-full items-center gap-3 rounded-lg border border-border bg-card p-3 text-left transition hover:border-primary/60 hover:bg-surface disabled:cursor-not-allowed disabled:opacity-55";
-  const body = (<><span className="grid size-9 shrink-0 place-items-center rounded-md bg-primary/10 text-primary"><Mail className="size-5" /></span><span className="min-w-0"><span className="block text-sm font-semibold text-foreground">{title}</span><span className="block text-xs text-muted">{hint}</span></span></>);
+  const body = (<><span className="grid size-9 shrink-0 place-items-center rounded-md bg-primary/10 text-violet-soft"><Mail className="size-5" /></span><span className="min-w-0"><span className="block text-sm font-semibold text-foreground">{title}</span><span className="block text-xs text-muted">{hint}</span></span></>);
   return href && !disabled
     ? <a data-testid={testId} href={href} className={cls}>{body}</a>
     : <button type="button" data-testid={testId} disabled={disabled} onClick={onClick} className={cls}>{body}</button>;
@@ -77,7 +77,7 @@ export function WelcomeConnect({ error, googleReady, microsoftReady }: { error?:
       )}
 
       <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4 text-xs text-muted">
-        <span className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-primary" />Nexum legge soltanto: non invia, non cancella e non sposta le tue email.</span>
+        <span className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-violet-soft" />Nexum legge soltanto: non invia, non cancella e non sposta le tue email.</span>
         <form action={skipEmailOnboardingAction}><button className="shrink-0 text-link underline">Lo farò dopo</button></form>
       </div>
     </div>

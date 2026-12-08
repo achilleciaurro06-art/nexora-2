@@ -168,7 +168,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
               {c.notes ? <p className="mt-1 whitespace-pre-wrap text-xs text-muted">{c.notes as string}</p> : null}
               {canWrite && (
                 <details className="mt-2">
-                  <summary className="cursor-pointer text-xs text-primary">Modifica</summary>
+                  <summary className="cursor-pointer text-xs text-violet-soft">Modifica</summary>
                   <form action={updateContactAction.bind(null, id, c.id as string)} className="mt-2 grid gap-2">
                     <Input name="full_name" required defaultValue={c.full_name as string} aria-label="Nome" />
                     <Input name="job_title" defaultValue={(c.job_title as string) ?? ""} placeholder="Ruolo" aria-label="Ruolo" />
@@ -408,7 +408,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
                       <span className="shrink-0 text-xs text-muted">{t.last ? fmtDateTime(t.last.message_at) : ""}</span>
                     </p>
                     <p className="truncate text-xs text-muted">{t.last ? `${t.last.direction === "inbound" ? "Ricevuta da" : "Inviata a"} ${t.last.direction === "inbound" ? (t.last.from_name || t.last.from_address) : t.last.to.map((a) => a.address).join(", ")} — ${t.last.snippet ?? ""}` : ""}</p>
-                    <p className="flex items-center gap-2 text-xs text-muted">{t.message_count} messagg{t.message_count === 1 ? "io" : "i"}{t.last?.has_attachments ? " · 📎 allegati" : ""}{t.unread_count > 0 ? <Badge className="border-primary text-primary">{t.unread_count} non lett{t.unread_count === 1 ? "a" : "e"}</Badge> : null}
+                    <p className="flex items-center gap-2 text-xs text-muted">{t.message_count} messagg{t.message_count === 1 ? "io" : "i"}{t.last?.has_attachments ? " · 📎 allegati" : ""}{t.unread_count > 0 ? <Badge className="border-primary text-violet-soft">{t.unread_count} non lett{t.unread_count === 1 ? "a" : "e"}</Badge> : null}
                       {canWrite && t.last && <Link className="text-link hover:underline" href={`/email/${t.id}`}>Apri e rispondi</Link>}</p>
                   </li>
                 ))}

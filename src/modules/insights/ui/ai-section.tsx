@@ -11,8 +11,8 @@ function InsightItem({ i, fresh, canWrite }: { i: InsightRow; fresh: boolean; ca
   return (
     <li className="rounded-md border border-border p-3 text-sm" data-testid="insight" data-rule={i.rule}>
       <div className="mb-1 flex flex-wrap items-center gap-1.5">
-        {fresh && <Badge className="border-primary text-primary">Nuovo</Badge>}
-        <Badge className={i.priority === "high" ? "border-warning bg-warning text-white" : ""}>{PRIO_LABEL[i.priority]}</Badge>
+        {fresh && <Badge className="border-primary text-violet-soft">Nuovo</Badge>}
+        <Badge className={i.priority === "high" ? "border-warning bg-warning text-on-accent" : ""}>{PRIO_LABEL[i.priority]}</Badge>
       </div>
       <p className="font-medium">{i.title}</p>
       <p className="mt-0.5 text-muted">{i.description}</p>
@@ -37,7 +37,7 @@ function List({ items, seenBefore, canWrite }: { items: InsightRow[]; seenBefore
       <ul className="space-y-2">{items.slice(0, SHOWN).map((i) => <InsightItem key={i.id} i={i} fresh={!seenBefore.has(i.id)} canWrite={canWrite} />)}</ul>
       {rest.length > 0 && (
         <details className="mt-2" data-testid="insights-more">
-          <summary className="cursor-pointer text-sm text-primary">Altre {rest.length} segnalazioni</summary>
+          <summary className="cursor-pointer text-sm text-violet-soft">Altre {rest.length} segnalazioni</summary>
           <ul className="mt-2 space-y-2">{rest.map((i) => <InsightItem key={i.id} i={i} fresh={!seenBefore.has(i.id)} canWrite={canWrite} />)}</ul>
         </details>
       )}

@@ -13,12 +13,12 @@ import { cn } from "@/lib/utils";
 export type Tone = "warning" | "progress" | "success" | "danger" | "neutral" | "info";
 
 export const TONE_CLASS: Record<Tone, string> = {
-  warning: "border-warning bg-warning text-white",          // indaco scuro: da gestire / in attesa / da verificare
-  progress: "border-indigo-chip bg-indigo-chip text-white",           // indaco: in corso, stati intermedi
-  success: "border-success-strong bg-success-strong text-white", // blu oceano: completato, riuscito
-  danger: "border-danger bg-danger text-white",             // rosso: solo errori reali e situazioni critiche
+  warning: "border-warning bg-warning text-on-accent",          // indaco scuro: da gestire / in attesa / da verificare
+  progress: "border-indigo-chip bg-indigo-chip text-on-accent",           // indaco: in corso, stati intermedi
+  success: "border-success-strong bg-success-strong text-on-accent", // blu oceano: completato, riuscito
+  danger: "border-danger bg-danger text-on-accent",             // rosso: solo errori reali e situazioni critiche
   neutral: "border-neutral bg-neutral text-white",          // grigio: chiuso o non attivo
-  info: "border-sky bg-sky text-[#06283d]",                 // azzurro: informazioni
+  info: "border-sky bg-sky text-on-accent",                 // azzurro: informazioni
 };
 /** Colore pieno per barre e indicatori (stessa semantica dei chip). */
 export const TONE_BAR: Record<Tone, string> = {

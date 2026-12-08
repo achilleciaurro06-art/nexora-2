@@ -41,7 +41,7 @@ export default async function NotificationsPage({ searchParams }: { searchParams
       <nav aria-label="Categorie" className="mb-4 flex flex-wrap items-center gap-1 border-b border-border">
         {CATEGORIES.map((c) => (
           <Link key={c.key} href={link(c.key, onlyUnread)} aria-current={c.key === cat.key ? "page" : undefined}
-            className={`nx-t -mb-px border-b-2 px-3 py-2 text-sm ${c.key === cat.key ? "border-primary font-medium text-primary" : "border-transparent text-muted hover:text-foreground"}`}>
+            className={`nx-t -mb-px border-b-2 px-3 py-2 text-sm ${c.key === cat.key ? "border-primary font-medium text-violet-soft" : "border-transparent text-muted hover:text-foreground"}`}>
             {c.label}{count(c.kinds) > 0 && <span className="ml-1.5 rounded-sm bg-primary px-1.5 py-0.5 text-xs font-semibold text-white">{count(c.kinds)}</span>}
           </Link>
         ))}
@@ -58,7 +58,7 @@ export default async function NotificationsPage({ searchParams }: { searchParams
                   <p className="flex flex-wrap items-center gap-2 text-sm">
                     <Badge>{KIND_LABEL[n.kind as string] ?? (n.kind as string)}</Badge>
                     {ctx.orgs.length > 1 && <span className="text-xs text-muted">{orgName.get(n.organization_id as string)}</span>}
-                    {!n.read_at && <span className="text-xs font-medium text-primary">nuova</span>}
+                    {!n.read_at && <span className="text-xs font-medium text-violet-soft">nuova</span>}
                   </p>
                   <p className="mt-1 font-medium">{n.link ? <Link className="hover:underline" href={n.link as string}>{n.title as string}</Link> : (n.title as string)}</p>
                   {n.body ? <p className="text-sm text-muted">{n.body as string}</p> : null}

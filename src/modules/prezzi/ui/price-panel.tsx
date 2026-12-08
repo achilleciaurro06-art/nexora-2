@@ -5,9 +5,9 @@ import { AnalyzePricesButton, PriceSuggestionForm } from "./forms";
 import type { ItemAnalysis, Verdict } from "../stats";
 
 const VERDICT: Record<Verdict, { label: string; cls: string }> = {
-  low: { label: "Prezzo basso", cls: "border-warning bg-warning text-white" },
-  high: { label: "Prezzo alto", cls: "border-warning bg-warning text-white" },
-  ok: { label: "In linea", cls: "border-success-strong bg-success-strong text-white" },
+  low: { label: "Prezzo basso", cls: "border-warning bg-warning text-on-accent" },
+  high: { label: "Prezzo alto", cls: "border-warning bg-warning text-on-accent" },
+  ok: { label: "In linea", cls: "border-success-strong bg-success-strong text-on-accent" },
   insufficient_data: { label: "Dati insufficienti", cls: "text-muted" },
 };
 

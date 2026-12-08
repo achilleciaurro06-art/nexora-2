@@ -27,7 +27,7 @@ export type ReviewProps = {
   aiNotes?: string;
 };
 
-const Inferred = ({ path, list }: { path: string; list: string[] }) => (list.includes(path) ? <Badge className="ml-2 border-warning bg-warning text-white">dedotto</Badge> : null);
+const Inferred = ({ path, list }: { path: string; list: string[] }) => (list.includes(path) ? <Badge className="ml-2 border-warning bg-warning text-on-accent">dedotto</Badge> : null);
 
 export function ExtractionReview(p: ReviewProps) {
   const { state, pending, onSubmit } = useFormAction(p.action);

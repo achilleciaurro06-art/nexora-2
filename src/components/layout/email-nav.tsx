@@ -18,7 +18,7 @@ export function EmailNav({ unread }: { unread: number }) {
     <nav aria-label="Sezioni email" className="mb-6 flex gap-1 overflow-x-auto border-b border-border">
       {ITEMS.map((i) => (
         <Link key={i.href} href={i.href} aria-current={active(i) ? "page" : undefined}
-          className={cn("flex items-center gap-1.5 whitespace-nowrap nx-t -mb-px border-b-2 border-transparent px-3 py-2 text-sm text-muted hover:text-foreground", active(i) && "border-primary font-medium text-primary hover:text-primary")}>
+          className={cn("flex items-center gap-1.5 whitespace-nowrap nx-t -mb-px border-b-2 border-transparent px-3 py-2 text-sm text-muted hover:text-foreground", active(i) && "border-primary font-medium text-violet-soft hover:text-violet-soft")}>
           {i.label}{"badge" in i && unread > 0 && <span className="rounded-full bg-primary px-1.5 text-xs text-primary-foreground" data-testid="unread-badge">{unread}</span>}
         </Link>
       ))}

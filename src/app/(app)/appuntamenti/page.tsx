@@ -35,7 +35,7 @@ function TimeGrid({ days, byDay, today, label, cname, href }: { days: string[]; 
       <div className="min-w-[44rem]" role="grid" aria-label={days.length === 1 ? "Calendario giornaliero" : "Calendario settimanale"}>
         <div className="grid border-b border-border" style={{ gridTemplateColumns: `3.25rem repeat(${days.length}, minmax(0, 1fr))` }}>
           <div />
-          {days.map((d) => <Link key={d} href={href(d)} className={cn("nx-t border-l border-line px-2 py-2 text-center text-xs font-medium hover:bg-primary/[0.04]", d === today && "text-primary")}>{label(d)}</Link>)}
+          {days.map((d) => <Link key={d} href={href(d)} className={cn("nx-t border-l border-line px-2 py-2 text-center text-xs font-medium hover:bg-primary/[0.04]", d === today && "text-violet-soft")}>{label(d)}</Link>)}
         </div>
         <div className="grid" style={{ gridTemplateColumns: `3.25rem repeat(${days.length}, minmax(0, 1fr))` }}>
           <div>{hours.map((h) => <div key={h} style={{ height: H }} className="pr-2 text-right text-xs text-muted"><span className="relative -top-2">{String(h).padStart(2, "0")}:00</span></div>)}</div>

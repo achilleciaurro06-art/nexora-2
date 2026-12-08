@@ -62,13 +62,13 @@ export function Sidebar({ emailCrm = false, isPlatformAdmin, labels = {}, badges
           <Icon strokeWidth={1.8} className={cn(opts.child ? "size-[15px]" : "size-[17px]", active ? "text-white" : moduleStyle(moduleOf(i.href)).onDark)} />
         </span>
         {!collapsed && <span className="truncate">{label(i)}</span>}
-        {badge > 0 && <span className={cn("rounded-sm bg-sky px-1.5 text-xs font-bold text-[#06283d]", collapsed ? "absolute right-1.5 top-1" : "ml-auto")} aria-label={`${badge} non lette`}>{badge}</span>}
+        {badge > 0 && <span className={cn("rounded-sm bg-sky px-1.5 text-xs font-bold text-on-accent", collapsed ? "absolute right-1.5 top-1" : "ml-auto")} aria-label={`${badge} non lette`}>{badge}</span>}
       </Link>
     );
   };
 
   return (
-    <aside className={cn("no-print sticky top-0 hidden h-dvh shrink-0 flex-col bg-[radial-gradient(130%_55%_at_0%_0%,rgba(99,102,241,0.30),transparent_62%),radial-gradient(90%_40%_at_100%_100%,rgba(56,189,248,0.18),transparent_70%),linear-gradient(180deg,#14224f,#0f1a3d_45%,#0a1130)] text-slate-200 shadow-[inset_-1px_0_0_rgba(255,255,255,0.07)] md:flex nx-t", collapsed ? "w-[72px]" : "w-[248px]")}>
+    <aside className={cn("no-print sticky top-0 hidden h-dvh shrink-0 flex-col bg-[radial-gradient(130%_45%_at_0%_0%,rgba(167,139,250,0.14),transparent_62%),radial-gradient(90%_35%_at_100%_100%,rgba(117,207,255,0.08),transparent_70%),linear-gradient(180deg,#0d0e14,#090a0f)] text-slate-200 shadow-[inset_-1px_0_0_rgba(255,255,255,0.07)] md:flex nx-t", collapsed ? "w-[72px]" : "w-[248px]")}>
       <div className={cn("flex h-[clamp(48px,7dvh,64px)] items-center border-b border-white/[0.07] px-4", collapsed ? "justify-center" : "justify-between")}>
         <Link href="/dashboard" aria-label="NEXUM home">{collapsed ? <LogoMark size={28} /> : <Logo />}</Link>
         {!collapsed && <button type="button" onClick={toggle} aria-label="Riduci la barra laterale" className="nx-t rounded-md p-1.5 text-slate-400 hover:bg-white/[0.06] hover:text-white"><ChevronsLeft className="size-4" /></button>}
@@ -88,7 +88,7 @@ export function Sidebar({ emailCrm = false, isPlatformAdmin, labels = {}, badges
       <div className="space-y-1 border-t border-white/[0.07] p-3 pt-[clamp(6px,1.4dvh,12px)]">
         <Link href={COPILOT.href} aria-current={on(path, COPILOT.href) ? "page" : undefined} title={collapsed ? "Copilot AI" : undefined}
           className={cn("nx-t nx-ai-hover relative flex h-[clamp(36px,5.1dvh,46px)] items-center gap-3 rounded-md px-3 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(139,92,246,0.45),0_0_20px_rgba(56,189,248,0.28)] hover:shadow-[0_6px_22px_rgba(139,92,246,0.55),0_0_26px_rgba(56,189,248,0.5)]", collapsed && "justify-center px-0",
-            on(path, COPILOT.href) ? "nx-grad-fusion" : "bg-gradient-to-r from-ai-strong via-indigo to-ocean")}>
+            on(path, COPILOT.href) ? "nx-grad-fusion" : "bg-gradient-to-r from-[#7c3aed] via-[#6256ee] to-[#3b78ee]")}>
           {!collapsed && <PixelFade side="right" tone="cyan" size={5} className="right-1 opacity-60 [mask-image:linear-gradient(to_left,black,transparent)]" />}
           <Sparkles className="nx-spark relative size-[18px] shrink-0 text-white" />
           {!collapsed && <span className="relative">Copilot AI</span>}
@@ -98,7 +98,7 @@ export function Sidebar({ emailCrm = false, isPlatformAdmin, labels = {}, badges
           className={cn("nx-t relative flex h-[clamp(30px,4.3dvh,40px)] items-center gap-3 rounded-md px-3 text-sm text-slate-300 hover:bg-white/[0.06] hover:text-white", collapsed && "justify-center px-0")}>
           <Bell className="size-[18px] shrink-0 text-slate-400" />
           {!collapsed && <span>Notifiche</span>}
-          {unread > 0 && <span className={cn("rounded-sm bg-sky px-1.5 text-xs font-bold text-[#06283d]", collapsed ? "absolute right-1.5 top-1" : "ml-auto")}>{unread > 99 ? "99+" : unread}</span>}
+          {unread > 0 && <span className={cn("rounded-sm bg-sky px-1.5 text-xs font-bold text-on-accent", collapsed ? "absolute right-1.5 top-1" : "ml-auto")}>{unread > 99 ? "99+" : unread}</span>}
         </Link>
         {link(SETTINGS)}
         <div className={cn("pt-2", collapsed && "hidden")}>{userSlot}</div>

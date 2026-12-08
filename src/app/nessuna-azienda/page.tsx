@@ -6,7 +6,7 @@ export const metadata = { title: "Nessuna azienda" };
 export default function NoOrganizationPage() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4 py-10 text-center">
-      <p className="mb-4 text-2xl font-bold tracking-tight text-primary">NEXUM</p>
+      <p className="mb-4 text-2xl font-bold tracking-tight text-violet-soft">NEXUM</p>
       <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
         <h1 className="mb-2 text-lg font-semibold">Nessuna azienda associata</h1>
         <p className="mb-4 text-sm text-muted">

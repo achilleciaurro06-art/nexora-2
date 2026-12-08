@@ -73,7 +73,7 @@ export default async function EmailPage({ searchParams }: { searchParams: Promis
       </form></MobileCollapse>
       <Card className="p-0">
         <ul className="divide-y divide-line" data-testid="threads">
-          {threads.length === 0 && <li className="p-8 text-center text-sm text-muted"><Mail className="mx-auto mb-2 size-6 text-primary/60" />{filtered ? "Nessuna conversazione con questi filtri." : folder === "arrivo" ? "La posta in arrivo è vuota." : folder === "inviate" ? "Nessuna email inviata." : "Nessuna email."}</li>}
+          {threads.length === 0 && <li className="p-8 text-center text-sm text-muted"><Mail className="mx-auto mb-2 size-6 text-violet-soft/60" />{filtered ? "Nessuna conversazione con questi filtri." : folder === "arrivo" ? "La posta in arrivo è vuota." : folder === "inviate" ? "Nessuna email inviata." : "Nessuna email."}</li>}
           {threads.map((t) => {
             const unread = t.unread_count > 0;
             const l = t.last;
@@ -85,8 +85,8 @@ export default async function EmailPage({ searchParams }: { searchParams: Promis
                     <p className="flex items-center gap-2 truncate text-sm">
                       <span className={cn("truncate", unread ? "font-semibold" : "font-medium")}>{l ? (l.direction === "inbound" ? l.from_name || l.from_address : `A: ${formatAddrList(l.to) || "—"}`) : "—"}</span>
                       {t.message_count > 1 && <span className="shrink-0 text-xs text-muted">({t.message_count})</span>}
-                      {unread && <Badge className="border-primary text-primary">{t.unread_count} {t.unread_count === 1 ? "nuova" : "nuove"}</Badge>}
-                      {l?.status === "failed" && <Badge className="border-danger bg-danger text-white">Non inviata</Badge>}
+                      {unread && <Badge className="border-primary text-violet-soft">{t.unread_count} {t.unread_count === 1 ? "nuova" : "nuove"}</Badge>}
+                      {l?.status === "failed" && <Badge className="border-danger bg-danger text-on-accent">Non inviata</Badge>}
                     </p>
                     <p className={cn("truncate text-sm", unread && "font-medium")}>{t.subject || "(senza oggetto)"} <span className="font-normal text-muted">— {l?.snippet ?? ""}</span></p>
                   </Link>

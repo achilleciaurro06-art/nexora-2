@@ -136,7 +136,7 @@ export function QuoteForm({ action, customers, initial, defaultVat = "22", catal
           <li key={label}>
             <button type="button" onClick={() => goTo(i)} aria-current={i === step ? "step" : undefined}
               className={cn("nx-t flex w-full items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-sm", i === step ? "border-primary bg-primary/[0.06] font-medium" : "border-border bg-card text-muted hover:border-primary/40")}>
-              <span className={cn("inline-flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold", i < step ? "bg-success text-white" : i === step ? "bg-primary text-white" : "bg-subtle text-muted")}>{i < step ? <Check className="size-3.5" /> : i + 1}</span>
+              <span className={cn("inline-flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold", i < step ? "bg-success text-on-accent" : i === step ? "bg-primary text-white" : "bg-subtle text-muted")}>{i < step ? <Check className="size-3.5" /> : i + 1}</span>
               <span className="truncate">{label}</span>
             </button>
           </li>
@@ -177,7 +177,7 @@ export function QuoteForm({ action, customers, initial, defaultVat = "22", catal
           </div>
         )}
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-primary/20 bg-primary/[0.04] px-3 py-2 text-sm">
-          <span className="flex items-center gap-2 text-muted"><Sparkles className="size-4 text-primary" />Descrivi la richiesta e il Copilot prepara una bozza con i prezzi del catalogo: la riveli e la approvi tu.</span>
+          <span className="flex items-center gap-2 text-muted"><Sparkles className="size-4 text-violet-soft" />Descrivi la richiesta e il Copilot prepara una bozza con i prezzi del catalogo: la riveli e la approvi tu.</span>
           <AskCopilotButton question={`Prepara una bozza di preventivo${customerName ? ` per ${customerName}` : ""}${title.trim() ? ` per «${title.trim()}»` : ""}, usando prodotti e prezzi del catalogo.`} label="Prepara con il Copilot" />
         </div>
         <QuoteLinesEditor lines={lines} onChange={setLines} defaultVat={defaultVat} />

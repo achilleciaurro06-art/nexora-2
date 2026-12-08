@@ -50,25 +50,25 @@ export function TrendChart({ rows, mode, caption }: { rows: Row[]; mode: "value"
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-52 w-full overflow-visible" role="img" aria-label={caption}>
           <defs>
             <linearGradient id={`${uid}-la`} x1="0" x2="1" y1="0" y2="0">
-              {mode === "value" ? <><stop offset="0" stopColor="#38bdf8" /><stop offset="0.55" stopColor="#2563eb" /><stop offset="1" stopColor="#6366f1" /></> : <><stop offset="0" stopColor="#7dd3fc" /><stop offset="0.5" stopColor="#2563eb" /><stop offset="1" stopColor="#6366f1" /></>}
+              {mode === "value" ? <><stop offset="0" stopColor="#75cfff" /><stop offset="0.55" stopColor="#a78bfa" /><stop offset="1" stopColor="#6366f1" /></> : <><stop offset="0" stopColor="#7dd3fc" /><stop offset="0.5" stopColor="#a78bfa" /><stop offset="1" stopColor="#6366f1" /></>}
             </linearGradient>
             <linearGradient id={`${uid}-fa`} x1="0" x2="0" y1="0" y2="1">
-              {mode === "value" ? <><stop offset="0" stopColor="#2563eb" stopOpacity="0.36" /><stop offset="1" stopColor="#2563eb" stopOpacity="0" /></> : <><stop offset="0" stopColor="#2563eb" stopOpacity="0.36" /><stop offset="1" stopColor="#0ea5e9" stopOpacity="0" /></>}
+              {mode === "value" ? <><stop offset="0" stopColor="#a78bfa" stopOpacity="0.36" /><stop offset="1" stopColor="#a78bfa" stopOpacity="0" /></> : <><stop offset="0" stopColor="#a78bfa" stopOpacity="0.36" /><stop offset="1" stopColor="#66e0c0" stopOpacity="0" /></>}
             </linearGradient>
-            <linearGradient id={`${uid}-lb`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#0279b4" /><stop offset="1" stopColor="#38bdf8" /></linearGradient>
-            <linearGradient id={`${uid}-fb`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#0ea5e9" stopOpacity="0.42" /><stop offset="1" stopColor="#0ea5e9" stopOpacity="0" /></linearGradient>
+            <linearGradient id={`${uid}-lb`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#3fb89a" /><stop offset="1" stopColor="#75cfff" /></linearGradient>
+            <linearGradient id={`${uid}-fb`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#66e0c0" stopOpacity="0.42" /><stop offset="1" stopColor="#66e0c0" stopOpacity="0" /></linearGradient>
           </defs>
           {[0, 1, 2, 3].map((i) => <line key={i} x1="0" x2={W} y1={PT + (i * (H - PT - PB)) / 3} y2={PT + (i * (H - PT - PB)) / 3} stroke="rgba(140,165,255,0.14)" vectorEffect="non-scaling-stroke" />)}
           <path d={area(a)} fill={`url(#${uid}-fa)`} className="nx-fade-in" />
-          <path d={smooth(a)} fill="none" stroke={`url(#${uid}-la)`} strokeWidth="3.2" strokeLinecap="round" pathLength={1} className="nx-draw" style={{ filter: mode === "value" ? "drop-shadow(0 0 5px rgba(37,99,235,0.5))" : "drop-shadow(0 0 5px rgba(56,189,248,0.55))" }} vectorEffect="non-scaling-stroke" />
+          <path d={smooth(a)} fill="none" stroke={`url(#${uid}-la)`} strokeWidth="3.2" strokeLinecap="round" pathLength={1} className="nx-draw" style={{ filter: mode === "value" ? "drop-shadow(0 0 5px rgba(167,139,250,0.5))" : "drop-shadow(0 0 5px rgba(56,189,248,0.55))" }} vectorEffect="non-scaling-stroke" />
           {mode === "value" && <>
             <path d={area(b)} fill={`url(#${uid}-fb)`} className="nx-fade-in" />
-            <path d={smooth(b)} fill="none" stroke={`url(#${uid}-lb)`} strokeWidth="3" strokeLinecap="round" pathLength={1} className="nx-draw" style={{ animationDelay: "250ms", filter: "drop-shadow(0 0 5px rgba(14,165,233,0.5))" }} vectorEffect="non-scaling-stroke" />
+            <path d={smooth(b)} fill="none" stroke={`url(#${uid}-lb)`} strokeWidth="3" strokeLinecap="round" pathLength={1} className="nx-draw" style={{ animationDelay: "250ms", filter: "drop-shadow(0 0 5px rgba(102,224,192,0.5))" }} vectorEffect="non-scaling-stroke" />
           </>}
-          {active !== null && <line x1={xAt(active)} x2={xAt(active)} y1={PT - 6} y2={base} stroke="#2563eb" strokeOpacity="0.45" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />}
+          {active !== null && <line x1={xAt(active)} x2={xAt(active)} y1={PT - 6} y2={base} stroke="#a78bfa" strokeOpacity="0.45" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />}
         </svg>
         {/* punto luminoso sull'ultimo valore: indica dove si è arrivati */}
-        {n > 0 && active === null && <span aria-hidden className="nx-fade-in pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_2px_#2563eb,0_0_12px_4px_rgba(99,102,241,0.5)]" style={{ left: pct(xAt(n - 1)), top: `${(yAt(val(rows[n - 1]!)) / H) * 100}%` }} />}
+        {n > 0 && active === null && <span aria-hidden className="nx-fade-in pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_2px_#a78bfa,0_0_12px_4px_rgba(99,102,241,0.5)]" style={{ left: pct(xAt(n - 1)), top: `${(yAt(val(rows[n - 1]!)) / H) * 100}%` }} />}
         {/* punti attivi e tooltip (HTML, così il testo non si deforma) */}
         {active !== null && (
           <>
