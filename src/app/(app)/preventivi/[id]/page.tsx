@@ -89,9 +89,9 @@ export default async function QuotePage({ params, searchParams }: { params: Prom
           {quote.notes && <p className="mt-4 whitespace-pre-wrap text-sm"><strong>Note: </strong>{quote.notes}</p>}
           {quote.terms && <p className="mt-2 whitespace-pre-wrap text-sm"><strong>Condizioni: </strong>{quote.terms}</p>}
         </Card>
-        <div className="no-print space-y-4">
+        <Card className="no-print h-fit divide-y divide-line [&>section]:py-4 [&>section:first-child]:pt-0 [&>section:last-child]:pb-0">
         {canWrite && NEXT[quote.status].length > 0 && (
-          <Card className="no-print h-fit">
+          <section>
             <h2 className="mb-3 font-medium">Cambia stato</h2>
             <div className="flex flex-wrap gap-2">
               {NEXT[quote.status].map((s) => (
@@ -101,10 +101,10 @@ export default async function QuotePage({ params, searchParams }: { params: Prom
                 </form>
               ))}
             </div>
-          </Card>
+          </section>
         )}
         {quote.status === "accepted" && (
-          <Card data-testid="billing-card">
+          <section data-testid="billing-card">
             <h2 className="mb-1 font-medium">Fatturato registrato</h2>
             <p className="mb-3 text-xs text-muted">Il valore del preventivo non è fatturato: qui si registrano le fatture realmente emesse (solo dati registrati, non documenti fiscali).</p>
             <dl className="mb-3 grid grid-cols-2 gap-1 text-sm">
@@ -126,9 +126,9 @@ export default async function QuotePage({ params, searchParams }: { params: Prom
               </ul>
             )}
             {canWrite && <InvoiceForm customerId={quote.customer_id} quoteId={id} today={new Date().toISOString().slice(0, 10)} suggestedTaxable={quote.subtotal_cents - billedTaxable > 0 ? ((quote.subtotal_cents - billedTaxable) / 100).toFixed(2).replace(".", ",") : ""} />}
-          </Card>
+          </section>
         )}
-        <Card data-testid="revisions-card">
+        <section data-testid="revisions-card">
           <h2 className="mb-2 font-medium">Storico modifiche</h2>
           {revisions.length === 0 ? <p className="text-sm text-muted">Nessuna revisione.</p> : (
             <ol className="space-y-1.5 text-sm">
@@ -139,8 +139,8 @@ export default async function QuotePage({ params, searchParams }: { params: Prom
               ))}
             </ol>
           )}
+        </section>
         </Card>
-        </div>
       </div>
       <PricePanel orgId={ctx.org.organizationId} quoteId={id} quoteStatus={quote.status} canAnalyze={canWrite && can(ctx.org.role, "ai:use")} canApply={canWrite} />
     </>

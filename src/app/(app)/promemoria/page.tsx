@@ -62,12 +62,12 @@ export default async function RemindersPage({ searchParams }: { searchParams: Pr
       <AgendaNav active="promemoria" />
       <PageHeader title="Promemoria" description={`Il lavoro di oggi in un solo posto: attività, follow-up, appuntamenti e telefonate da fare. Prossimi = entro ${UPCOMING_DAYS} giorni.`}
         actions={can(ctx.org.role, "ai:use") ? <div className="flex flex-wrap gap-2"><AskCopilotButton question="Cosa devo fare oggi?" label="Cosa devo fare oggi?" /><AskCopilotButton question="Quali follow-up sono in ritardo e quali attività hanno priorità?" label="Priorità" /></div> : undefined} />
-      <dl className="mb-6 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:grid-cols-6" data-testid="reminder-counters">
+      <dl className="nx-card grid gap-px overflow-hidden rounded-xl border border-edge bg-line text-sm shadow-card mb-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" data-testid="reminder-counters">
         {([["Oggi", counts.today, "today"], ["In ritardo", counts.overdue, "overdue"], ["Prossimi", counts.upcoming, "upcoming"], ["Completati", counts.done, "done"]] as const).map(([k, n, key]) => (
-          <Card key={k} className={cn("p-3", key === "overdue" && n > 0 && "border-danger")}><dt className="text-muted">{k}</dt><dd className={cn("mt-0.5 text-2xl font-semibold", key === "overdue" && n > 0 && "text-danger")} data-testid={`count-${key}`}>{n}</dd></Card>
+          <div key={k} className="bg-card px-4 py-3"><dt className="text-muted">{k}</dt><dd className={cn("mt-0.5 text-2xl font-semibold", key === "overdue" && n > 0 && "text-danger")} data-testid={`count-${key}`}>{n}</dd></div>
         ))}
-        <Card className="p-3"><dt className="text-muted">Richiedono azione</dt><dd className="mt-0.5 text-2xl font-semibold" data-testid="count-action">{counts.needsAction}</dd><dd className="text-xs text-muted">{counts.urgent} urgenti</dd></Card>
-        <Card className="p-3"><dt className="text-muted">Telefonate da fare</dt><dd className="mt-0.5 text-2xl font-semibold" data-testid="count-calls">{callsToMake}</dd><dd className="text-xs text-muted">{mine} aperte assegnate a te</dd></Card>
+        <div className="bg-card px-4 py-3"><dt className="text-muted">Richiedono azione</dt><dd className="mt-0.5 text-2xl font-semibold" data-testid="count-action">{counts.needsAction}</dd><dd className="text-xs text-muted">{counts.urgent} urgenti</dd></div>
+        <div className="bg-card px-4 py-3"><dt className="text-muted">Telefonate da fare</dt><dd className="mt-0.5 text-2xl font-semibold" data-testid="count-calls">{callsToMake}</dd><dd className="text-xs text-muted">{mine} aperte assegnate a te</dd></div>
       </dl>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">

@@ -12,7 +12,7 @@ const buttonVariants = cva(
         /** azione secondaria: superficie rialzata, discreta */
         outline: "nx-btn-soft text-foreground hover:-translate-y-px",
         ghost: "text-foreground hover:bg-white/[0.07]",
-        danger: "bg-gradient-to-b from-[#f59aa8] to-[#ee6f84] text-on-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_rgba(240,128,145,0.3)] hover:-translate-y-px hover:brightness-110",
+        danger: "bg-gradient-to-b from-[#f48e9a] to-[#f07886] text-on-accent shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_6px_16px_rgba(240,128,145,0.3)] hover:-translate-y-px hover:brightness-110",
         dark: "bg-carbon text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_4px_12px_rgba(0,0,0,0.4)] hover:bg-carbon-2",
         /** assistente AI: come l'azione principale, con scia luminosa al passaggio */
         ai: "nx-btn-primary nx-px nx-ai-hover relative text-white hover:-translate-y-px",

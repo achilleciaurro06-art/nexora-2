@@ -50,10 +50,10 @@ export default async function NotificationsPage({ searchParams }: { searchParams
       {rows.length === 0 ? (
         <Card><p className="text-sm text-muted">{all.length ? "Nessuna notifica in questa vista." : "Nessuna notifica. Le troverai qui quando un'attività sta per scadere, un follow-up è dovuto o ti viene assegnato un compito."}</p></Card>
       ) : (
-        <ul className="space-y-2">
+        <Card className="overflow-hidden rounded-xl p-0"><ul className="divide-y divide-line">
           {rows.map((n) => (
             <li key={n.id as string}>
-              <Card className={`flex flex-wrap items-start justify-between gap-3 p-4 ${n.read_at ? "opacity-70" : "border-primary/40"}`}>
+              <div className={`flex flex-wrap items-start justify-between gap-3 px-5 py-4 ${n.read_at ? "opacity-70" : "border-l-[3px] border-l-primary bg-subtle/40"}`}>
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-2 text-sm">
                     <Badge>{KIND_LABEL[n.kind as string] ?? (n.kind as string)}</Badge>
@@ -65,10 +65,10 @@ export default async function NotificationsPage({ searchParams }: { searchParams
                   <p className="mt-1 text-xs text-muted">{new Date(n.created_at as string).toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" })}</p>
                 </div>
                 {!n.read_at && <form action={markNotificationReadAction.bind(null, n.id as string)}><Button size="sm" variant="ghost">Segna come letta</Button></form>}
-              </Card>
+              </div>
             </li>
           ))}
-        </ul>
+        </ul></Card>
       )}
     </>
   );

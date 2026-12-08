@@ -50,13 +50,13 @@ export function TrendChart({ rows, mode, caption }: { rows: Row[]; mode: "value"
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-52 w-full overflow-visible" role="img" aria-label={caption}>
           <defs>
             <linearGradient id={`${uid}-la`} x1="0" x2="1" y1="0" y2="0">
-              {mode === "value" ? <><stop offset="0" stopColor="#75cfff" /><stop offset="0.55" stopColor="#a78bfa" /><stop offset="1" stopColor="#6366f1" /></> : <><stop offset="0" stopColor="#7dd3fc" /><stop offset="0.5" stopColor="#a78bfa" /><stop offset="1" stopColor="#6366f1" /></>}
+              {mode === "value" ? <><stop offset="0" stopColor="#72c9f5" /><stop offset="0.55" stopColor="#a78bfa" /><stop offset="1" stopColor="#6366f1" /></> : <><stop offset="0" stopColor="#7dd3fc" /><stop offset="0.5" stopColor="#a78bfa" /><stop offset="1" stopColor="#6366f1" /></>}
             </linearGradient>
             <linearGradient id={`${uid}-fa`} x1="0" x2="0" y1="0" y2="1">
-              {mode === "value" ? <><stop offset="0" stopColor="#a78bfa" stopOpacity="0.36" /><stop offset="1" stopColor="#a78bfa" stopOpacity="0" /></> : <><stop offset="0" stopColor="#a78bfa" stopOpacity="0.36" /><stop offset="1" stopColor="#66e0c0" stopOpacity="0" /></>}
+              {mode === "value" ? <><stop offset="0" stopColor="#a78bfa" stopOpacity="0.36" /><stop offset="1" stopColor="#a78bfa" stopOpacity="0" /></> : <><stop offset="0" stopColor="#a78bfa" stopOpacity="0.36" /><stop offset="1" stopColor="#55d6b0" stopOpacity="0" /></>}
             </linearGradient>
-            <linearGradient id={`${uid}-lb`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#3fb89a" /><stop offset="1" stopColor="#75cfff" /></linearGradient>
-            <linearGradient id={`${uid}-fb`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#66e0c0" stopOpacity="0.42" /><stop offset="1" stopColor="#66e0c0" stopOpacity="0" /></linearGradient>
+            <linearGradient id={`${uid}-lb`} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#3fb89a" /><stop offset="1" stopColor="#72c9f5" /></linearGradient>
+            <linearGradient id={`${uid}-fb`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#55d6b0" stopOpacity="0.42" /><stop offset="1" stopColor="#55d6b0" stopOpacity="0" /></linearGradient>
           </defs>
           {[0, 1, 2, 3].map((i) => <line key={i} x1="0" x2={W} y1={PT + (i * (H - PT - PB)) / 3} y2={PT + (i * (H - PT - PB)) / 3} stroke="rgba(140,165,255,0.14)" vectorEffect="non-scaling-stroke" />)}
           <path d={area(a)} fill={`url(#${uid}-fa)`} className="nx-fade-in" />

@@ -177,19 +177,22 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </div>
       </header>
 
-      {/* il Copilot è il protagonista: grande, in alto, subito dopo l'intestazione */}
-      <aside aria-label="NEXUM Intelligence" className="mb-8" data-testid="copilot-hero">
-        {can(ctx.org.role, "ai:use") ? <DashboardChat canConfirm={canWriteData} /> : (
-          <Card><h2>NEXUM Intelligence</h2><p className="mt-1 text-base text-muted">Il tuo ruolo non prevede l&apos;uso del Copilot.</p></Card>
-        )}
-      </aside>
-      {companyProfile.status !== "confirmed" && can(ctx.org.role, "settings:manage") && (
-        <Link href="/benvenuto" data-testid="profile-cta" className="nx-t mb-8 flex items-center justify-between gap-4 rounded-lg bg-card px-5 py-4 shadow-card text-lg font-semibold hover:bg-subtle">
-          <span>Racconta la tua azienda al Copilot: risponderà in modo più preciso</span><ChevronRight className="size-5 shrink-0" />
-        </Link>
-      )}
-
-      {snapshot && <AiSection summary={buildSummary(snapshot)} insights={insights} seenBefore={seenBefore} canWrite={canWriteData} canUseAi={can(ctx.org.role, "ai:use")} />}
+      {/* pipeline dei preventivi: una sola fascia con tutte le fasi */}
+      <section aria-label="Pipeline dei preventivi" className="mb-8" data-testid="pipeline">
+        <Panel>
+          <PanelHead title="Pipeline dei preventivi" href="/preventivi" link="Apri i preventivi" />
+          <div className="grid grid-cols-2 gap-px bg-line lg:grid-cols-5">
+            {statuses.map((st) => (
+              <Link key={st} href={`/preventivi?status=${st}`} className="nx-t block bg-card px-5 py-4 hover:bg-subtle max-lg:last:col-span-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{QUOTE_STATUS_LABEL[st]}</p>
+                <p className="mt-1.5 text-[1.75rem] font-bold leading-none tabular-nums sm:text-[2.25rem]">{count(st)}</p>
+                <p className="mt-1.5 text-xs text-muted">{formatEur(sum(st))}</p>
+                <span className="mt-3 block h-1.5 bg-line"><span className={`nx-grow-x block h-1.5 ${quoteStatusBar(st)}`} style={{ width: `${(count(st) / maxCount) * 100}%` }} /></span>
+              </Link>
+            ))}
+          </div>
+        </Panel>
+      </section>
 
       {/* UNA fascia con le cifre del giorno, poi agenda e carico di lavoro nello stesso pannello */}
       <section aria-label="Il lavoro di oggi" className="mb-8" data-testid="today-work">
@@ -217,6 +220,22 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </div>
         </Panel>
       </section>
+
+      {/* il Copilot è il protagonista: grande, in alto, subito dopo l'intestazione */}
+      <aside aria-label="NEXUM Intelligence" className="mb-8" data-testid="copilot-hero">
+        {can(ctx.org.role, "ai:use") ? <DashboardChat canConfirm={canWriteData} /> : (
+          <Card><h2>NEXUM Intelligence</h2><p className="mt-1 text-base text-muted">Il tuo ruolo non prevede l&apos;uso del Copilot.</p></Card>
+        )}
+      </aside>
+      {companyProfile.status !== "confirmed" && can(ctx.org.role, "settings:manage") && (
+        <Link href="/benvenuto" data-testid="profile-cta" className="nx-t mb-8 flex items-center justify-between gap-4 rounded-lg bg-card px-5 py-4 shadow-card text-lg font-semibold hover:bg-subtle">
+          <span>Racconta la tua azienda al Copilot: risponderà in modo più preciso</span><ChevronRight className="size-5 shrink-0" />
+        </Link>
+      )}
+
+
+
+      {snapshot && <AiSection summary={buildSummary(snapshot)} insights={insights} seenBefore={seenBefore} canWrite={canWriteData} canUseAi={can(ctx.org.role, "ai:use")} />}
 
       {/* UNA sezione operativa: preventivi, clienti e attività in tre colonne continue */}
       <section aria-label="Operatività" className="mb-8" data-testid="attention">
@@ -323,19 +342,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               <TrendChart rows={acquired} mode="count" caption="Nuovi clienti per mese" />
             </div>
           </div>
-          <div className="grid gap-px border-t border-line bg-line lg:grid-cols-2">
-            <div className="bg-card p-5">
-              <h2 className="mb-3 text-lg font-semibold">Preventivi per stato</h2>
-              <ul className="space-y-2.5" aria-label="Preventivi per stato">
-                {statuses.map((st) => (
-                  <li key={st} className="grid grid-cols-[90px_1fr_auto] items-center gap-3 text-sm">
-                    <span>{QUOTE_STATUS_LABEL[st]}</span>
-                    <span className="h-2.5 rounded-sm bg-line"><span className={`nx-grow-x block h-2.5 rounded-sm ${quoteStatusBar(st)}`} style={{ width: `${(count(st) / maxCount) * 100}%` }} /></span>
-                    <span className="text-muted">{count(st)} · {formatEur(sum(st))}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="border-t border-line bg-line">
             <div className="bg-card p-5">
               <h2 className="mb-3 text-lg font-semibold">Ultime operazioni</h2>
               {(events.data ?? []).length === 0 ? <p className="text-sm text-muted">Nessuna operazione registrata.</p> : (
@@ -355,6 +362,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </div>
         </Panel>
       </details>
+
     </>
   );
 }

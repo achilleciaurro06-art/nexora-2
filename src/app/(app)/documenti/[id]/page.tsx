@@ -43,9 +43,9 @@ export default async function DocumentPage({ params }: { params: Promise<{ id: s
           </div>
         } />
       <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
-        <div className="space-y-6">
+        <Card className="divide-y divide-line [&>section]:py-5 [&>section:first-child]:pt-0 [&>section:last-child]:pb-0">
         {canWrite && (
-          <Card data-testid="doc-next-steps">
+          <section data-testid="doc-next-steps">
             <h2 className="mb-1 font-medium">Cosa vuoi fare adesso?</h2>
             <p className="mb-3 text-sm text-muted">{doc.customer_id ? "Azioni rapide già collegate al cliente di questo documento." : "Collega il documento a un cliente (qui sotto) per sbloccare le azioni rapide."}</p>
             <div className="flex flex-wrap gap-2">
@@ -57,23 +57,23 @@ export default async function DocumentPage({ params }: { params: Promise<{ id: s
               <Link href={`/followup/nuovo${doc.customer_id ? `?cliente=${doc.customer_id}` : ""}`} className={buttonVariants({ variant: "outline", size: "sm" })}>Registra una scadenza</Link>
             </div>
             <p className="mt-3 text-xs text-muted">Il documento è già archiviato in modo privato: non serve altro per conservarlo.</p>
-          </Card>
+          </section>
         )}
-        <Card id="collega">
+        <section id="collega">
           <MetadataForm action={updateDocumentMetadataAction.bind(null, id)} readOnly={!canWrite} customers={customers.map((c) => ({ id: c.id, name: c.name }))}
             doc={{ name: doc.name as string, description: doc.description as string | null, customerId: doc.customer_id as string | null }} />
+        </section>
         </Card>
-        </div>
-        <div className="space-y-6">
-          <Card>
+        <Card className="divide-y divide-line [&>section]:py-5 [&>section:first-child]:pt-0 [&>section:last-child]:pb-0">
+          <section>
             <h2 className="mb-2 font-medium">Collegamenti</h2>
             <ul className="space-y-1 text-sm">
               <li>Cliente: {doc.customer_id ? <Link className="text-link hover:underline" href={`/clienti/${doc.customer_id}`}>{customers.find((c) => c.id === doc.customer_id)?.name ?? "apri"}</Link> : "—"}</li>
               <li>Preventivo: {doc.quote_id && quote ? <Link className="text-link hover:underline" href={`/preventivi/${doc.quote_id}`}>{(quote as { number: string }).number}</Link> : "—"}</li>
             </ul>
-          </Card>
+          </section>
           {ANALYZABLE_MIMES.has(mime) && can(ctx.org.role, "ai:use") && canWrite && (
-            <Card>
+            <section>
               <h2 className="mb-2 font-medium">Analisi AI</h2>
               <p className="mb-3 text-sm text-muted">Estrae cliente, righe e importi. Nulla viene creato senza la tua revisione.</p>
               <AnalyzeForm documentId={id} label={doc.analysis_status === "done" ? "Rianalizza" : "Analizza con AI"} />
@@ -87,9 +87,9 @@ export default async function DocumentPage({ params }: { params: Promise<{ id: s
                   ))}
                 </ul>
               )}
-            </Card>
+            </section>
           )}
-        </div>
+        </Card>
       </div>
     </>
   );

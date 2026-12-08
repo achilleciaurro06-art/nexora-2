@@ -55,12 +55,10 @@ export function Sidebar({ emailCrm = false, isPlatformAdmin, labels = {}, badges
     const badge = badges[i.href] ?? 0;
     return (
       <Link key={i.href} href={i.href} aria-current={active ? "page" : undefined} title={collapsed ? label(i) : undefined}
-        className={cn("nx-t group relative flex items-center gap-3 rounded-md px-3 text-sm", opts.child ? "h-[clamp(28px,3.8dvh,36px)] text-[0.82rem]" : "h-[clamp(30px,4.3dvh,40px)]",
-          active ? "nx-grad-brand font-semibold text-white shadow-[0_2px_14px_rgba(37,99,235,0.5)]" : "text-slate-200 hover:bg-white/[0.08] hover:text-white", collapsed && "justify-center px-0")}>
-        {active && <span aria-hidden className="absolute inset-y-1.5 left-0 w-[3px] rounded-r bg-aqua shadow-[0_0_8px_rgba(125,211,252,0.9)]" />}
-        <span className={cn("nx-t inline-flex shrink-0 items-center justify-center rounded-md", opts.child ? "size-6" : "size-7", active ? "bg-white/20" : "bg-white/[0.07] group-hover:bg-white/[0.14]")}>
-          <Icon strokeWidth={1.8} className={cn(opts.child ? "size-[15px]" : "size-[17px]", active ? "text-white" : moduleStyle(moduleOf(i.href)).onDark)} />
-        </span>
+        className={cn("nx-t group relative flex items-center gap-3 rounded-md px-3 text-sm", opts.child ? "h-[clamp(28px,3.8dvh,34px)] text-[0.82rem]" : "h-[clamp(30px,4.3dvh,38px)]",
+          active ? "bg-white/[0.07] font-semibold text-foreground" : "text-muted hover:bg-white/[0.045] hover:text-foreground", collapsed && "justify-center px-0")}>
+        {active && <span aria-hidden className="absolute inset-y-2 left-0 w-[2px] rounded-r bg-violet" />}
+        <Icon strokeWidth={1.8} className={cn("shrink-0", opts.child ? "size-[15px]" : "size-[17px]", active ? "text-violet-soft" : "text-muted group-hover:text-foreground")} />
         {!collapsed && <span className="truncate">{label(i)}</span>}
         {badge > 0 && <span className={cn("rounded-sm bg-sky px-1.5 text-xs font-bold text-on-accent", collapsed ? "absolute right-1.5 top-1" : "ml-auto")} aria-label={`${badge} non lette`}>{badge}</span>}
       </Link>
@@ -68,7 +66,7 @@ export function Sidebar({ emailCrm = false, isPlatformAdmin, labels = {}, badges
   };
 
   return (
-    <aside className={cn("no-print sticky top-0 hidden h-dvh shrink-0 flex-col bg-[radial-gradient(130%_45%_at_0%_0%,rgba(167,139,250,0.14),transparent_62%),radial-gradient(90%_35%_at_100%_100%,rgba(117,207,255,0.08),transparent_70%),linear-gradient(180deg,#0d0e14,#090a0f)] text-slate-200 shadow-[inset_-1px_0_0_rgba(255,255,255,0.07)] md:flex nx-t", collapsed ? "w-[72px]" : "w-[248px]")}>
+    <aside className={cn("no-print sticky top-0 hidden h-dvh shrink-0 flex-col bg-[radial-gradient(130%_45%_at_0%_0%,rgba(167,139,250,0.14),transparent_62%),radial-gradient(90%_35%_at_100%_100%,rgba(117,207,255,0.08),transparent_70%),linear-gradient(180deg,#0b0c10,#090a0d)] text-slate-200 shadow-[inset_-1px_0_0_rgba(255,255,255,0.07)] md:flex nx-t", collapsed ? "w-[72px]" : "w-[248px]")}>
       <div className={cn("flex h-[clamp(48px,7dvh,64px)] items-center border-b border-white/[0.07] px-4", collapsed ? "justify-center" : "justify-between")}>
         <Link href="/dashboard" aria-label="NEXUM home">{collapsed ? <LogoMark size={28} /> : <Logo />}</Link>
         {!collapsed && <button type="button" onClick={toggle} aria-label="Riduci la barra laterale" className="nx-t rounded-md p-1.5 text-slate-400 hover:bg-white/[0.06] hover:text-white"><ChevronsLeft className="size-4" /></button>}
@@ -77,15 +75,17 @@ export function Sidebar({ emailCrm = false, isPlatformAdmin, labels = {}, badges
       {!collapsed && <div className="px-4 pt-[clamp(6px,1.6dvh,16px)]">{orgSlot}</div>}
 
       <nav className="mt-[clamp(4px,1.2dvh,12px)] flex-1 space-y-0.5 overflow-y-auto px-3 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Principale">
+        {!collapsed && <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#747b8d]">Gestione</p>}
         {MAIN.filter((i) => emailCrm || !EMAIL_CRM_HREFS.includes(i.href)).map((i) => link(i))}
-        <p className={cn("flex items-center gap-2 px-3 pb-1 pt-[clamp(6px,1.8dvh,16px)] text-xs font-bold uppercase tracking-wider text-slate-400", collapsed && "justify-center px-0")}>
-          <CalendarDays className="size-3.5 text-sky" />{!collapsed && "Agenda"}
+        <p className={cn("px-3 pb-1 pt-[clamp(8px,2dvh,18px)] text-xs font-semibold uppercase tracking-[0.14em] text-[#747b8d]", collapsed && "text-center")}>
+          {collapsed ? "·" : "Agenda"}
         </p>
         {AGENDA.map((i) => link(i, { child: true }))}
         {isPlatformAdmin && <div className="pt-2">{link(ADMIN)}</div>}
       </nav>
 
       <div className="space-y-1 border-t border-white/[0.07] p-3 pt-[clamp(6px,1.4dvh,12px)]">
+        {!collapsed && <p className="hidden px-3 pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-violet-soft/80 [@media(min-height:960px)]:block">Intelligenza</p>}
         <Link href={COPILOT.href} aria-current={on(path, COPILOT.href) ? "page" : undefined} title={collapsed ? "Copilot AI" : undefined}
           className={cn("nx-t nx-ai-hover relative flex h-[clamp(36px,5.1dvh,46px)] items-center gap-3 rounded-md px-3 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(139,92,246,0.45),0_0_20px_rgba(56,189,248,0.28)] hover:shadow-[0_6px_22px_rgba(139,92,246,0.55),0_0_26px_rgba(56,189,248,0.5)]", collapsed && "justify-center px-0",
             on(path, COPILOT.href) ? "nx-grad-fusion" : "bg-gradient-to-r from-[#7c3aed] via-[#6256ee] to-[#3b78ee]")}>
