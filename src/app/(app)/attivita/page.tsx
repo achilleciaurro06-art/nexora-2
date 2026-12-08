@@ -100,7 +100,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
           const done = t.status === "done" || t.status === "cancelled";
           return (
             <tr key={t.id}>
-              <td className={done ? "text-muted" : "font-medium"}><Link className={done ? "line-through hover:underline" : "hover:underline"} href={`/attivita/${t.id}`}>{t.title}</Link> <StatusChip tone={TASK_TONE[t.status] ?? "neutral"} className="ml-1 align-middle">{STATUS_LABEL[t.status as keyof typeof STATUS_LABEL] ?? t.status}</StatusChip>{sub(t)}</td>
+              <td className={done ? "text-muted" : "font-medium"}><Link className={done ? "nx-title !text-muted line-through hover:underline" : "nx-title hover:underline"} href={`/attivita/${t.id}`}>{t.title}</Link> <StatusChip tone={TASK_TONE[t.status] ?? "neutral"} className="ml-1 align-middle">{STATUS_LABEL[t.status as keyof typeof STATUS_LABEL] ?? t.status}</StatusChip>{sub(t)}</td>
               <td className={tone === "danger" ? "text-danger" : ""}>{t.due_at ? (t.due_has_time ? fmtDateTime(t.due_at) : fmtDate(t.due_at)) : "—"}</td>
               <td className="hidden sm:table-cell">{done ? <Badge>{PRIORITY_LABEL[t.priority]}</Badge> : <StatusChip tone={PRIO_TONE[t.priority] ?? "neutral"} round>{PRIORITY_LABEL[t.priority]}</StatusChip>}</td>
               <td className="text-right">

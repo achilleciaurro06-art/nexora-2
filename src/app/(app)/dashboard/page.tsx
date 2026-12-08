@@ -293,7 +293,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               {tasks.length === 0 ? <p className="text-sm text-muted">Nessuna attività aperta.</p> : (
                 <ul className="text-sm">
                   {tasks.slice(0, 7).map((t) => (
-                    <li key={t.id as string}><Link href={`/attivita/${t.id}`} className={ROW}><span className="truncate">{t.title as string}</span>
+                    <li key={t.id as string}><Link href={`/attivita/${t.id}`} className={ROW}><span className="nx-title truncate">{t.title as string}</span>
                       <span className={`shrink-0 text-xs ${t.due_at && new Date(t.due_at as string) < now ? "font-semibold text-danger" : "text-muted"}`}>{t.due_at ? new Date(t.due_at as string).toLocaleDateString("it-IT") : "—"}</span></Link></li>
                   ))}
                 </ul>

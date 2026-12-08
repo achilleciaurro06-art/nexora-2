@@ -12,7 +12,7 @@ export function TaskForm({ customers }: { customers: { id: string; name: string 
   useEffect(() => { if (state?.ok) ref.current?.reset(); }, [state]);
   return (
     <form ref={ref} action={action} className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr_1fr_auto] sm:items-end">
-      <div><Label htmlFor="title">Nuova attività</Label><Input id="title" name="title" required placeholder="Es. Richiamare il cliente" /></div>
+      <div><Label htmlFor="title" className="!text-base">Nuova attività</Label><Input id="title" name="title" required placeholder="Es. Richiamare il cliente" /></div>
       <div><Label htmlFor="dueDate">Scadenza</Label><Input id="dueDate" name="dueDate" type="date" /></div>
       <div>
         <Label htmlFor="priority">Priorità</Label>

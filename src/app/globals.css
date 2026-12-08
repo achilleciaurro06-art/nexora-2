@@ -350,3 +350,25 @@ h1 { letter-spacing: -0.015em; }
 .nx-soft[class*="nx-tint-"]::after { background-image: radial-gradient(rgba(var(--tint), 0.75) 0.9px, transparent 1.3px); opacity: 0.55; }
 .nx-tile { display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: var(--radius-md);
   color: rgb(var(--tint)); background: linear-gradient(135deg, rgba(var(--tint), 0.32), rgba(var(--tint), 0.1)); }
+
+/* Titolo di una cosa da fare (attività, promemoria, appuntamento): più grande e luminoso del testo di contorno. */
+.nx-title { font-size: 1rem; font-weight: 500; line-height: 1.35; color: var(--foreground); }
+a.nx-title:hover { color: var(--violet-soft); }
+
+/* Al passaggio del cursore: sfumatura a pixel viola sul lato sinistro del riquadro (+ filo luminoso). */
+.nx-card[data-tone="plain"]:not(.nx-glass):not([class*="border-danger"])::before, .nx-soft::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; z-index: -1; pointer-events: none; width: min(26%, 240px);
+  border-top-left-radius: inherit; border-bottom-left-radius: inherit;
+  background-image: radial-gradient(rgba(197,165,255,0.5) 0.9px, transparent 1.3px), linear-gradient(90deg, rgba(167,139,250,0.2), transparent);
+  background-size: 6px 6px, 100% 100%;
+  -webkit-mask-image: linear-gradient(90deg, black, transparent); mask-image: linear-gradient(90deg, black, transparent);
+  opacity: 0; transition: opacity 0.3s ease;
+}
+@media (hover: hover) {
+  .nx-card[data-tone="plain"]:not(.nx-glass):not([class*="border-danger"]):hover::before, .nx-soft:hover::before { opacity: 1; }
+  .nx-card[data-tone="plain"]:not(.nx-glass):not([class*="border-danger"]), .nx-soft { transition: box-shadow 0.3s ease; }
+  .nx-card[data-tone="plain"]:not(.nx-glass):not([class*="border-danger"]):hover, .nx-soft:hover { box-shadow: inset 2px 0 0 rgba(167,139,250,0.6); }
+}
+@media (prefers-reduced-motion: reduce) { .nx-soft::before, .nx-card::before { transition: none; } }
+.nx-card .nx-soft::before, .nx-soft .nx-soft::before { display: none; }
+.nx-card .nx-soft:hover, .nx-soft .nx-soft:hover { box-shadow: none; }

@@ -137,7 +137,7 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
               {rows.map((a) => (
                 <tr key={a.id}>
                   <td>{fmtDate(a.starts_at)} {fmtTime(a.starts_at)}–{fmtTime(a.ends_at)}</td>
-                  <td><Link className="font-medium text-link hover:underline" href={`/appuntamenti/${a.id}`}>{a.title}</Link></td>
+                  <td><Link className="nx-title hover:underline" href={`/appuntamenti/${a.id}`}>{a.title}</Link></td>
                   <td>{cname(a) ? <Link className="hover:underline" href={`/clienti/${a.customer_id}`}>{cname(a)}</Link> : "—"}</td>
                   <td>{a.location ?? "—"}</td>
                   <td><span className="inline-flex flex-wrap items-center gap-1"><StatusChip tone={APPOINTMENT_TONE[a.status] ?? "neutral"}>{APPOINTMENT_STATUS_LABEL[a.status as keyof typeof APPOINTMENT_STATUS_LABEL]}</StatusChip>{a.status === "scheduled" && new Date(a.ends_at) < now ? <StatusChip tone="danger" icon={AlertTriangle}>da chiudere</StatusChip> : null}</span></td>
