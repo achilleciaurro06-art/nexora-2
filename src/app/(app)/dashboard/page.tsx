@@ -364,7 +364,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 }
 
 /** Riga di elenco: nessun riquadro, solo divisore sottile e un leggero evidenziatore al passaggio. */
-const ROW = "nx-t -mx-5 flex items-center justify-between gap-3 border-t border-line px-5 py-2.5 text-sm first:border-t-0 hover:bg-white/[0.03]";
+const ROW = "nx-hov nx-t -mx-5 flex items-center justify-between gap-3 border-t border-line px-5 py-2.5 text-sm first:border-t-0 hover:bg-white/[0.03]";
 function Panel({ children }: { children: React.ReactNode }) {
   return <Card className="overflow-hidden p-0">{children}</Card>;
 }

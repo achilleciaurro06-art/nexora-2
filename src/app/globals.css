@@ -364,11 +364,31 @@ a.nx-title:hover { color: var(--violet-soft); }
   -webkit-mask-image: linear-gradient(90deg, black, transparent); mask-image: linear-gradient(90deg, black, transparent);
   opacity: 0; transition: opacity 0.3s ease;
 }
+/* L'effetto vale per il singolo riquadro (cella, riga, scheda semplice), non per il pannello che ne contiene altri. */
 @media (hover: hover) {
-  .nx-card[data-tone="plain"]:not(.nx-glass):not([class*="border-danger"]):hover::before, .nx-soft:hover::before { opacity: 1; }
-  .nx-card[data-tone="plain"]:not(.nx-glass):not([class*="border-danger"]), .nx-soft { transition: box-shadow 0.3s ease; }
-  .nx-card[data-tone="plain"]:not(.nx-glass):not([class*="border-danger"]):hover, .nx-soft:hover { box-shadow: inset 2px 0 0 rgba(167,139,250,0.6); }
+  .nx-card[data-tone="plain"]:not(.nx-glass):not([class*="border-danger"]):not(:has(.nx-cells, table, .nx-hov)):hover::before,
+  .nx-soft:not(:has(.nx-cells, table, .nx-hov)):hover::before { opacity: 1; }
+  .nx-card[data-tone="plain"]:not(.nx-glass):not([class*="border-danger"]):not(:has(.nx-cells, table, .nx-hov)), .nx-soft:not(:has(.nx-cells, table, .nx-hov)) { transition: box-shadow 0.3s ease; }
+  .nx-card[data-tone="plain"]:not(.nx-glass):not([class*="border-danger"]):not(:has(.nx-cells, table, .nx-hov)):hover, .nx-soft:not(:has(.nx-cells, table, .nx-hov)):hover { box-shadow: inset 2px 0 0 rgba(167,139,250,0.6); }
 }
 @media (prefers-reduced-motion: reduce) { .nx-soft::before, .nx-card::before { transition: none; } }
 .nx-card .nx-soft::before, .nx-soft .nx-soft::before { display: none; }
 .nx-card .nx-soft:hover, .nx-soft .nx-soft:hover { box-shadow: none; }
+
+/* Riquadri singoli: celle delle fasce, righe di elenco e di tabella. */
+.nx-cells > *, .nx-hov { position: relative; isolation: isolate; }
+.nx-cells > *::before, .nx-hov::before, .nx-soft tbody td:first-child::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; z-index: -1; pointer-events: none; width: min(45%, 180px);
+  background-image: radial-gradient(rgba(197,165,255,0.34) 0.9px, transparent 1.3px), linear-gradient(90deg, rgba(167,139,250,0.22), transparent);
+  background-size: 6px 6px, 100% 100%;
+  -webkit-mask-image: linear-gradient(90deg, black, transparent); mask-image: linear-gradient(90deg, black, transparent);
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.nx-soft tbody td:first-child { position: relative; isolation: isolate; }
+.nx-soft tbody td:first-child::before { width: 220px; }
+@media (hover: hover) {
+  .nx-cells > *:hover::before, .nx-hov:hover::before, .nx-soft tbody tr:hover td:first-child::before { opacity: 1; }
+  .nx-cells > *:hover { box-shadow: inset 2px 0 0 rgba(167,139,250,0.65), inset 0 1px 0 var(--line); }
+  .nx-hov:hover { box-shadow: inset 2px 0 0 rgba(167,139,250,0.65); }
+  .nx-soft tbody tr:hover td:first-child { box-shadow: inset 2px 0 0 rgba(167,139,250,0.65); }
+}
