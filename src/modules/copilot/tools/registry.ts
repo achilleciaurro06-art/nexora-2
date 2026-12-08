@@ -11,6 +11,7 @@ import { getCrmOverview } from "./crm";
 import { getCatalogProducts } from "./catalog";
 import { getBusinessSummary, getInsightsTool } from "./summary";
 import { clampJson } from "../packs";
+import { emailCrmEnabled } from "@/lib/features";
 
 export const TOOLS: AnyTool[] = [
   searchClients, getClientDetails, getClientHistory, getRecontactCandidates, topClients,
@@ -18,10 +19,13 @@ export const TOOLS: AnyTool[] = [
   getMyDay, getPendingFollowups, getUpcomingAppointments, getAppointmentBriefing,
   searchEmails, getEmailThread, getCatalogProducts, getBusinessSummary, getInsightsTool, getCrmOverview,
 ];
+const EMAIL_CRM_TOOLS = new Set(["search_emails", "get_email_thread", "get_crm_overview"]);
+/** Strumenti disponibili: con email/CRM spenti il Copilot non vede né propone nulla di email o CRM. */
+export const activeTools = (): AnyTool[] => (emailCrmEnabled() ? TOOLS : TOOLS.filter((t) => !EMAIL_CRM_TOOLS.has(t.name)));
 const byName = new Map(TOOLS.map((t) => [t.name, t]));
 
 export function toolCatalog(): string {
-  return TOOLS.map((t) => `- ${t.name} ${t.args}: ${t.description}`).join("\n");
+  return activeTools().map((t) => `- ${t.name} ${t.args}: ${t.description}`).join("\n");
 }
 
 export const TOOL_RESULT_MAX_CHARS = 6000;
@@ -33,7 +37,7 @@ export type ToolRun = { tool: string; ok: boolean; json: string; sources: Source
  * Il permesso è controllato lato server sul ruolo reale dell'utente (mai su ciò che dichiara il modello).
  */
 export async function runTool(ctx: ToolCtx, name: unknown, rawArgs: unknown, registry: ReadonlyMap<string, AnyTool> = byName): Promise<ToolRun> {
-  const t = typeof name === "string" ? registry.get(name) : undefined;
+  const t = typeof name === "string" && !(registry === byName && !emailCrmEnabled() && EMAIL_CRM_TOOLS.has(name)) ? registry.get(name) : undefined;
   if (!t) return { tool: String(name).slice(0, 60), ok: false, json: JSON.stringify({ errore: "Strumento sconosciuto" }), sources: [], error: "unknown_tool" };
   if (!can(ctx.role, t.permission)) return { tool: t.name, ok: false, json: JSON.stringify({ errore: "Permesso non sufficiente per questo strumento" }), sources: [], error: "forbidden" };
   const parsed = (t.schema as z.ZodType).safeParse(rawArgs ?? {});

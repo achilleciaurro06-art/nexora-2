@@ -15,6 +15,7 @@ import { RANGES, countByMonth, monthBuckets, parseRange, periodSummary, quotesBy
 import { TrendChart } from "@/modules/dashboard/trend-chart";
 import { parseUserPrefs } from "@/modules/impostazioni/settings";
 import { can } from "@/server/auth/permissions";
+import { emailCrmEnabled } from "@/lib/features";
 import { loadSnapshot } from "@/modules/insights/snapshot";
 import { buildSummary } from "@/modules/insights/rules";
 import { ensureInsights, listInsights, markSeen } from "@/modules/insights/service";
@@ -34,7 +35,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const ctx = await requireContext();
   const db = await createClient();
   // primo accesso di un nuovo account senza casella collegata: schermata dedicata (una volta sola)
-  if (can(ctx.org.role, "data:write")) {
+  if (emailCrmEnabled() && can(ctx.org.role, "data:write")) {
     const { data: onb } = await db.from("organizations").select("email_onboarding_pending").eq("id", ctx.org.organizationId).maybeSingle();
     if (onb?.email_onboarding_pending) redirect("/collega-email");
   }

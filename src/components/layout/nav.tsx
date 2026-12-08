@@ -31,9 +31,10 @@ const ADMIN: Item = { href: "/admin", label: "Amministrazione", icon: ShieldChec
 
 const on = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
-type Props = { isPlatformAdmin: boolean; labels?: Record<string, string>; badges?: Record<string, number>; unread: number; orgSlot: React.ReactNode; userSlot: React.ReactNode };
+const EMAIL_CRM_HREFS = ["/controllo-clienti", "/email"];
+type Props = { emailCrm?: boolean; isPlatformAdmin: boolean; labels?: Record<string, string>; badges?: Record<string, number>; unread: number; orgSlot: React.ReactNode; userSlot: React.ReactNode };
 
-export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, orgSlot, userSlot }: Props) {
+export function Sidebar({ emailCrm = false, isPlatformAdmin, labels = {}, badges = {}, unread, orgSlot, userSlot }: Props) {
   const path = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   useEffect(() => {
@@ -75,7 +76,7 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
       {!collapsed && <div className="px-4 pt-[clamp(6px,1.6dvh,16px)]">{orgSlot}</div>}
 
       <nav className="mt-[clamp(4px,1.2dvh,12px)] flex-1 space-y-0.5 overflow-y-auto px-3 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Principale">
-        {MAIN.map((i) => link(i))}
+        {MAIN.filter((i) => emailCrm || !EMAIL_CRM_HREFS.includes(i.href)).map((i) => link(i))}
         <p className={cn("flex items-center gap-2 px-3 pb-1 pt-[clamp(6px,1.8dvh,16px)] text-[11px] font-bold uppercase tracking-wider text-slate-400", collapsed && "justify-center px-0")}>
           <CalendarDays className="size-3.5 text-sky" />{!collapsed && "Agenda"}
         </p>
@@ -106,15 +107,16 @@ export function Sidebar({ isPlatformAdmin, labels = {}, badges = {}, unread, org
 }
 
 /** Mobile: barra in basso con le sezioni principali; «Altro» apre le sezioni secondarie. */
-export function BottomNav({ isPlatformAdmin, labels = {}, unread, userSlot }: { isPlatformAdmin: boolean; labels?: Record<string, string>; unread: number; userSlot: React.ReactNode }) {
+export function BottomNav({ emailCrm = false, isPlatformAdmin, labels = {}, unread, userSlot }: { emailCrm?: boolean; isPlatformAdmin: boolean; labels?: Record<string, string>; unread: number; userSlot: React.ReactNode }) {
   const path = usePathname();
   // il pannello «Altro» è legato alla pagina in cui è stato aperto: cambiando pagina si chiude da solo
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === path;
   const setOpen = (v: boolean) => setOpenAt(v ? path : null);
-  const primary: Item[] = [MAIN[0]!, MAIN[1]!, MAIN[3]!, { href: "/promemoria", label: "Agenda", icon: CalendarDays }];
+  const m = (href: string) => MAIN.find((i) => i.href === href)!;
+  const primary: Item[] = [m("/dashboard"), m("/clienti"), m("/preventivi"), { href: "/promemoria", label: "Agenda", icon: CalendarDays }];
   const agendaOn = AGENDA.some((a) => on(path, a.href));
-  const more: Item[] = [MAIN[2]!, MAIN[4]!, MAIN[5]!, ...AGENDA.slice(1), COPILOT, { href: "/notifiche", label: "Notifiche", icon: Bell }, SETTINGS, ...(isPlatformAdmin ? [ADMIN] : [])];
+  const more: Item[] = [...(emailCrm ? [m("/controllo-clienti"), m("/email")] : []), m("/documenti"), ...AGENDA.slice(1), COPILOT, { href: "/notifiche", label: "Notifiche", icon: Bell }, SETTINGS, ...(isPlatformAdmin ? [ADMIN] : [])];
   const moreOn = more.some((m) => on(path, m.href)) && !agendaOn;
   return (
     <>

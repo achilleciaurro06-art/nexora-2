@@ -10,6 +10,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { fail, ok, type ActionResult } from "@/lib/result";
 import { activationSchema, forgotPasswordSchema, invitationAcceptSchema, loginSchema, resetPasswordSchema } from "./schemas";
 import { hashSecret } from "./crypto";
+import { emailCrmEnabled } from "@/lib/features";
 
 async function clientIp() {
   const h = await headers();
@@ -113,7 +114,7 @@ export async function activateAction(_prev: ActionResult | null, formData: FormD
   }
 
   // primo accesso: la schermata «Benvenuto in Nexum» propone di collegare la posta
-  if (newOrg) await admin.from("organizations").update({ email_onboarding_pending: true }).eq("id", newOrg as string);
+  if (newOrg && emailCrmEnabled()) await admin.from("organizations").update({ email_onboarding_pending: true }).eq("id", newOrg as string);
   const supabase = await createClient();
   const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
   if (signInError) redirect("/login");

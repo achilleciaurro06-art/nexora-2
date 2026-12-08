@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { emailCrmEnabled } from "@/lib/features";
 import { notFound } from "next/navigation";
 import { requireContext } from "@/server/auth/session";
 import { createClient } from "@/server/supabase/server";
@@ -126,7 +127,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
     ];
     return (
       <div className="space-y-6">
-      <CustomerCrmCard db={db} orgId={orgId} customerId={id} canWrite={canWrite} />
+      {emailCrmEnabled() && <CustomerCrmCard db={db} orgId={orgId} customerId={id} canWrite={canWrite} />}
       <CustomerAiPanel db={db} orgId={orgId} customerId={id} customerName={customer!.name} canUseAi={can(ctx.org.role, "ai:use")} />
       <div className="grid gap-6 xl:grid-cols-[3fr_2fr]">
         <Card>
@@ -396,7 +397,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
               </ul>
             )}
           </Card>
-          <Card data-testid="customer-emails">
+          {emailCrmEnabled() && <Card data-testid="customer-emails">
             <div className="mb-3 flex items-center justify-between"><h2 className="font-medium">Email</h2>{canWrite && <Link className="text-sm text-link hover:underline" href={`/email/nuova?cliente=${id}`}>+ Scrivi</Link>}</div>
             {emailThreads.length === 0 ? <p className="text-sm text-muted">Nessuna email collegata a questo cliente.</p> : (
               <ul className="space-y-3 text-sm">
@@ -413,7 +414,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
                 ))}
               </ul>
             )}
-          </Card>
+          </Card>}
         </div>
       </div>
     );

@@ -14,6 +14,7 @@ import { CopilotDock } from "@/modules/copilot/ui/dock";
 import { can } from "@/server/auth/permissions";
 import { AmbientGlow } from "@/components/layout/ambient-glow";
 import { AppShell } from "@/components/layout/app-shell";
+import { emailCrmEnabled } from "@/lib/features";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const ctx = await requireContext();
@@ -23,7 +24,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     refreshAndCountUnread(db, ctx.userId).catch(() => 0),
     db.from("profiles").select("avatar_path").eq("id", ctx.userId).maybeSingle(),
     getSector(db, ctx.org.organizationId),
-    unreadCount(db, ctx.org.organizationId).catch(() => 0),
+    emailCrmEnabled() ? unreadCount(db, ctx.org.organizationId).catch(() => 0) : Promise.resolve(0),
   ]);
   const avatarUrl = prof?.avatar_path ? (await db.storage.from("avatars").createSignedUrl(prof.avatar_path as string, 3600)).data?.signedUrl : null;
   const labels = { "/clienti": terms.customer_plural, "/preventivi": terms.quote_plural };
@@ -50,7 +51,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <AppShell>
       <AmbientGlow />
-      <Sidebar isPlatformAdmin={admin} labels={labels} badges={{ "/email": emailUnread }} unread={unread} orgSlot={orgSlot} userSlot={userSlot} />
+      <Sidebar emailCrm={emailCrmEnabled()} isPlatformAdmin={admin} labels={labels} badges={{ "/email": emailUnread }} unread={unread} orgSlot={orgSlot} userSlot={userSlot} />
       <div className="min-w-0 flex-1">
         <header className="no-print sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/10 bg-carbon px-4 md:hidden">
           <Link href="/dashboard" aria-label="NEXUM home"><Logo size={24} /></Link>
@@ -61,7 +62,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </header>
         <main className="mx-auto min-w-0 max-w-[1500px] p-4 pb-40 md:p-8 md:pb-24">{children}</main>
       </div>
-      <BottomNav isPlatformAdmin={admin} labels={labels} unread={unread} userSlot={userSlot} />
+      <BottomNav emailCrm={emailCrmEnabled()} isPlatformAdmin={admin} labels={labels} unread={unread} userSlot={userSlot} />
       <CopilotDock canUse={can(ctx.org.role, "ai:use")} canConfirm={can(ctx.org.role, "data:write")} />
     </AppShell>
   );
