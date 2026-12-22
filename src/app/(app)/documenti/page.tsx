@@ -28,7 +28,6 @@ const FILE_LOOK: Record<string, { icon: LucideIcon; tint: string }> = {
   pdf: { icon: FileText, tint: "240,120,134" }, word: { icon: FileText, tint: "114,201,245" }, excel: { icon: FileSpreadsheet, tint: "85,214,176" },
   image: { icon: FileImage, tint: "167,139,250" }, other: { icon: FileIcon, tint: "160,165,180" },
 };
-const CAT_DOT: Record<string, string> = { all: "bg-foreground/60", pdf: "bg-danger", word: "bg-sky", excel: "bg-success", image: "bg-violet", other: "bg-muted" };
 
 export default async function DocumentsPage({ searchParams }: { searchParams: Promise<{ q?: string; tipo?: string; cliente?: string }> }) {
   const sp = await searchParams;
@@ -78,7 +77,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Pr
       <nav className="mb-4 flex flex-wrap gap-2" aria-label="Tipologia">
         {CATEGORY_FILTERS.map((c) => (
           <Link key={c.key} href={href({ tipo: c.key })} aria-current={(sp.tipo ?? "all") === c.key ? "true" : undefined}
-            className={buttonVariants({ variant: (sp.tipo ?? "all") === c.key ? "default" : "outline", size: "sm" })}><span className={`mr-1.5 inline-block size-1.5 rounded-full ${CAT_DOT[c.key] ?? "bg-muted"}`} aria-hidden />{c.label}</Link>
+            className={buttonVariants({ variant: (sp.tipo ?? "all") === c.key ? "default" : "outline", size: "sm" })}><span className={`mr-1.5 inline-block size-1.5 rounded-full bg-muted`} aria-hidden />{c.label}</Link>
         ))}
       </nav>
 

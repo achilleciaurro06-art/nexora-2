@@ -98,7 +98,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
       <nav aria-label="Sezioni della scheda cliente" className="mb-6 flex gap-1 overflow-x-auto border-b border-border pb-2">
         {TABS.map((t) => (
           <Link key={t.key} href={tabHref(t.key)} aria-current={t.key === tab ? "page" : undefined}
-            className={cn("whitespace-nowrap rounded-md px-3 py-1.5 text-sm hover:bg-border/50", t.key === tab && "bg-primary font-semibold text-white")}>{t.label}</Link>
+            className={cn("whitespace-nowrap rounded-md px-3 py-1.5 text-sm hover:bg-border/50", t.key === tab && "bg-primary font-semibold text-black")}>{t.label}</Link>
         ))}
       </nav>
 

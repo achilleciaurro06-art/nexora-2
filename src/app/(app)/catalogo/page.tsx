@@ -26,7 +26,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
     const qs = Object.entries(m).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v as string)}`).join("&");
     return `/catalogo${qs ? `?${qs}` : ""}`;
   };
-  const chip = (active: boolean) => cn("nx-t whitespace-nowrap rounded-sm border px-2.5 py-1 text-xs font-medium", active ? "border-primary bg-primary text-white" : "border-border bg-card text-muted hover:border-primary/40 hover:text-foreground");
+  const chip = (active: boolean) => cn("nx-t whitespace-nowrap rounded-sm border px-2.5 py-1 text-xs font-medium", active ? "border-primary bg-primary text-black" : "border-border bg-card text-muted hover:border-primary/40 hover:text-foreground");
   const kpis = [
     { label: "Voci", value: all.length }, { label: "Prodotti", value: all.filter((p) => p.kind === "product").length },
     { label: "Servizi", value: all.filter((p) => p.kind === "service").length }, { label: "Non attive", value: all.filter((p) => !p.active).length },

@@ -58,7 +58,7 @@ export function AiSection({ summary, insights, seenBefore, canWrite, canUseAi }:
   return (
     <section aria-label="Assistente AI" className="my-8" data-testid="ai-section">
       <Card className="nx-glass nx-glass-ai overflow-hidden rounded-xl p-0">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-[linear-gradient(110deg,rgba(124,92,240,0.22),rgba(117,207,255,0.06)_60%,transparent)] px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-3.5">
           <h2 className="text-lg font-semibold">Assistente AI</h2>
           <div className="flex items-center gap-2"><RefreshInsights />{canUseAi && <AskCopilotButton question="Come sta andando la mia attività?" label="Chiedi al Copilot" variant="default" />}</div>
         </div>

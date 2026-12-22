@@ -136,7 +136,7 @@ export function QuoteForm({ action, customers, initial, defaultVat = "22", catal
           <li key={label}>
             <button type="button" onClick={() => goTo(i)} aria-current={i === step ? "step" : undefined}
               className={cn("nx-t flex w-full items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-sm", i === step ? "border-primary bg-primary/[0.06] font-medium" : "border-border bg-card text-muted hover:border-primary/40")}>
-              <span className={cn("inline-flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold", i < step ? "bg-success text-on-accent" : i === step ? "bg-primary text-white" : "bg-subtle text-muted")}>{i < step ? <Check className="size-3.5" /> : i + 1}</span>
+              <span className={cn("inline-flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold", i < step ? "bg-success text-on-accent" : i === step ? "bg-primary text-black" : "bg-subtle text-muted")}>{i < step ? <Check className="size-3.5" /> : i + 1}</span>
               <span className="truncate">{label}</span>
             </button>
           </li>

@@ -7,15 +7,9 @@ import { Bell, BellRing, CheckSquare, Clock, FileText, FolderOpen, LayoutDashboa
 export type ModuleKey = "dashboard" | "clienti" | "preventivi" | "email" | "documenti" | "agenda" | "copilot" | "sistema";
 export type ModuleStyle = { icon: LucideIcon; chip: string; onDark: string; bar: string };
 
+const MONO = { chip: "bg-[#111] border border-line text-foreground", onDark: "text-muted", bar: "bg-foreground" };
 const STYLE: Record<ModuleKey, Omit<ModuleStyle, "icon">> = {
-  dashboard: { chip: "nx-grad-brand text-white", onDark: "text-[#93b4ff]", bar: "bg-primary" },
-  clienti: { chip: "bg-gradient-to-br from-indigo to-primary text-white", onDark: "text-[#a5b4fc]", bar: "bg-indigo" },
-  preventivi: { chip: "bg-gradient-to-br from-primary to-sky text-white", onDark: "text-[#93b4ff]", bar: "bg-primary" },
-  email: { chip: "bg-gradient-to-br from-ocean to-sky text-white", onDark: "text-[#7dd3fc]", bar: "bg-ocean" },
-  documenti: { chip: "bg-gradient-to-br from-indigo-strong to-indigo text-white", onDark: "text-[#a5b4fc]", bar: "bg-indigo-strong" },
-  agenda: { chip: "bg-gradient-to-br from-ocean to-primary text-white", onDark: "text-[#7dd3fc]", bar: "bg-ocean" },
-  copilot: { chip: "nx-grad-fusion text-white", onDark: "text-[#c4b5fd]", bar: "bg-ai" },
-  sistema: { chip: "bg-head text-white", onDark: "text-[#aeb8dd]", bar: "bg-head" },
+  dashboard: MONO, clienti: MONO, preventivi: MONO, email: MONO, documenti: MONO, agenda: MONO, copilot: MONO, sistema: MONO,
 };
 const ICON: Record<ModuleKey, LucideIcon> = { dashboard: LayoutDashboard, clienti: Users, preventivi: FileText, email: Mail, documenti: FolderOpen, agenda: Clock, copilot: Sparkles, sistema: Settings };
 

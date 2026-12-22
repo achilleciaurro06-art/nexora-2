@@ -78,8 +78,8 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <nav className="flex gap-1" aria-label="Elenco clienti">
-          <Link href={base("")} aria-current={!archived ? "page" : undefined} className={cn("nx-t rounded-sm px-3 py-1.5 text-sm", !archived ? "bg-primary text-white" : "text-muted hover:text-foreground")}>Attivi</Link>
-          <Link href={base("archiviati")} aria-current={archived ? "page" : undefined} className={cn("nx-t rounded-sm px-3 py-1.5 text-sm", archived ? "bg-primary text-white" : "text-muted hover:text-foreground")}>Archiviati ({archivedCount})</Link>
+          <Link href={base("")} aria-current={!archived ? "page" : undefined} className={cn("nx-t rounded-sm px-3 py-1.5 text-sm", !archived ? "bg-primary text-black" : "text-muted hover:text-foreground")}>Attivi</Link>
+          <Link href={base("archiviati")} aria-current={archived ? "page" : undefined} className={cn("nx-t rounded-sm px-3 py-1.5 text-sm", archived ? "bg-primary text-black" : "text-muted hover:text-foreground")}>Archiviati ({archivedCount})</Link>
         </nav>
         <MobileCollapse><form className="flex flex-wrap gap-2" role="search">
           {archived && <input type="hidden" name="stato" value="archiviati" />}

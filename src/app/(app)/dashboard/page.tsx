@@ -146,28 +146,28 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   return (
     <>
       {/* intestazione scura compatta con trama digitale discreta */}
-      <header className="nx-surface-dark relative -mx-4 -mt-4 mb-6 overflow-hidden rounded-b-xl px-5 py-6 md:-mx-8 md:-mt-8 md:px-8" data-testid="dash-header">
+      <header className="relative mb-8" data-testid="dash-header">
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-sky/90">{ctx.org.name}</p>
-            <h1 className="mt-1 text-xl font-medium text-white">{greeting}{firstName ? `, ${firstName}` : ""}</h1>
-            <p className="mt-0.5 text-sm text-slate-300">Panoramica di {ctx.org.name}</p>
+            <p className="text-sm text-muted">{ctx.org.name}</p>
+            <h1 className="mt-1 text-[1.75rem] font-semibold tracking-tight text-foreground md:text-[2rem]">{greeting}{firstName ? `, ${firstName}` : ""}</h1>
+            <p className="mt-1 text-base text-muted">Panoramica di {ctx.org.name}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <nav className="flex gap-1 rounded-md bg-white/[0.08] p-1" aria-label="Periodo">
+            <nav className="flex gap-1 rounded-lg border border-border p-1" aria-label="Periodo">
               {RANGES.map((r) => (
                 <Link key={r.key} href={`/dashboard?range=${r.key}`} aria-current={r.key === range.key ? "true" : undefined}
-                  className={`nx-t rounded-sm px-2.5 py-1.5 text-xs font-medium ${r.key === range.key ? "bg-[#eaf0ff] text-[#1b2a6e]" : "text-slate-200 hover:bg-white/10"}`}>{r.label}</Link>
+                  className={`nx-t rounded-md px-2.5 py-1.5 text-[0.8125rem] font-medium ${r.key === range.key ? "bg-white text-black" : "text-muted hover:text-foreground"}`}>{r.label}</Link>
               ))}
             </nav>
             {canWriteData && (
               <>
-                <Link href="/clienti/nuovo" className={buttonVariants({ size: "default", variant: "glass" })}><Users className="size-4" />Nuovo cliente</Link>
-                <Link href="/documenti" className={buttonVariants({ size: "default", variant: "glass" })}><Upload className="size-4" />Carica documento</Link>
-                <Link href="/preventivi/nuovo" className={buttonVariants({ size: "default", variant: "light" })}><Plus className="size-4" />Nuovo preventivo</Link>
+                <Link href="/clienti/nuovo" className={buttonVariants({ size: "default", variant: "outline" })}><Users className="size-4" />Nuovo cliente</Link>
+                <Link href="/documenti" className={buttonVariants({ size: "default", variant: "outline" })}><Upload className="size-4" />Carica documento</Link>
+                <Link href="/preventivi/nuovo" className={buttonVariants({ size: "default", variant: "default" })}><Plus className="size-4" />Nuovo preventivo</Link>
               </>
             )}
-            <Link href="/notifiche" aria-label="Apri le notifiche" className="nx-t relative rounded-md bg-white/10 p-2.5 text-slate-200 hover:bg-white/10"><Bell className="size-[18px]" />{(unreadCount ?? 0) > 0 && <span className="absolute -right-1 -top-1 min-w-4 rounded-sm bg-sky px-1 text-center text-xs font-bold text-carbon">{unreadCount}</span>}</Link>
+            <Link href="/notifiche" aria-label="Apri le notifiche" className="nx-t relative rounded-lg border border-border p-2.5 text-muted hover:text-foreground"><Bell className="size-[18px]" />{(unreadCount ?? 0) > 0 && <span className="absolute -right-1 -top-1 min-w-4 rounded-md bg-white px-1 text-center text-xs font-semibold text-black">{unreadCount}</span>}</Link>
             <Link href="/impostazioni/profilo" aria-label="Apri il profilo" className="nx-t rounded-full ring-2 ring-white/20 hover:ring-sky/70"><Avatar name={ctx.fullName ?? ctx.email} size={36} /></Link>
           </div>
         </div>

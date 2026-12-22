@@ -13,17 +13,17 @@ import { cn } from "@/lib/utils";
 export type Tone = "warning" | "progress" | "success" | "danger" | "neutral" | "info";
 
 export const TONE_CLASS: Record<Tone, string> = {
-  warning: "border-warning bg-warning text-on-accent",          // indaco scuro: da gestire / in attesa / da verificare
-  progress: "border-indigo-chip bg-indigo-chip text-on-accent",           // indaco: in corso, stati intermedi
-  success: "border-success-strong bg-success-strong text-on-accent", // blu oceano: completato, riuscito
-  danger: "border-danger bg-danger text-on-accent",             // rosso: solo errori reali e situazioni critiche
-  neutral: "border-neutral bg-neutral text-white",          // grigio: chiuso o non attivo
-  info: "border-sky bg-sky text-on-accent",                 // azzurro: informazioni
+  warning: "border-warning/30 bg-warning/10 text-warning",
+  progress: "border-white/15 bg-white/[0.06] text-foreground",
+  success: "border-success/30 bg-success/10 text-success",
+  danger: "border-danger/30 bg-danger/10 text-danger",
+  neutral: "border-border bg-white/[0.03] text-muted",
+  info: "border-white/15 bg-white/[0.04] text-[#d4d4d4]",
 };
-/** Colore pieno per barre e indicatori (stessa semantica dei chip). */
+/** Colore pieno per barre e indicatori: monocromatico, con colore solo per gli stati. */
 export const TONE_BAR: Record<Tone, string> = {
-  warning: "bg-gradient-to-r from-indigo-strong to-indigo", progress: "bg-gradient-to-r from-indigo to-[#818cf8]", success: "bg-gradient-to-r from-success-strong to-ocean",
-  danger: "bg-gradient-to-r from-danger to-danger-bright", neutral: "bg-gradient-to-r from-neutral to-[#8a94ab]", info: "bg-gradient-to-r from-sky to-[#7dd3fc]",
+  warning: "bg-warning", progress: "bg-white", success: "bg-success",
+  danger: "bg-danger", neutral: "bg-[#525252]", info: "bg-[#a1a1a1]",
 };
 
 export const TONE_ICON: Record<Tone, LucideIcon> = { warning: Clock, progress: CircleDot, success: Check, danger: X, neutral: Minus, info: Info };
@@ -32,7 +32,7 @@ export const ICON = { draft: Pencil, sent: Send, closed: Archive, alert: AlertTr
 export function StatusChip({ tone, icon, round, className, children, ...rest }: { tone: Tone; icon?: LucideIcon; round?: boolean; className?: string; children: React.ReactNode } & Omit<React.HTMLAttributes<HTMLSpanElement>, "className" | "children">) {
   const Icon = icon ?? TONE_ICON[tone];
   return (
-    <span {...rest} className={cn("inline-flex items-center gap-1 whitespace-nowrap border px-2 py-0.5 text-xs font-medium", round ? "rounded-full" : "rounded-sm", TONE_CLASS[tone], className)}>
+    <span {...rest} className={cn("inline-flex items-center gap-1 whitespace-nowrap border px-2 py-0.5 text-[0.8125rem] font-medium", round ? "rounded-full" : "rounded-md", TONE_CLASS[tone], className)}>
       <Icon className="size-3 shrink-0" aria-hidden />
       {children}
     </span>
