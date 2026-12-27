@@ -42,13 +42,14 @@ export function ActivationForm() {
   );
 }
 
-export function InvitationForm({ token }: { token: string }) {
+export function InvitationForm({ token, email }: { token: string; email?: string }) {
   const { state, pending, onSubmit } = useFormAction(acceptInvitationAction.bind(null, token));
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <div><Label htmlFor="fullName">Il tuo nome</Label><Input id="fullName" name="fullName" required autoComplete="name" /><FieldError state={state} name="fullName" /></div>
-      <div><Label htmlFor="email">Email invitata</Label><Input id="email" name="email" type="email" required autoComplete="email" /><FieldError state={state} name="email" /></div>
-      <div><Label htmlFor="password">Password (min. 10 caratteri)</Label><Input id="password" name="password" type="password" minLength={10} required autoComplete="new-password" /><FieldError state={state} name="password" /></div>
+      <div><Label htmlFor="email">Email invitata</Label><Input id="email" name="email" type="email" required autoComplete="email" defaultValue={email} /><FieldError state={state} name="email" /></div>
+      <div><Label htmlFor="password">Password (min. 10 caratteri)</Label><Input id="password" name="password" type="password" minLength={10} required autoComplete="current-password" /><FieldError state={state} name="password" />
+        <p className="mt-1.5 text-xs text-muted">Primo accesso a NEXUM: scegli una password. Hai già un account con questa email: inserisci la password che usi già.</p></div>
       {state && !state.ok && <Alert>{state.error}</Alert>}
       <Button className="w-full" disabled={pending}>{pending ? "Attendi…" : "Accetta invito"}</Button>
     </form>

@@ -150,6 +150,40 @@ test("team: invito di un collaboratore e accettazione", async ({ page, browser }
   await ctx.close();
 });
 
+test("invito a chi ha già un account: messaggi chiari, email precompilata, link monouso", async ({ page, browser }) => {
+  await page.goto("/impostazioni/team");
+  await page.getByLabel("Email da invitare").fill(MEMBER.email);
+  await page.getByRole("region", { name: "Inviti" }).getByLabel("Ruolo").selectOption("viewer");
+  await page.getByRole("button", { name: "Crea invito" }).click();
+  const box = page.getByRole("status").filter({ hasText: "Invito creato" });
+  await expect(box).toBeVisible();
+  const link = ((await box.locator("code").textContent()) ?? "").trim().replace(/^https?:\/\/[^/]+/, "");
+
+  const { ctx, page: p } = await newMemberPage(browser);
+  await p.goto(link);
+  await expect(p.getByText(/Sei stato invitato in/)).toBeVisible();
+  await expect(p.getByLabel("Email invitata")).toHaveValue(MEMBER.email);
+  await p.getByLabel("Il tuo nome").fill(MEMBER.name);
+  // email diversa da quella dell'invito
+  await p.getByLabel("Email invitata").fill("altra.persona@example.com");
+  await p.getByLabel(/^Password/).fill(MEMBER.password);
+  await p.getByRole("button", { name: "Accetta invito" }).click();
+  await expect(p.getByText(/non corrisponde a quella dell'invito/)).toBeVisible();
+  // account esistente + password sbagliata: il messaggio dice cosa fare
+  await p.getByLabel("Email invitata").fill(MEMBER.email);
+  await p.getByLabel(/^Password/).fill("password-sbagliata-123");
+  await p.getByRole("button", { name: "Accetta invito" }).click();
+  await expect(p.getByText(/Esiste già un account NEXUM con questa email/)).toBeVisible();
+  // password esistente: l'invito viene accettato
+  await p.getByLabel(/^Password/).fill(MEMBER.password);
+  await p.getByRole("button", { name: "Accetta invito" }).click();
+  await expect(p).toHaveURL(/\/dashboard/);
+  // il link è monouso: ora la pagina lo dice chiaramente
+  await p.goto(link);
+  await expect(p.getByRole("heading", { name: "Invito non più valido" })).toBeVisible();
+  await ctx.close();
+});
+
 test("il collaboratore (ruolo membro) non vede né può usare le funzioni riservate", async ({ browser }) => {
   const ctx = await browser.newContext({ storageState: "e2e/.auth/member.json", locale: "it-IT" });
   const p = await ctx.newPage();

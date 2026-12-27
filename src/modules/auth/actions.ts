@@ -139,7 +139,15 @@ export async function acceptInvitationAction(token: string, _prev: ActionResult 
   const tokenHash = hashSecret(token);
   const GENERIC = "Invito non valido, scaduto o non associato a questa email.";
 
+  // prima si verifica l'invito, così l'errore dice davvero cosa non va (e nessun account viene toccato se l'invito non è valido)
+  const { data: inv } = await admin.from("invitations").select("email, expires_at, accepted_at").eq("token_hash", tokenHash).maybeSingle();
+  if (!inv || inv.accepted_at || new Date(inv.expires_at as string).getTime() <= Date.now()) {
+    return fail("Questo invito non è più valido: è scaduto, è già stato usato o è stato annullato. Chiedi a chi ti ha invitato di crearne uno nuovo.");
+  }
+  if ((inv.email as string) !== email) return fail("Questa email non corrisponde a quella dell'invito. Usa l'indirizzo a cui è stato inviato.");
+
   let userId: string | undefined;
+  let existing = false;
   const { data: created, error: createError } = await admin.auth.admin.createUser({
     email,
     password,
@@ -150,11 +158,16 @@ export async function acceptInvitationAction(token: string, _prev: ActionResult 
     userId = created.user.id;
   } else if (createError) {
     // account già esistente: si accetta solo dimostrando di conoscere la password
+    existing = true;
     const probe = await createClient();
     const { data: signed } = await probe.auth.signInWithPassword({ email, password });
     userId = signed.user?.id;
   }
-  if (!userId) return fail(GENERIC);
+  if (!userId) {
+    return fail(existing
+      ? "Esiste già un account NEXUM con questa email: inserisci la password che usi già per accedere. Se non la ricordi, reimpostala dalla pagina di accesso («Password dimenticata») e poi riapri questo link."
+      : GENERIC);
+  }
 
   const { error } = await admin.rpc("rpc_accept_invitation", { p_token_hash: tokenHash, p_user_id: userId, p_email: email });
   if (error) {
